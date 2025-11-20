@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Pista extends Model
+{
+    use HasFactory;
+
+    // AÑADE ESTO
+    // Desactivamos la protección contra asignación masiva para agilizar
+    protected $guarded = [];
+
+    public function complejo()
+    {
+        return $this->belongsTo(Complejo::class);
+    }
+
+    public function reservas()
+    {
+        return $this->hasMany(Reserva::class);
+    }
+}

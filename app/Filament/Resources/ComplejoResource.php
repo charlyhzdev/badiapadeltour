@@ -1,0 +1,120 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\ComplejoResource\Pages;
+use App\Filament\Resources\ComplejoResource\RelationManagers;
+use App\Models\Complejo;
+use Filament\Forms;
+use Filament\Forms\Form;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+
+class ComplejoResource extends Resource
+{
+    protected static ?string $model = Complejo::class;
+
+    protected static ?string $navigationIcon = 'heroicon-o-building-office-2';
+
+    protected static ?string $recordTitleAttribute = 'nombre';
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Forms\Components\Section::make('Información del Complejo')
+                    ->description('Datos básicos del complejo de pádel')
+                    ->schema([
+                        Forms\Components\TextInput::make('nombre')
+                            ->label('Nombre del Complejo')
+                            ->required()
+                            ->maxLength(255)
+                            ->placeholder('Ej: Badia Padel Center'),
+
+                        Forms\Components\Textarea::make('descripcion')
+                            ->label('Descripción')
+                            ->rows(4)
+                            ->placeholder('Descripción detallada del complejo'),
+
+                        Forms\Components\TextInput::make('direccion')
+                            ->label('Dirección')
+                            ->required()
+                            ->maxLength(255)
+                            ->placeholder('Ej: Calle Principal 123, Madrid'),
+
+                        Forms\Components\Toggle::make('activo')
+                            ->label('Complejo Activo')
+                            ->default(true)
+                            ->helperText('Marca si el complejo está disponible para reservas'),
+                    ])->columns(2),
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                Tables\Columns\TextColumn::make('nombre')
+                    ->label('Nombre')
+                    ->searchable()
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('direccion')
+                    ->label('Dirección')
+                    ->searchable()
+                    ->limit(50),
+
+                Tables\Columns\TextColumn::make('pistas_count')
+                    ->label('Pistas')
+                    ->counts('pistas')
+                    ->sortable(),
+
+                Tables\Columns\IconColumn::make('activo')
+                    ->label('Activo')
+                    ->boolean()
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('created_at')
+                    ->label('Creado')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                Tables\Filters\TernaryFilter::make('activo')
+                    ->label('Estado')
+                    ->queries(
+                        true: fn (Builder $query) => $query->where('activo', true),
+                        false: fn (Builder $query) => $query->where('activo', false),
+                    ),
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            // Relación con pistas
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListComplejos::route('/'),
+            'create' => Pages\CreateComplejo::route('/create'),
+            'edit' => Pages\EditComplejo::route('/{record}/edit'),
+        ];
+    }
+}

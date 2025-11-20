@@ -1,0 +1,72 @@
+<?php
+
+namespace App\Http\Controllers\Tienda;
+
+use App\Http\Controllers\Controller;
+use App\Models\Tienda\Producto;
+use Illuminate\Http\Request;
+
+class CarritoController extends Controller
+{
+    public function index()
+    {
+        $carrito = session()->get('carrito', []);
+        return view('tienda.carrito.index', compact('carrito'));
+    }
+
+    public function add($id)
+    {
+        $producto = Producto::findOrFail($id);
+        
+        if ($producto->stock <= 0) {
+            return redirect()->back()->with('error', 'Producto sin stock disponible');
+        }
+        
+        $carrito = session()->get('carrito', []);
+
+        if (isset($carrito[$id])) {
+            $carrito[$id]['cantidad']++;
+        } else {
+            $carrito[$id] = [
+                'nombre' => $producto->nombre,
+                'precio' => $producto->precio,
+                'cantidad' => 1,
+                'imagen' => $producto->imagen
+            ];
+        }
+
+        session()->put('carrito', $carrito);
+        return redirect()->back()->with('success', '✓ Producto añadido al carrito');
+    }
+
+    public function remove($id)
+    {
+        $carrito = session()->get('carrito', []);
+        
+        if (isset($carrito[$id])) {
+            unset($carrito[$id]);
+            session()->put('carrito', $carrito);
+        }
+        
+        return redirect()->route('tienda.carrito')->with('success', 'Producto eliminado del carrito');
+    }
+
+    public function updateQuantity(Request $request, $id)
+    {
+        $carrito = session()->get('carrito', []);
+        
+        if (isset($carrito[$id])) {
+            $cantidad = max(1, intval($request->cantidad));
+            $carrito[$id]['cantidad'] = $cantidad;
+            session()->put('carrito', $carrito);
+        }
+        
+        return redirect()->route('tienda.carrito');
+    }
+
+    public function clear()
+    {
+        session()->forget('carrito');
+        return redirect()->route('tienda.carrito')->with('success', 'Carrito vaciado');
+    }
+}
