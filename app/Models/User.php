@@ -45,4 +45,10 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // AÑADE ESTO AQUÍ AL FINAL
+    public function reservas()
+    {
+        return $this->hasMany(Reserva::class);
+    }
 }
