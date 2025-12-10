@@ -42,6 +42,9 @@
                     <li class="nav-item">
                         <a class="nav-link text-white" href="{{ route('pistas.index') }}">Reservar Pista</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ route('tienda.index') }}">Tienda</a>
+                    </li>
                 </ul>
                 <div class="d-flex">
                     @if (Route::has('login'))

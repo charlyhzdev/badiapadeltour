@@ -36,6 +36,9 @@ Route::get('/complejos', [PageController::class, 'complejos'])->name('complejos.
 // Listado de Pistas
 Route::get('/pistas', [PageController::class, 'pistas'])->name('pistas.index');
 
+// Listado de Tienda
+Route::get('/tienda', [PageController::class, 'tienda'])->name('tienda.index');
+
 // Detalle de una Pista
 Route::get('/pistas/{id}', [PageController::class, 'pistaDetalle'])->name('pistas.detalle');
 
