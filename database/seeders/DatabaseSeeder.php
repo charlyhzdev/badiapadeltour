@@ -16,10 +16,15 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // User::factory(10)->create();
-
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        // Seeder para crear usuario administrador por defecto
+        $this->call(\Database\Seeders\AdminUserSeeder::class);
+
+        // Seeder para crear complejos y pistas de ejemplo
+        $this->call(\Database\Seeders\ComplejoSeeder::class);
     }
 }

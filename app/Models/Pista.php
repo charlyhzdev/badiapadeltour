@@ -10,14 +10,8 @@ class Pista extends Model
     use HasFactory;
 
     // AÑADE ESTO
-    protected $fillable = [
-        'complejo_id',
-        'nombre',
-        'tipo',
-        'es_dobles',
-        'precio_hora',
-        'disponible',
-    ];
+    // Desactivamos la protección contra asignación masiva para agilizar
+    protected $guarded = [];
 
     public function complejo()
     {

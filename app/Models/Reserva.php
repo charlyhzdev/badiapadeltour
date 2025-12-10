@@ -10,15 +10,8 @@ class Reserva extends Model
     use HasFactory;
 
     // AÑADE ESTO
-    protected $fillable = [
-        'user_id',
-        'pista_id',
-        'fecha_reserva',
-        'hora_inicio',
-        'hora_fin',
-        'precio_total',
-        'estado',
-    ];
+    // Desactivamos la protección contra asignación masiva para agilizar
+    protected $guarded = [];
 
     public function user()
     {
