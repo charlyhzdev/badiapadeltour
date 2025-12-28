@@ -43,6 +43,6 @@ class PedidoController extends Controller
     public function index()
     {
         $pedidos = Pedido::where('user_id', Auth::id())->get();
-        return view('tienda.pedidos.index', compact('pedidos'));
+        return view('tienda.pedido.index', compact('pedidos'));
     }
 }

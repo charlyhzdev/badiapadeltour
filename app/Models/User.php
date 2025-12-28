@@ -21,6 +21,13 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'talla_pie',
+        'talla_camiseta',
+        'talla_pantalon',
+        'altura',
+        'peso',
+        'nivel_juego',
+        'mano_dominante',
     ];
 
     /**

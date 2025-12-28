@@ -72,7 +72,7 @@ class TiendaCompleteSeeder extends Seeder
                 'destacado' => true,
                 'novedad' => true,
                 'orden' => 1,
-                'imagen' => 'palas/bullpadel-vertex.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/bullpadel-vertex-03-control-24-negro-verde.jpg'
             ],
             [
                 'categoria_id' => $palasId,
@@ -83,7 +83,7 @@ class TiendaCompleteSeeder extends Seeder
                 'destacado' => true,
                 'novedad' => true,
                 'orden' => 2,
-                'imagen' => 'palas/adidas-metalbone.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/adidas-metalbone-3-2-negro-blanco.jpg'
             ],
             [
                 'categoria_id' => $palasId,
@@ -93,7 +93,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 8,
                 'destacado' => true,
                 'orden' => 3,
-                'imagen' => 'palas/nox-at10.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/nox-at10-luxury-genius-2024-negro-azul.jpg'
             ],
             [
                 'categoria_id' => $palasId,
@@ -103,7 +103,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 18,
                 'destacado' => false,
                 'orden' => 4,
-                'imagen' => 'palas/head-delta.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/head-delta-pro-2024-negro-azul.jpg'
             ],
             [
                 'categoria_id' => $palasId,
@@ -113,7 +113,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 20,
                 'destacado' => false,
                 'orden' => 5,
-                'imagen' => 'palas/babolat-viper.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/babolat-technical-viper-2024-negro-amarillo.jpg'
             ],
             [
                 'categoria_id' => $palasId,
@@ -123,7 +123,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 25,
                 'destacado' => false,
                 'orden' => 6,
-                'imagen' => 'palas/wilson-carbon.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/wilson-carbon-force-pro-negro-rojo.jpg'
             ],
             [
                 'categoria_id' => $palasId,
@@ -133,7 +133,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 10,
                 'destacado' => true,
                 'orden' => 7,
-                'imagen' => 'palas/starvie-metheora.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/starvie-metheora-warrior-2024-azul-rosa.jpg'
             ],
             [
                 'categoria_id' => $palasId,
@@ -143,7 +143,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 14,
                 'destacado' => false,
                 'orden' => 8,
-                'imagen' => 'palas/siux-electra.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/siux-electra-st3-pro-negro-azul.jpg'
             ],
 
             // ROPA
@@ -156,7 +156,7 @@ class TiendaCompleteSeeder extends Seeder
                 'destacado' => true,
                 'novedad' => true,
                 'orden' => 1,
-                'imagen' => 'ropa/camiseta-bullpadel.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/bullpadel-camiseta-mahou-marino-naranja.jpg'
             ],
             [
                 'categoria_id' => $ropaId,
@@ -166,7 +166,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 45,
                 'destacado' => true,
                 'orden' => 2,
-                'imagen' => 'ropa/pantalon-adidas.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/adidas-pantalon-match-negro-blanco.jpg'
             ],
             [
                 'categoria_id' => $ropaId,
@@ -176,17 +176,17 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 35,
                 'destacado' => false,
                 'orden' => 3,
-                'imagen' => 'ropa/polo-nox.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/nox-polo-pro-azul-blanco.jpg'
             ],
             [
                 'categoria_id' => $ropaId,
                 'nombre' => 'Sudadera Head Training',
                 'descripcion' => 'Sudadera técnica para calentamiento. Tejido stretch y bolsillos con cremallera.',
                 'precio' => 59.95,
-                'stock' => 30,
+'stock' => 30,
                 'destacado' => false,
                 'orden' => 4,
-                'imagen' => 'ropa/sudadera-head.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/head-sudadera-training-negro-rojo.jpg'
             ],
             [
                 'categoria_id' => $ropaId,
@@ -196,7 +196,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 28,
                 'destacado' => false,
                 'orden' => 5,
-                'imagen' => 'ropa/falda-babolat.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/babolat-falda-performance-negro-rosa.jpg'
             ],
             [
                 'categoria_id' => $ropaId,
@@ -206,7 +206,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 22,
                 'destacado' => false,
                 'orden' => 6,
-                'imagen' => 'ropa/chaqueta-wilson.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/wilson-chaqueta-windbreaker-negro-verde.jpg'
             ],
 
             // CALZADO
@@ -219,7 +219,7 @@ class TiendaCompleteSeeder extends Seeder
                 'destacado' => true,
                 'novedad' => true,
                 'orden' => 1,
-                'imagen' => 'calzado/asics-gel.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/asics-gel-padel-pro-5-azul-amarillo.jpg'
             ],
             [
                 'categoria_id' => $calzadoId,
@@ -229,7 +229,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 35,
                 'destacado' => true,
                 'orden' => 2,
-                'imagen' => 'calzado/adidas-courtjam.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/adidas-courtjam-control-negro-azul.jpg'
             ],
             [
                 'categoria_id' => $calzadoId,
@@ -239,7 +239,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 40,
                 'destacado' => false,
                 'orden' => 3,
-                'imagen' => 'calzado/kswiss-hypercourt.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/kswiss-hypercourt-express-blanco-azul.jpg'
             ],
             [
                 'categoria_id' => $calzadoId,
@@ -249,7 +249,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 25,
                 'destacado' => true,
                 'orden' => 4,
-                'imagen' => 'calzado/babolat-jet.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/babolat-jet-mach-3-negro-amarillo.jpg'
             ],
             [
                 'categoria_id' => $calzadoId,
@@ -259,7 +259,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 45,
                 'destacado' => false,
                 'orden' => 5,
-                'imagen' => 'calzado/joma-master.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/joma-master-1000-negro-blanco.jpg'
             ],
 
             // ACCESORIOS
@@ -271,7 +271,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 20,
                 'destacado' => true,
                 'orden' => 1,
-                'imagen' => 'accesorios/paletero-bullpadel.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/bullpadel-paletero-fun-negro-azul.jpg'
             ],
             [
                 'categoria_id' => $accesoriosId,
@@ -281,7 +281,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 25,
                 'destacado' => false,
                 'orden' => 2,
-                'imagen' => 'accesorios/mochila-adidas.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/adidas-mochila-control-negro-blanco.jpg'
             ],
             [
                 'categoria_id' => $accesoriosId,
@@ -291,7 +291,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 100,
                 'destacado' => true,
                 'orden' => 3,
-                'imagen' => 'accesorios/overgrips-wilson.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/wilson-overgrips-pro-blanco.jpg'
             ],
             [
                 'categoria_id' => $accesoriosId,
@@ -301,7 +301,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 60,
                 'destacado' => false,
                 'orden' => 4,
-                'imagen' => 'accesorios/munequeras-head.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/head-munequeras-doble-blanco.jpg'
             ],
             [
                 'categoria_id' => $accesoriosId,
@@ -311,7 +311,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 80,
                 'destacado' => false,
                 'orden' => 5,
-                'imagen' => 'accesorios/protector-bullpadel.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/bullpadel-protector-custom-negro.jpg'
             ],
             [
                 'categoria_id' => $accesoriosId,
@@ -321,7 +321,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 40,
                 'destacado' => false,
                 'orden' => 6,
-                'imagen' => 'accesorios/botella-nox.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/nox-botella-termica-negro-azul.jpg'
             ],
             [
                 'categoria_id' => $accesoriosId,
@@ -331,7 +331,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 50,
                 'destacado' => false,
                 'orden' => 7,
-                'imagen' => 'accesorios/toalla-babolat.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/babolat-toalla-microfibra-azul.jpg'
             ],
             [
                 'categoria_id' => $accesoriosId,
@@ -341,7 +341,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 15,
                 'destacado' => true,
                 'orden' => 8,
-                'imagen' => 'accesorios/gafas-oakley.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/oakley-gafas-sport-negro.jpg'
             ],
 
             // PELOTAS
@@ -354,7 +354,7 @@ class TiendaCompleteSeeder extends Seeder
                 'destacado' => true,
                 'novedad' => false,
                 'orden' => 1,
-                'imagen' => 'pelotas/head-pro.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/head-pelotas-padel-pro.jpg'
             ],
             [
                 'categoria_id' => $pelotasId,
@@ -364,7 +364,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 120,
                 'destacado' => true,
                 'orden' => 2,
-                'imagen' => 'pelotas/bullpadel-premium.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/bullpadel-pelotas-premium-pro.jpg'
             ],
             [
                 'categoria_id' => $pelotasId,
@@ -374,7 +374,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 200,
                 'destacado' => false,
                 'orden' => 3,
-                'imagen' => 'pelotas/wilson-tour.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/wilson-pelotas-tour-premier.jpg'
             ],
             [
                 'categoria_id' => $pelotasId,
@@ -384,7 +384,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 250,
                 'destacado' => false,
                 'orden' => 4,
-                'imagen' => 'pelotas/dunlop-pro.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/dunlop-pelotas-pro-padel.jpg'
             ],
             [
                 'categoria_id' => $pelotasId,
@@ -394,7 +394,7 @@ class TiendaCompleteSeeder extends Seeder
                 'stock' => 80,
                 'destacado' => true,
                 'orden' => 5,
-                'imagen' => 'pelotas/babolat-tour.jpg'
+                'imagen' => 'https://cdn.padelmania.es/cdn-cgi/image/format=auto,width=800/images/babolat-pelotas-padel-tour-pack.jpg'
             ],
         ];
 

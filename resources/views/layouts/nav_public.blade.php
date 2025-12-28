@@ -22,16 +22,48 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('tienda.index') }}">Tienda</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('guias.index') }}">
+                        <i class="bi bi-book me-1"></i>Guías
+                    </a>
+                </li>
             </ul>
 
-            <div class="d-flex">
+            <div class="d-flex align-items-center">
+                <!-- Carrito -->
+                <a href="{{ route('tienda.carrito') }}" class="btn btn-link text-white me-2 position-relative">
+                    <i class="bi bi-cart3" style="font-size: 1.5rem;"></i>
+                    @if(session('carrito') && count(session('carrito')) > 0)
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ count(session('carrito')) }}
+                        </span>
+                    @endif
+                </a>
+
                 @if (Route::has('login'))
                         @auth
-                        <a href="{{ url('/dashboard') }}" class="btn btn-outline-dark me-2">Dashboard</a>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle me-1"></i>{{ auth()->user()->name }}
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{{ route('profile.show') }}"><i class="bi bi-person me-2"></i>Mi Perfil</a></li>
+                                <li><a class="dropdown-item" href="{{ url('/dashboard') }}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form method="POST" action="{{ route('logout') }}">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            <i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
                     @else
-                        <a href="{{ route('login') }}" class="btn btn-link text-decoration-none text-secondary me-2">Iniciar Sesión</a>
+                        <a href="{{ route('login') }}" class="btn btn-link text-decoration-none text-white me-2">Iniciar Sesión</a>
                         @if (Route::has('register'))
-                            <a href="{{ route('register') }}" class="btn btn-dark">Registrarse</a>
+                            <a href="{{ route('register') }}" class="btn btn-outline-light">Registrarse</a>
                         @endif
                     @endauth
                 @endif

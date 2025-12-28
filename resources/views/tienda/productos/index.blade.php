@@ -97,7 +97,18 @@
 
                     <div class="position-relative overflow-hidden" style="height: 220px;">
                         @if($producto->imagen)
-                            <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=400&h=400&fit=crop" 
+                            <img src="{{ $producto->imagen }}" 
+                                 class="card-img-top" 
+                                 alt="{{ $producto->nombre }}" 
+                                 style="object-fit: cover; height: 100%; cursor: pointer;"
+                                 onclick="window.location='{{ route('tienda.producto', $producto->id) }}'"
+                                 onerror="this.src='https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=400&h=400&fit=crop'">
+                        @else
+                            <div class="bg-secondary d-flex align-items-center justify-content-center" style="height: 100%;">
+                                <i class="bi bi-image text-white" style="font-size: 3rem;"></i>
+                            </div>
+                        @endif
+                    </div> 
                                  class="card-img-top" 
                                  alt="{{ $producto->nombre }}" 
                                  style="object-fit: cover; height: 100%;">
