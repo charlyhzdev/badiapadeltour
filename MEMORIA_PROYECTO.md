@@ -5,7 +5,7 @@
 **Nombre:** Badia Padel Tour  
 **Curso:** 2º DAW - Desarrollo de Aplicaciones Web  
 **Módulo:** Desenvolupament en Entorn Servidor  
-**Período:** Noviembre - Diciembre 2025  
+**Período:** Noviembre - Enero 2025  
 **Framework:** Laravel 11  
 **Panel Admin:** Filament 3  
 
