@@ -15,6 +15,12 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('tienda.productos')" :active="request()->routeIs('tienda.*')">
+                        {{ __('Tienda') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('reservas.mis-reservas')" :active="request()->routeIs('reservas.*')">
+                        {{ __('Mis Reservas') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -69,6 +75,12 @@
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('tienda.productos')" :active="request()->routeIs('tienda.*')">
+                {{ __('Tienda') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('reservas.mis-reservas')" :active="request()->routeIs('reservas.*')">
+                {{ __('Mis Reservas') }}
             </x-responsive-nav-link>
         </div>
 

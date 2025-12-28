@@ -1,7 +1,10 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\PageController;
+use App\Http\Controllers\Bpt\ProfileController;
+use App\Http\Controllers\Bpt\PageController;
+use App\Http\Controllers\Tienda\ProductoController;
+use App\Http\Controllers\Tienda\CarritoController;
+use App\Http\Controllers\Tienda\PedidoController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Response;
 
@@ -11,10 +14,10 @@ use Illuminate\Support\Facades\Response;
 |--------------------------------------------------------------------------
 */
 
-// Portada: Usamos tu PageController para cargar los clubes
+// Portada
 Route::get('/', [PageController::class, 'home'])->name('home');
 
-// Servir imágenes (logo y otras) desde resources/images sin copiarlas a public
+// Servir imágenes desde resources/images o public/images
 Route::get('/images/{file}', function ($file) {
     $pathResource = resource_path('images/' . $file);
     $pathPublic = public_path('images/' . $file);
@@ -30,45 +33,104 @@ Route::get('/images/{file}', function ($file) {
     abort(404);
 })->where('file', '.*');
 
-// Listado de Complejos
-Route::get('/complejos', [PageController::class, 'complejos'])->name('complejos.index');
+// Complejos
+Route::get('/complejos', [PageController::class, 'complejos'])
+    ->name('complejos.index');
 
-// Listado de Pistas
-Route::get('/pistas', [PageController::class, 'pistas'])->name('pistas.index');
+// Pistas
+Route::get('/pistas', [PageController::class, 'pistas'])
+    ->name('pistas.index');
 
-// Listado de Tienda
-Route::get('/tienda', [PageController::class, 'tienda'])->name('tienda.index');
+// Detalle pista
+Route::get('/pistas/{id}', [PageController::class, 'pistaDetalle'])
+    ->name('pistas.detalle');
 
-// Detalle de una Pista
-Route::get('/pistas/{id}', [PageController::class, 'pistaDetalle'])->name('pistas.detalle');
+// Página informativa de tienda (landing / info)
+Route::get('/tienda', [PageController::class, 'tienda'])
+    ->name('tienda.index');
 
-// Formulario de Reserva (requiere autenticación)
+/*
+|--------------------------------------------------------------------------
+| RESERVAS (requiere autenticación)
+|--------------------------------------------------------------------------
+*/
+
+// Formulario de reserva
 Route::get('/reservar/{pistaId}', [PageController::class, 'reservarFormulario'])
     ->middleware('auth')
     ->name('reservas.formulario');
 
-// Guardar Reserva (POST, requiere autenticación)
+// Guardar reserva
 Route::post('/reservar/{pistaId}', [PageController::class, 'guardarReserva'])
     ->middleware('auth')
     ->name('reservas.guardar');
 
-// Mis Reservas (requiere autenticación)
+// Mis reservas
 Route::get('/mis-reservas', [PageController::class, 'misReservas'])
     ->middleware('auth')
     ->name('reservas.mis-reservas');
 
 /*
 |--------------------------------------------------------------------------
-| RUTAS PRIVADAS (Solo usuarios registrados)
+| TIENDA - Productos y Carrito (Público)
 |--------------------------------------------------------------------------
 */
 
-// Panel de control del usuario (Dashboard)
+Route::prefix('tienda')->group(function () {
+
+    // Listado de productos (público)
+    Route::get('/productos', [ProductoController::class, 'index'])
+        ->name('tienda.productos');
+
+    // Detalle de producto (público)
+    Route::get('/productos/{id}', [ProductoController::class, 'show'])
+        ->name('tienda.producto');
+
+    // Carrito (público)
+    Route::get('/carrito', [CarritoController::class, 'index'])
+        ->name('tienda.carrito');
+
+    Route::get('/carrito/add/{id}', [CarritoController::class, 'add'])
+        ->name('tienda.carrito.add');
+
+    Route::delete('/carrito/remove/{id}', [CarritoController::class, 'remove'])
+        ->name('tienda.carrito.remove');
+
+    Route::post('/carrito/update/{id}', [CarritoController::class, 'updateQuantity'])
+        ->name('tienda.carrito.update');
+
+    Route::get('/carrito/clear', [CarritoController::class, 'clear'])
+        ->name('tienda.carrito.clear');
+});
+
+/*
+|--------------------------------------------------------------------------
+| TIENDA - Pedidos (Requiere Login)
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('tienda')->middleware('auth')->group(function () {
+    // Pedido (requiere login)
+    Route::post('/pedido', [PedidoController::class, 'store'])
+        ->name('tienda.pedido.store');
+
+    Route::get('/pedidos', [PedidoController::class, 'index'])
+        ->name('tienda.pedidos');
+
+});
+
+/*
+|--------------------------------------------------------------------------
+| RUTAS PRIVADAS (Dashboard / Perfil)
+|--------------------------------------------------------------------------
+*/
+
+// Dashboard
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// Gestión del perfil de usuario (Breeze)
+// Perfil (Breeze)
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -77,7 +139,7 @@ Route::middleware('auth')->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| RUTAS DE AUTENTICACIÓN (Login, Registro, etc.)
+| AUTENTICACIÓN
 |--------------------------------------------------------------------------
 */
 require __DIR__.'/auth.php';

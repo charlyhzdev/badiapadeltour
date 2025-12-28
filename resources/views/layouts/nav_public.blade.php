@@ -19,6 +19,9 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('pistas.index') }}">Pistas</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('tienda.index') }}">Tienda</a>
+                </li>
             </ul>
 
             <div class="d-flex">
