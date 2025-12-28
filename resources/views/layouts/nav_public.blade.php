@@ -11,31 +11,46 @@
         <div class="collapse navbar-collapse" id="navMain">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('home') }}">Inicio</a>
+                    <a class="nav-link {{ request()->routeIs('home') ? 'active text-primary' : '' }}" href="{{ route('home') }}">
+                        <i class="bi bi-house me-1"></i>Inicio
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('complejos.index') }}">Complejos</a>
+                    <a class="nav-link {{ request()->routeIs('complejos.*') ? 'active text-primary' : '' }}" href="{{ route('complejos.index') }}">
+                        <i class="bi bi-building me-1"></i>Complejos
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('pistas.index') }}">Pistas</a>
+                    <a class="nav-link {{ request()->routeIs('pistas.*') ? 'active text-primary' : '' }}" href="{{ route('pistas.index') }}">
+                        <i class="bi bi-grid-3x3 me-1"></i>Pistas
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('tienda.index') }}">Tienda</a>
+                    <a class="nav-link {{ request()->routeIs('tienda.*') ? 'active text-primary' : '' }}" href="{{ route('tienda.index') }}">
+                        <i class="bi bi-shop me-1"></i>Tienda
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('guias.index') }}">
+                    <a class="nav-link {{ request()->routeIs('guias.*') ? 'active text-primary' : '' }}" href="{{ route('guias.index') }}">
                         <i class="bi bi-book me-1"></i>Guías
                     </a>
                 </li>
             </ul>
 
-            <div class="d-flex align-items-center">
-                <!-- Carrito -->
-                <a href="{{ route('tienda.carrito') }}" class="btn btn-link text-white me-2 position-relative">
-                    <i class="bi bi-cart3" style="font-size: 1.5rem;"></i>
-                    @if(session('carrito') && count(session('carrito')) > 0)
-                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                            {{ count(session('carrito')) }}
+            <div class="d-flex align-items-center gap-2">
+                <!-- Carrito con botón destacado -->
+                <a href="{{ route('tienda.carrito') }}" class="btn btn-outline-light position-relative" title="Ver Carrito">
+                    <i class="bi bi-cart3 me-1"></i>Carrito
+                    @php
+                        $carrito = session()->get('carrito', []);
+                        $totalItems = 0;
+                        foreach($carrito as $item) {
+                            $totalItems += $item['cantidad'] ?? 1;
+                        }
+                    @endphp
+                    @if($totalItems > 0)
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.7rem;">
+                            {{ $totalItems }}
                         </span>
                     @endif
                 </a>

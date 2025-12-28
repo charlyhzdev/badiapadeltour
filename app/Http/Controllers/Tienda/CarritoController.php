@@ -56,12 +56,21 @@ class CarritoController extends Controller
         $carrito = session()->get('carrito', []);
         
         if (isset($carrito[$id])) {
-            $cantidad = max(1, intval($request->cantidad));
-            $carrito[$id]['cantidad'] = $cantidad;
+            $action = $request->input('action');
+            
+            if ($action === 'increase') {
+                $carrito[$id]['cantidad']++;
+            } elseif ($action === 'decrease' && $carrito[$id]['cantidad'] > 1) {
+                $carrito[$id]['cantidad']--;
+            } elseif ($request->has('cantidad')) {
+                $cantidad = max(1, intval($request->cantidad));
+                $carrito[$id]['cantidad'] = $cantidad;
+            }
+            
             session()->put('carrito', $carrito);
         }
         
-        return redirect()->route('tienda.carrito');
+        return redirect()->route('tienda.carrito')->with('success', 'Cantidad actualizada');
     }
 
     public function clear()
