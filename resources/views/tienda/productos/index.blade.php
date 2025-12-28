@@ -108,15 +108,6 @@
                                 <i class="bi bi-image text-white" style="font-size: 3rem;"></i>
                             </div>
                         @endif
-                    </div> 
-                                 class="card-img-top" 
-                                 alt="{{ $producto->nombre }}" 
-                                 style="object-fit: cover; height: 100%;">
-                        @else
-                            <div class="bg-secondary d-flex align-items-center justify-content-center h-100">
-                                <i class="bi bi-image text-white" style="font-size: 3rem;"></i>
-                            </div>
-                        @endif
                     </div>
 
                     <div class="card-body d-flex flex-column">

@@ -38,22 +38,24 @@
             </ul>
 
             <div class="d-flex align-items-center gap-2">
-                <!-- Carrito con botón destacado -->
-                <a href="{{ route('tienda.carrito') }}" class="btn btn-outline-light position-relative" title="Ver Carrito">
-                    <i class="bi bi-cart3 me-1"></i>Carrito
-                    @php
-                        $carrito = session()->get('carrito', []);
-                        $totalItems = 0;
-                        foreach($carrito as $item) {
-                            $totalItems += $item['cantidad'] ?? 1;
-                        }
-                    @endphp
-                    @if($totalItems > 0)
-                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.7rem;">
-                            {{ $totalItems }}
-                        </span>
-                    @endif
-                </a>
+                <!-- Carrito solo en páginas de tienda -->
+                @if(request()->routeIs('tienda.*'))
+                    <a href="{{ route('tienda.carrito') }}" class="btn btn-outline-light position-relative" title="Ver Carrito">
+                        <i class="bi bi-cart3 me-1"></i>Carrito
+                        @php
+                            $carrito = session()->get('carrito', []);
+                            $totalItems = 0;
+                            foreach($carrito as $item) {
+                                $totalItems += $item['cantidad'] ?? 1;
+                            }
+                        @endphp
+                        @if($totalItems > 0)
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.7rem;">
+                                {{ $totalItems }}
+                            </span>
+                        @endif
+                    </a>
+                @endif
 
                 @if (Route::has('login'))
                         @auth
