@@ -6,7 +6,7 @@
 <div class="container py-5">
     <div class="row mb-4">
         <div class="col-md-8">
-            <h1 class="h3">Formulario de Reserva</h1>
+            <h1 class="h3" style="font-family: 'Gopher', sans-serif; font-weight: bold; color: #111111;">Formulario de Reserva</h1>
             <p class="text-muted">Pista: <strong>{{ $pista->nombre }}</strong> - {{ $pista->complejo->nombre }}</p>
         </div>
         <div class="col-md-4 text-end">
@@ -108,7 +108,7 @@
 
                         {{-- Botones de acción --}}
                         <div class="d-grid gap-2">
-                                <button type="submit" class="btn btn-lg btn-dark">
+                                <button type="submit" class="btn btn-lg" style="background-color: #C9FF00; color: #111111; font-family: 'Gopher', sans-serif; font-weight: bold;">
                                 Confirmar reserva
                             </button>
                             <a href="{{ route('pistas.detalle', $pista->id) }}" class="btn btn-outline-secondary">

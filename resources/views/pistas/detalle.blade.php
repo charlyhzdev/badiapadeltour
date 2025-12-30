@@ -72,7 +72,7 @@
     </div>
     <div class="row mb-4">
         <div class="col-md-8">
-            <h1 class="h3">{{ $pista->nombre ?? 'Pista' }}</h1>
+            <h1 class="h3" style="font-family: 'Gopher', sans-serif; font-weight: bold; color: #111111;">{{ $pista->nombre ?? 'Pista' }}</h1>
             <p class="text-muted lead">
                 📍 {{ $pista->complejo->nombre ?? 'Complejo' }}
             </p>
@@ -148,7 +148,7 @@
                     @auth
                         @if($pista->disponible)
                             <p class="text-muted small">Completa el formulario de reserva y asegura tu pista.</p>
-                            <a href="{{ route('reservas.formulario', $pista->id) }}" class="btn btn-lg btn-dark w-100">
+                            <a href="{{ route('reservas.formulario', $pista->id) }}" class="btn btn-lg w-100" style="background-color: #C9FF00; color: #111111; font-family: 'Gopher', sans-serif; font-weight: bold;">
                                 Reservar ahora
                             </a>
                         @else

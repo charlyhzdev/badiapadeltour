@@ -13,6 +13,14 @@ export default {
         extend: {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                gopher: ['Gopher', 'sans-serif'],
+            },
+            colors: {
+                'electric-lime': '#C9FF00',
+                'night-rider': '#111111',
+                'white-smoke': '#FFFFFF',
+                'paradiso': '#3B8080',
+                'turtle-green': '#283300',
             },
         },
     },

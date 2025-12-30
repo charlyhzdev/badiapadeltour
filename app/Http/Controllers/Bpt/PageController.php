@@ -91,4 +91,9 @@ class PageController extends Controller
             ->get();
         return view('reservas.mis-reservas', compact('reservas'));
     }
+
+    public function contacto()
+    {
+        return view('contacto');
+    }
 }

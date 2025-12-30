@@ -1,7 +1,7 @@
-<nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background-color: #000000;">
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background-color: #111111;">
     <div class="container">
-        <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}">
-            <img src="{{ url('/images/LogoPositivo.png') }}" alt="Logo" style="height:40px;" onerror="this.style.display='none'">
+        <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}" style="font-family: 'Gopher', sans-serif; font-weight: bold; color: #C9FF00;">
+            BPT
         </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
@@ -18,6 +18,9 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('pistas.index') }}">Pistas</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('contacto') }}">Contacto</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('tienda.index') }}">Tienda</a>
