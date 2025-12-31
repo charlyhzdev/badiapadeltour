@@ -95,12 +95,12 @@
     @endphp
 
     <video autoplay muted loop style="width:100%; height:500px; object-fit:cover;">
-        <source src="/assets/video.mp4" type="video/mp4">
+        <source src="/bpt/Assets/Video.mp4" type="video/mp4">
     </video>
 
     <section class="py-5" style="background-color: #283300;">
         <div class="container">
-            <img src="/assets/mapa" alt="Mapa de ubicaciones" class="img-fluid">
+            <img src="/bpt/Assets/MAPA.png" alt="Mapa de ubicaciones" class="img-fluid">
         </div>
     </section>
 
@@ -167,8 +167,8 @@
                 </div>
                 <div class="col-md-3 mb-4 mb-md-0">
                     <h6 class="text-white fw-bold mb-3" style="font-family: 'Gopher', sans-serif;">📋 Contacto</h6>
-                    <p class="text-white-50 small mb-1"><img src="/assets/mail_icon" alt="mail" style="height:16px;"> soporte@badiapadeltour.local</p>
-                    <p class="text-white-50 small mb-3"><img src="/assets/phone_icon" alt="phone" style="height:16px;"> +34 600 000 000</p>
+                    <p class="text-white-50 small mb-1"><img src="/bpt/Assets/mail_icon.svg" alt="mail" style="height:16px;"> soporte@badiapadeltour.local</p>
+                    <p class="text-white-50 small mb-3"><img src="/bpt/Assets/phone_icon.svg" alt="phone" style="height:16px;"> +34 600 000 000</p>
                 </div>
                 <div class="col-md-3">
                     <h6 class="text-white fw-bold mb-3" style="font-family: 'Gopher', sans-serif;">🌐 Síguenos</h6>
