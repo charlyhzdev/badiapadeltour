@@ -174,10 +174,9 @@
                 <div class="col-md-3">
                     <h6 class="text-white fw-bold mb-3" style="font-family: 'Gopher', sans-serif;">🌐 Síguenos</h6>
                     <div class="d-flex gap-2">
-                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-facebook"></i></a>
-                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-instagram"></i></a>
-                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-twitter-x"></i></a>
-                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="text-white-50 text-decoration-none"><img src="/bpt/Assets/facebook_icon.svg" alt="Facebook" height="24"></a>
+                        <a href="#" class="text-white-50 text-decoration-none"><img src="/bpt/Assets/instagram_icon.svg" alt="Instagram" height="24"></a>
+                        <a href="#" class="text-white-50 text-decoration-none"><img src="/bpt/Assets/chat_icon.svg" alt="Chat" height="24"></a>
                     </div>
                 </div>
             </div>
