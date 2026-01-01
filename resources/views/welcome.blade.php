@@ -29,8 +29,8 @@
 
     <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top" style="background-color: #111111;">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}" style="font-family: 'Gopher', sans-serif; font-weight: bold; color: #C9FF00;">
-                BPT
+            <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}">
+                <img src="/bpt/Assets/logo_electriclime.svg" alt="BPT" height="40">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -155,7 +155,7 @@
         <div class="container py-5 position-relative z-1">
             <div class="row">
                 <div class="col-md-3 mb-4 mb-md-0">
-                    <h5 style="font-family: 'Gopher', sans-serif; font-weight: bold; color: #C9FF00;">BPT</h5>
+                    <h5 style="font-family: 'Gopher', sans-serif; font-weight: bold; color: #C9FF00;"><img src="/bpt/Assets/logo_electriclime.svg" alt="BPT" height="30"></h5>
                     <p class="text-white-50 small mt-3"><strong>Badia Padel Tour</strong><br>Reserva tus pistas de pádel fácilmente y disfruta del juego con amigos.</p>
                 </div>
                 <div class="col-md-3 mb-4 mb-md-0">
