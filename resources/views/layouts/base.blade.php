@@ -35,6 +35,19 @@
         .hover-shadow { transition: all 0.3s ease; }
         .hover-shadow:hover { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(0, 11, 255, 0.2) !important; }
         .card:hover { border-color: #000bff !important; }
+        
+        /* Navbar enhancements */
+        .nav-link { 
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #fff !important;
+            border-bottom-color: #000bff;
+        }
+        .navbar-dark .nav-link.active {
+            font-weight: 600;
+        }
     </style>
 
     @yield('styles')

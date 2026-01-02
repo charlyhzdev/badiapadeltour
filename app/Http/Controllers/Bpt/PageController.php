@@ -61,7 +61,7 @@ class PageController extends Controller
     public function reservarFormulario($pistaId)
     {
         $pista = Pista::with('complejo')->findOrFail($pistaId);
-        return view('reservas.formulario', compact('pista'));
+        return view('reservas.crear', compact('pista'));
     }
 
     public function guardarReserva(Request $request, $pistaId)
