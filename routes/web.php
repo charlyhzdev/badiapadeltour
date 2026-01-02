@@ -73,6 +73,11 @@ Route::post('/reservar/{pistaId}', [PageController::class, 'guardarReserva'])
     ->middleware('auth')
     ->name('reservas.guardar');
 
+// Confirmación de reserva
+Route::get('/reserva/confirmacion/{id}', [PageController::class, 'confirmacionReserva'])
+    ->middleware('auth')
+    ->name('reservas.confirmacion');
+
 // Mis reservas
 Route::get('/mis-reservas', [PageController::class, 'misReservas'])
     ->middleware('auth')
@@ -132,6 +137,48 @@ Route::prefix('tienda')->middleware('auth')->group(function () {
 | RUTAS PRIVADAS (Dashboard / Perfil)
 |--------------------------------------------------------------------------
 */
+
+// API para obtener horarios disponibles
+Route::get('/api/disponibilidad/{pistaId}/{fecha}', function ($pistaId, $fecha) {
+    $pista = \App\Models\Pista::findOrFail($pistaId);
+    
+    // Horarios disponibles de 8 AM a 10 PM
+    $horariosBase = [];
+    for ($hora = 8; $hora < 22; $hora++) {
+        $horariosBase[] = str_pad($hora, 2, '0', STR_PAD_LEFT) . ':00';
+    }
+    
+    // Obtener reservas para ese día
+    $reservas = \App\Models\Reserva::where('pista_id', $pistaId)
+        ->where('fecha_reserva', $fecha)
+        ->where('estado', '!=', 'cancelada')
+        ->get(['hora_inicio', 'hora_fin']);
+    
+    // Marcar horarios como disponibles o no
+    $horarios = [];
+    foreach ($horariosBase as $hora) {
+        $disponible = true;
+        
+        foreach ($reservas as $reserva) {
+            $inicio = strtotime($reserva->hora_inicio);
+            $fin = strtotime($reserva->hora_fin);
+            $horaTiempo = strtotime($hora);
+            
+            // Si el horario está dentro de una reserva existente
+            if ($horaTiempo >= $inicio && $horaTiempo < $fin) {
+                $disponible = false;
+                break;
+            }
+        }
+        
+        $horarios[] = [
+            'hora' => $hora,
+            'disponible' => $disponible
+        ];
+    }
+    
+    return response()->json($horarios);
+});
 
 // Dashboard
 Route::get('/dashboard', function () {
