@@ -37,7 +37,6 @@
         .complex-thumb::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.35); }
         .complex-overlay-title { position: relative; z-index: 1; color: #fff; font-size: 26px; font-weight: 800; text-align: center; letter-spacing: 0.02em; text-transform: uppercase; }
         .complex-body { padding: 14px 16px 18px; text-align: left; color: #000; }
-        .complex-sub { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #111; }
         .complex-meta { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: #1e1e1e; display: flex; align-items: center; gap: 6px; }
         .complex-text { margin: 0 0 12px; font-size: 12px; color: #3a3a3a; line-height: 1.4; }
         .complex-btn { background: var(--electric); color: #000; border: none; border-radius: 6px; padding: 10px 0; font-weight: 800; font-size: 12px; width: 100%; text-transform: uppercase; }
@@ -79,7 +78,7 @@
             <div class="hero-content">
                 <div class="hero-kicker">PADEL CLUB</div>
                 <h1 class="hero-title">Live The<br>Experience</h1>
-                <a class="hero-cta" href="#">VER COMPLEJOS</a>
+                <a class="hero-cta" href="{{ route('complejos.index') }}">VER COMPLEJOS</a>
             </div>
         </div>
     </section>
@@ -88,20 +87,20 @@
         <div class="container">
             <div class="stats-grid">
                 <div class="stat">
-                    <p class="stat-number">14<span class="plus">+</span></p>
-                    <p class="stat-label">Complejos Deportivos</p>
+                    <p class="stat-number">{{ $stats['pistas'] ?? 0 }}<span class="plus">+</span></p>
+                    <p class="stat-label">Pistas Disponibles</p>
                 </div>
                 <div class="stat">
-                    <p class="stat-number">2.371<span class="plus">+</span></p>
+                    <p class="stat-number">{{ $stats['usuarios'] ?? 0 }}<span class="plus">+</span></p>
                     <p class="stat-label">Usuarios Registrados</p>
                 </div>
                 <div class="stat">
-                    <p class="stat-number">9<span class="plus">+</span></p>
-                    <p class="stat-label">Años Experiencia</p>
+                    <p class="stat-number">{{ $stats['complejos'] ?? 0 }}<span class="plus">+</span></p>
+                    <p class="stat-label">Complejos Deportivos</p>
                 </div>
                 <div class="stat">
-                    <p class="stat-number">79<span class="plus">+</span></p>
-                    <p class="stat-label">Productos Físicos</p>
+                    <p class="stat-number">{{ $stats['reservas'] ?? 0 }}<span class="plus">+</span></p>
+                    <p class="stat-label">Reservas Realizadas</p>
                 </div>
             </div>
         </div>
@@ -112,41 +111,28 @@
             <h4>Nuestros Complejos</h4>
             <h2>Elige Dónde Quieres Jugar</h2>
             <div class="complex-grid">
-                <div class="complex-card">
-                    <div class="complex-thumb" style="background-image:url('/assets/complejos/complejo_badia.png')">
-                        <h3 class="complex-overlay-title">BADIA DEL<br>VALLÉS</h3>
+                @php
+                    $imagenes = [
+                        'Badia Del Vallés' => '/assets/complejos/complejo_badia.png',
+                        'Sabadell' => '/assets/complejos/complejo_sabadell.png',
+                        'Cerdanyola Del Vallés' => '/assets/complejos/complejo_cerdanyola.png',
+                    ];
+                @endphp
+                
+                @foreach($complejos->take(3) as $complejo)
+                    <div class="complex-card">
+                        <div class="complex-thumb" style="background-image:url('{{ $imagenes[$complejo->nombre] ?? '/assets/complejos/complejo_badia.png' }}')">
+                            <h3 class="complex-overlay-title">{{ strtoupper($complejo->nombre) }}</h3>
+                        </div>
+                        <div class="complex-body">
+                            <p class="complex-meta">📍 {{ $complejo->direccion }}</p>
+                            <p class="complex-text">{{ $complejo->descripcion ?? 'Pistas de pádel de primer nivel con tecnología de última generación.' }}</p>
+                            <a href="{{ route('pistas.index', ['complejo_id' => $complejo->id]) }}" class="complex-btn" style="display: inline-block; text-align: center; text-decoration: none;">VER PISTAS DEL COMPLEJO</a>
+                        </div>
                     </div>
-                    <div class="complex-body">
-                        <p class="complex-sub">Badia Padel Center</p>
-                        <p class="complex-meta">📍 Complejo Deportivo Sergio Busquets</p>
-                        <p class="complex-text">Pistas de pádel de primer nivel con pistas con tecnología de última generación.</p>
-                        <button class="complex-btn" type="button">Ver pista</button>
-                    </div>
-                </div>
-                <div class="complex-card">
-                    <div class="complex-thumb" style="background-image:url('/assets/complejos/complejo_sabadell.png')">
-                        <h3 class="complex-overlay-title">SABADELL</h3>
-                    </div>
-                    <div class="complex-body">
-                        <p class="complex-sub">Badia Padel Center</p>
-                        <p class="complex-meta">📍 Complejo Deportivo Sergio Busquets</p>
-                        <p class="complex-text">Pistas de pádel de primer nivel con pistas con tecnología de última generación.</p>
-                        <button class="complex-btn" type="button">Ver pista</button>
-                    </div>
-                </div>
-                <div class="complex-card">
-                    <div class="complex-thumb" style="background-image:url('/assets/complejos/complejo_cerdanyola.png')">
-                        <h3 class="complex-overlay-title">CERDANYOLA<br>DEL VALLÉS</h3>
-                    </div>
-                    <div class="complex-body">
-                        <p class="complex-sub">Badia Padel Center</p>
-                        <p class="complex-meta">📍 Complejo Deportivo Sergio Busquets</p>
-                        <p class="complex-text">Pistas de pádel de primer nivel con pistas con tecnología de última generación.</p>
-                        <button class="complex-btn" type="button">Ver pista</button>
-                    </div>
-                </div>
+                @endforeach
             </div>
-            <a class="complex-cta" href="#">VER TODOS LOS COMPLEJOS</a>
+            <a class="complex-cta" href="{{ route('complejos.index') }}">VER TODOS LOS COMPLEJOS</a>
         </div>
     </section>
 
