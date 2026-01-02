@@ -13,16 +13,17 @@ class PageController extends Controller
 {
     public function home()
     {
-        $complejos = Complejo::all();
+        $complejos = Complejo::with('pistas')->get();
         
-        // Imágenes de ejemplo para los complejos
-        $complexImages = [
-            'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=500',
-            'https://images.unsplash.com/photo-1622163642998-1ea32b0bbc67?w=500',
-            'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=500',
+        // Estadísticas dinámicas desde la base de datos
+        $stats = [
+            'pistas' => \App\Models\Pista::count(),
+            'usuarios' => \App\Models\User::count(),
+            'complejos' => Complejo::count(),
+            'reservas' => Reserva::count(),
         ];
         
-        return view('welcome', compact('complejos', 'complexImages'));
+        return view('welcome', compact('complejos', 'stats'));
     }
 
     public function tienda()
@@ -42,14 +43,23 @@ class PageController extends Controller
 
     public function complejos()
     {
-        $complejos = Complejo::all();
+        $complejos = Complejo::withCount('pistas')->get();
         return view('complejos.index', compact('complejos'));
     }
 
-    public function pistas()
+    public function pistas(Request $request)
     {
-        $pistas = Pista::with('complejo')->get();
-        return view('pistas.index', compact('pistas'));
+        $complejoId = $request->query('complejo_id');
+        
+        if ($complejoId) {
+            $complejo = Complejo::findOrFail($complejoId);
+            $pistas = Pista::where('complejo_id', $complejoId)->with('complejo')->get();
+        } else {
+            $complejo = null;
+            $pistas = Pista::with('complejo')->get();
+        }
+        
+        return view('pistas.index', compact('pistas', 'complejo'));
     }
 
     public function pistaDetalle($id)
@@ -69,30 +79,112 @@ class PageController extends Controller
     public function reservarFormulario($pistaId)
     {
         $pista = Pista::with('complejo')->findOrFail($pistaId);
-        return view('reservas.crear', compact('pista'));
+        
+        // Obtener horario de disponibilidad (8 AM a 10 PM)
+        $horariosDisponibles = [];
+        for ($hora = 8; $hora < 22; $hora++) {
+            $horariosDisponibles[] = str_pad($hora, 2, '0', STR_PAD_LEFT) . ':00';
+        }
+        
+        // Obtener próximos 30 días
+        $diasDisponibles = [];
+        for ($i = 0; $i < 30; $i++) {
+            $fecha = now()->addDays($i)->format('Y-m-d');
+            $diasDisponibles[] = $fecha;
+        }
+        
+        return view('reservas.formulario', compact('pista', 'horariosDisponibles', 'diasDisponibles'));
     }
 
     public function guardarReserva(Request $request, $pistaId)
     {
+        $pista = Pista::findOrFail($pistaId);
+        
+        // Validar campos
         $validated = $request->validate([
-            'fecha' => 'required|date',
-            'hora_inicio' => 'required',
-            'hora_fin' => 'required',
+            'fecha' => 'required|date|after_or_equal:today',
+            'hora_inicio' => 'required|date_format:H:i',
+            'hora_fin' => 'required|date_format:H:i',
+        ], [
+            'fecha.required' => 'La fecha es requerida.',
+            'fecha.date' => 'La fecha debe ser válida.',
+            'fecha.after_or_equal' => 'La fecha debe ser hoy o una fecha futura.',
+            'hora_inicio.required' => 'La hora de inicio es requerida.',
+            'hora_inicio.date_format' => 'La hora de inicio debe estar en formato HH:mm.',
+            'hora_fin.required' => 'La hora de fin es requerida.',
+            'hora_fin.date_format' => 'La hora de fin debe estar en formato HH:mm.',
         ]);
 
-        Reserva::create([
+        // Validar que la hora de fin sea después de la hora de inicio
+        $horaInicioMinutos = intval(substr($validated['hora_inicio'], 0, 2)) * 60 + intval(substr($validated['hora_inicio'], 3, 2));
+        $horaFinMinutos = intval(substr($validated['hora_fin'], 0, 2)) * 60 + intval(substr($validated['hora_fin'], 3, 2));
+        
+        if ($horaFinMinutos <= $horaInicioMinutos) {
+            return back()->withErrors([
+                'hora_fin' => 'La hora de fin debe ser posterior a la hora de inicio.'
+            ])->withInput();
+        }
+
+        // Verificar disponibilidad: buscar conflictos con reservas existentes
+        $reservasExistentes = Reserva::where('pista_id', $pistaId)
+            ->where('fecha_reserva', $validated['fecha'])
+            ->where('estado', '!=', 'cancelada')
+            ->get();
+
+        foreach ($reservasExistentes as $reserva) {
+            $reservaInicioMinutos = intval(substr($reserva->hora_inicio, 0, 2)) * 60 + intval(substr($reserva->hora_inicio, 3, 2));
+            $reservaFinMinutos = intval(substr($reserva->hora_fin, 0, 2)) * 60 + intval(substr($reserva->hora_fin, 3, 2));
+            
+            // Verificar solapamiento: si hay solapamiento, rechazar
+            if ($horaInicioMinutos < $reservaFinMinutos && $horaFinMinutos > $reservaInicioMinutos) {
+                return back()->withErrors([
+                    'horario' => 'El horario seleccionado no está disponible. Por favor, elige otro horario.'
+                ])->withInput();
+            }
+        }
+
+        // Calcular precio total basado en las horas
+        $horas = ($horaFinMinutos - $horaInicioMinutos) / 60;
+        $precioTotal = $horas * $pista->precio_hora;
+
+        $reserva = Reserva::create([
             'user_id' => Auth::id(),
             'pista_id' => $pistaId,
-            'fecha' => $validated['fecha'],
+            'fecha_reserva' => $validated['fecha'],
             'hora_inicio' => $validated['hora_inicio'],
             'hora_fin' => $validated['hora_fin'],
+            'precio_total' => $precioTotal,
+            'estado' => 'confirmada',
         ]);
 
-        return redirect()->route('reservas.mis-reservas')->with('success', 'Reserva creada exitosamente');
+        return redirect()->route('reservas.confirmacion', $reserva->id)->with('success', 'Reserva creada exitosamente');
+    }
+
+    public function confirmacionReserva($id)
+    {
+        $reserva = Reserva::with(['pista.complejo', 'user'])->findOrFail($id);
+        
+        // Verificar que la reserva pertenece al usuario autenticado
+        if ($reserva->user_id !== Auth::id()) {
+            abort(403, 'No tienes permiso para ver esta reserva');
+        }
+        
+        return view('reservas.confirmacion', compact('reserva'));
     }
 
     public function contacto()
     {
         return view('contacto');
+    }
+
+    public function misReservas()
+    {
+        $reservas = Reserva::with(['pista.complejo'])
+            ->where('user_id', Auth::id())
+            ->orderBy('fecha_reserva', 'desc')
+            ->orderBy('hora_inicio', 'desc')
+            ->get();
+            
+        return view('reservas.mis-reservas', compact('reservas'));
     }
 }
