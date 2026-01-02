@@ -48,9 +48,22 @@
             height: 100%;
             object-fit: cover;
         }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
         .map-section {
-            background-color: #283300;
+            background-color: #111111;
             padding: 50px 0;
+            color: #FFFFFF;
         }
         .map-section img {
             max-width: 100%;
@@ -72,7 +85,7 @@
             margin-bottom: 20px;
         }
         .footer {
-            background-color: #111111;
+            background-color: #3B8080;
             color: #FFFFFF;
             padding: 50px 0;
         }
@@ -109,10 +122,13 @@
                         <a class="nav-link text-white" href="{{ route('pistas.index') }}">Pistas</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="{{ route('contacto') }}">Contacto</a>
+                        <a class="nav-link text-white" href="#">Torneos</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link text-white" href="{{ route('tienda.index') }}">Tienda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ route('contacto') }}">Contacto</a>
                     </li>
                 </ul>
                 <div class="d-flex">
@@ -137,12 +153,49 @@
             <source src="/bpt/Assets/Video.mp4" type="video/mp4">
             Your browser does not support the video tag.
         </video>
+        <div class="hero-overlay">
+            <div class="container h-100 d-flex align-items-center">
+                <div class="text-white">
+                    <h1 style="font-weight: bold; font-size: 3rem;">PADEL CLUB</h1>
+                    <h2 style="font-weight: normal; font-size: 2rem;">LIVE THE EXPERIENCE</h2>
+                    <a href="{{ route('complejos.index') }}" class="btn btn-primary btn-lg mt-3">VER COMPLEJOS</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contador Section -->
+    <section class="contador-section py-5" style="background-color: #FFFFFF;">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <h3 style="font-weight: bold; color: #C9FF00;">14</h3>
+                    <p style="font-weight: normal; color: #111111;">complejos deportivos</p>
+                </div>
+                <div class="col-md-3">
+                    <h3 style="font-weight: bold; color: #C9FF00;">2.371+</h3>
+                    <p style="font-weight: normal; color: #111111;">usuarios registrados</p>
+                </div>
+                <div class="col-md-3">
+                    <h3 style="font-weight: bold; color: #C9FF00;">9+</h3>
+                    <p style="font-weight: normal; color: #111111;">años de experiencia</p>
+                </div>
+                <div class="col-md-3">
+                    <h3 style="font-weight: bold; color: #C9FF00;">79+</h3>
+                    <p style="font-weight: normal; color: #111111;">productos físicos</p>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- Map Section -->
     <section class="map-section">
         <div class="container">
-            <div class="row justify-content-center">
+            <div class="row justify-content-center text-center">
+                <div class="col-12 mb-4">
+                    <h2 style="font-weight: bold; color: #C9FF00;">Ubicaciones</h2>
+                    <h3 style="font-weight: normal; color: #FFFFFF;">SEGUIMOS CRECIENDO DIA A DIA</h3>
+                </div>
                 <div class="col-12">
                     <img src="/bpt/Assets/MAPA.png" alt="Mapa de ubicaciones" class="img-fluid">
                 </div>
@@ -155,18 +208,28 @@
         <div class="container">
             <div class="row text-center mb-5">
                 <div class="col-12">
-                    <h6 class="text-paradiso text-uppercase" style="font-weight: normal;">Nuestras Instalaciones</h6>
+                    <h6 class="text-paradiso text-uppercase" style="font-weight: normal;">Nuestros Complejos</h6>
                     <h2 style="font-weight: bold; color: #111111;">Elige dónde quieres jugar</h2>
                     <p style="font-weight: normal; color: #111111;">Contamos con múltiples complejos equipados con las mejores pistas indoor y outdoor.</p>
                 </div>
             </div>
             <div class="row">
-                @forelse($complejos as $complejo)
+                @forelse($complejos as $index => $complejo)
+                    @php
+                        $images = [
+                            '/bpt/Assets/complejo1.jpg', // Assuming images are there
+                            '/bpt/Assets/complejo2.jpg',
+                            '/bpt/Assets/complejo3.jpg',
+                        ];
+                        $img = $images[$index % count($images)] ?? '/bpt/Assets/logo_electriclime.svg';
+                    @endphp
                 <div class="col-md-4 mb-4">
                     <div class="card feature-card">
+                        <img src="{{ $img }}" class="card-img-top" alt="{{ $complejo->nombre }}" style="height: 200px; object-fit: cover;">
                         <div class="card-body">
                             <h5 class="card-title" style="font-weight: bold;">{{ $complejo->nombre }}</h5>
                             <p class="card-text" style="font-weight: normal;">{{ $complejo->descripcion ?? 'Instalaciones de primera calidad.' }}</p>
+                            <p class="card-text" style="font-weight: normal; color: #3B8080;">{{ $complejo->direccion }}</p>
                             <a href="{{ route('pistas.index') }}" class="btn btn-primary">Ver Pistas</a>
                         </div>
                     </div>
@@ -193,6 +256,8 @@
                     <ul class="list-unstyled">
                         <li><a href="{{ route('home') }}">Inicio</a></li>
                         <li><a href="{{ route('pistas.index') }}">Pistas</a></li>
+                        <li><a href="#">Torneos</a></li>
+                        <li><a href="{{ route('tienda.index') }}">Tienda</a></li>
                         <li><a href="{{ route('contacto') }}">Contacto</a></li>
                     </ul>
                 </div>
@@ -200,12 +265,14 @@
                     <h5>Contacto</h5>
                     <p style="font-weight: normal;"><img src="/bpt/Assets/mail_icon.svg" alt="mail" height="16"> info@bpt.com</p>
                     <p style="font-weight: normal;"><img src="/bpt/Assets/phone_icon.svg" alt="phone" height="16"> +34 600 000 000</p>
+                    <p style="font-weight: normal;"><img src="/bpt/Assets/location_icon.svg" alt="location" height="16"> Badia del Vallès</p>
                 </div>
                 <div class="col-md-3">
                     <h5>Síguenos</h5>
                     <div class="d-flex gap-2">
                         <a href="#"><img src="/bpt/Assets/facebook_icon.svg" alt="Facebook" height="24"></a>
                         <a href="#"><img src="/bpt/Assets/instagram_icon.svg" alt="Instagram" height="24"></a>
+                        <a href="#"><img src="/bpt/Assets/chat_icon.svg" alt="Chat" height="24"></a>
                     </div>
                 </div>
             </div>
