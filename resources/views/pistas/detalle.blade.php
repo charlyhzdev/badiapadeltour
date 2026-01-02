@@ -5,51 +5,6 @@
 @section('content')
 <div class="container py-5">
     @php
-        // Try to find local images in resources/images and public/images
-        $localFiles = [];
-
-        // resource images under pistas/{id}
-        $rDirById = resource_path('images/pistas/' . $pista->id);
-        if (is_dir($rDirById)) {
-            foreach (glob($rDirById . '/*.{jpg,jpeg,png,gif,webp}', GLOB_BRACE) as $f) {
-                $localFiles[] = url('/images/' . basename($f));
-            }
-        }
-
-        // public images under pistas/{id}
-        $pDirById = public_path('images/pistas/' . $pista->id);
-        if (is_dir($pDirById)) {
-            foreach (glob($pDirById . '/*.{jpg,jpeg,png,gif,webp}', GLOB_BRACE) as $f) {
-                $localFiles[] = asset('images/pistas/' . basename($f));
-            }
-        }
-
-        // numeric images in resources/images root (1.jpg,2.jpg...)
-        $resRoot = resource_path('images');
-        if (is_dir($resRoot)) {
-            foreach (glob($resRoot . '/[0-9]*.{jpg,jpeg,png,gif,webp}', GLOB_BRACE) as $f) {
-                $localFiles[] = url('/images/' . basename($f));
-            }
-        }
-
-        // public root patterns
-        foreach (glob(public_path('images/*.{jpg,jpeg,png,gif,webp}'), GLOB_BRACE) as $f) {
-            $localFiles[] = asset('images/' . basename($f));
-        }
-
-        // Remove duplicates preserving order
-        $images = array_values(array_unique($localFiles));
-
-        // Fallback to Unsplash if no local images found
-        if (empty($images)) {
-            $query = $pista->tipo ? urlencode($pista->tipo . ' padel') : 'padel';
-            $images = [
-                "https://source.unsplash.com/1200x500/?{$query},padel",
-                "https://source.unsplash.com/1200x500/?padel,court",
-                "https://source.unsplash.com/1200x500/?tennis,court",
-            ];
-        }
-    @endphp
 
     <div class="mb-4">
         <div id="pistaHeroCarousel" class="carousel slide rounded shadow-sm" data-bs-ride="carousel" data-bs-touch="true" style="max-height: 300px; overflow: hidden;">

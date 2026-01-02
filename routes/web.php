@@ -48,6 +48,7 @@ Route::get('/pistas/{id}', [PageController::class, 'pistaDetalle'])
 // Página de contacto
 Route::get('/contacto', [PageController::class, 'contacto'])
     ->name('contacto');
+<<<<<<< HEAD
 
 // Página informativa de tienda (landing / info)
 Route::get('/tienda', [PageController::class, 'tienda'])
@@ -56,6 +57,8 @@ Route::get('/tienda', [PageController::class, 'tienda'])
 // Página informativa de tienda (landing / info)
 Route::get('/tienda', [PageController::class, 'tienda'])
     ->name('tienda.index');
+=======
+>>>>>>> 77ee55725e888d4075bd9d67ce15336e98d4c328
 
 /*
 |--------------------------------------------------------------------------

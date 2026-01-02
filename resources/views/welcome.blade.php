@@ -4,7 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BPT - Badia Padel Tour</title>
+<<<<<<< HEAD
     <link rel="icon" href="/favicon.png">
+=======
+>>>>>>> 77ee55725e888d4075bd9d67ce15336e98d4c328
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
@@ -201,11 +204,18 @@
 </head>
 <body>
 
+<<<<<<< HEAD
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg">
         <div class="container">
             <a class="navbar-brand" href="{{ route('home') }}">
                 <img src="/bpt/Assets/logo_electriclime.svg" alt="BPT">
+=======
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top" style="background-color: #111111;">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}" style="font-family: 'Gopher', sans-serif; font-weight: bold; color: #C9FF00;">
+                BPT
+>>>>>>> 77ee55725e888d4075bd9d67ce15336e98d4c328
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -244,6 +254,7 @@
         </div>
     </nav>
 
+<<<<<<< HEAD
     <!-- Hero Section -->
     <section class="hero">
         <video autoplay muted loop>
@@ -265,6 +276,102 @@
                 <div class="col-md-3 stat">
                     <h3>14</h3>
                     <p>complejos deportivos</p>
+=======
+    @php
+        // Build hero images list from resources/images 1.jpg,2.jpg,... fallback to Unsplash
+        $heroImages = [];
+        $resDir = resource_path('images');
+        if (is_dir($resDir)) {
+            foreach (glob($resDir . '/[0-9]*.{jpg,jpeg,png,gif,webp}', GLOB_BRACE) as $f) {
+                $heroImages[] = url('/images/' . basename($f));
+            }
+        }
+        if (empty($heroImages)) {
+            $heroImages = [
+                'https://images.unsplash.com/photo-1626245347648-8a8b21c4484b?q=80&w=2070&auto=format&fit=crop',
+            ];
+        }
+
+        // Load images for complex cards (use numeric images from resources or Unsplash fallback)
+        $complexImages = [];
+        $resDir = resource_path('images');
+        if (is_dir($resDir)) {
+            foreach (glob($resDir . '/[0-9]*.{jpg,jpeg,png,gif,webp}', GLOB_BRACE) as $f) {
+                $complexImages[] = url('/images/' . basename($f));
+            }
+        }
+        if (empty($complexImages)) {
+            $complexImages = [
+                'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1554284126-aa88f22d8d62?q=80&w=800&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1541534401786-2a5f6f9d8b3b?q=80&w=800&auto=format&fit=crop',
+            ];
+        }
+    @endphp
+
+    <video autoplay muted loop style="width:100%; height:500px; object-fit:cover;">
+        <source src="/assets/video.mp4" type="video/mp4">
+    </video>
+
+    <section class="py-5" style="background-color: #283300;">
+        <div class="container">
+            <img src="/assets/mapa" alt="Mapa de ubicaciones" class="img-fluid">
+        </div>
+    </section>
+
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h6 class="text-uppercase fw-bold" style="color: #3B8080; font-family: 'Gopher', sans-serif;">Nuestras Instalaciones</h6>
+            <h2 class="fw-bold" style="font-family: 'Gopher', sans-serif; color: #111111;">Elige dónde quieres jugar</h2>
+            <p class="text-muted">Contamos con múltiples complejos equipados con las mejores pistas indoor y outdoor.</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @forelse($complejos as $index => $complejo)
+                @php $img = $complexImages[$index % count($complexImages)]; @endphp
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 overflow-hidden hover-shadow transition" style="cursor: pointer;">
+                        <div class="position-relative" style="height:220px; overflow:hidden;">
+                            <img src="{{ $img }}" alt="{{ $complejo->nombre }}" class="w-100 h-100" style="object-fit:cover;">
+                            @if($complejo->activo)
+                                <span class="badge bg-primary position-absolute top-3 end-3">Abierto</span>
+                            @endif
+                        </div>
+                        
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-dark mb-2">{{ $complejo->nombre }}</h5>
+                            <p class="card-text text-muted small mb-3">
+                                <i class="bi bi-geo-alt-fill"></i> {{ $complejo->direccion }}
+                            </p>
+                            <p class="card-text text-secondary small">
+                                {{ $complejo->descripcion ?? 'Disfruta de nuestras instalaciones de primera calidad.' }}
+                            </p>
+                        </div>
+                        <div class="card-footer bg-light border-0 pb-3 pt-0">
+                            <a href="{{ route('pistas.index') }}" class="btn w-100" style="background-color: #C9FF00; color: #111111; font-family: 'Gopher', sans-serif; font-weight: bold;">
+                                <i class="bi bi-play"></i> Ver Pistas
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="col-12">
+                    <div class="alert alert-warning text-center p-5" role="alert">
+                        <h4 class="alert-heading">Aún no hay complejos activos</h4>
+                        <p>Accede al panel de administración para crear el primero.</p>
+                    </div>
+                </div>
+            @endforelse
+        </div>
+    </div>
+
+    <footer class="text-white mt-5 position-relative overflow-hidden" style="background-color: #111111;">
+        <div class="container py-5 position-relative z-1">
+            <div class="row">
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5 style="font-family: 'Gopher', sans-serif; font-weight: bold; color: #C9FF00;">BPT</h5>
+                    <p class="text-white-50 small mt-3"><strong>Badia Padel Tour</strong><br>Reserva tus pistas de pádel fácilmente y disfruta del juego con amigos.</p>
+>>>>>>> 77ee55725e888d4075bd9d67ce15336e98d4c328
                 </div>
                 <div class="col-md-3 stat">
                     <h3>2.371+</h3>
@@ -314,11 +421,27 @@
                         <li><a href="{{ route('contacto') }}">Contacto</a></li>
                     </ul>
                 </div>
+<<<<<<< HEAD
                 <div class="col-md-4 contact-section">
                     <h5>Contacto</h5>
                     <p><img src="/bpt/Assets/location_icon.svg" alt="location">Badia del Vallès, Barcelona</p>
                     <p><img src="/bpt/Assets/mail_icon.svg" alt="mail">info@bpt.com</p>
                     <p><img src="/bpt/Assets/phone_icon.svg" alt="phone">+34 600 000 000</p>
+=======
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h6 class="text-white fw-bold mb-3" style="font-family: 'Gopher', sans-serif;">📋 Contacto</h6>
+                    <p class="text-white-50 small mb-1"><img src="/assets/mail_icon" alt="mail" style="height:16px;"> soporte@badiapadeltour.local</p>
+                    <p class="text-white-50 small mb-3"><img src="/assets/phone_icon" alt="phone" style="height:16px;"> +34 600 000 000</p>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="text-white fw-bold mb-3">🌐 Síguenos</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-linkedin"></i></a>
+                    </div>
+>>>>>>> 77ee55725e888d4075bd9d67ce15336e98d4c328
                 </div>
             </div>
             <hr>

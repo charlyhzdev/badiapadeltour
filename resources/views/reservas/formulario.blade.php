@@ -37,19 +37,19 @@
 
                         {{-- Fecha de reserva --}}
                         <div class="mb-3">
-                            <label for="fecha_reserva" class="form-label">
+                            <label for="fecha" class="form-label">
                                 Fecha de reserva <span class="text-danger">*</span>
                             </label>
                             <input 
                                 type="date" 
-                                class="form-control @error('fecha_reserva') is-invalid @enderror" 
-                                id="fecha_reserva"
-                                name="fecha_reserva"
-                                value="{{ old('fecha_reserva') }}"
+                                class="form-control @error('fecha') is-invalid @enderror" 
+                                id="fecha"
+                                name="fecha"
+                                value="{{ old('fecha') }}"
                                 min="{{ now()->format('Y-m-d') }}"
                                 required
                             >
-                            @error('fecha_reserva')
+                            @error('fecha')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
                             @enderror
                         </div>
