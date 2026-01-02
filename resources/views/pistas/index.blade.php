@@ -32,7 +32,7 @@
 
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3">Pistas disponibles</h1>
+        <h1 class="h3" style="font-family: 'Gopher', sans-serif; font-weight: bold; color: #111111;">Pistas disponibles</h1>
         <a href="{{ route('home') }}" class="btn btn-secondary">Volver</a>
     </div>
 
@@ -49,7 +49,7 @@
                         <p class="card-text">Precio/hora: <strong>€{{ number_format($pista->precio_hora ?? 0, 2) }}</strong></p>
                     </div>
                     <div class="card-footer bg-white d-flex justify-content-between align-items-center">
-                        <a href="{{ route('pistas.detalle', $pista->id) }}" class="btn btn-dark">Ver pista</a>
+                        <a href="{{ route('pistas.detalle', $pista->id) }}" class="btn" style="background-color: #C9FF00; color: #111111; font-family: 'Gopher', sans-serif; font-weight: bold;">Ver pista</a>
                         <small class="text-muted">{{ $pista->disponible ? 'Disponible' : 'No disponible' }}</small>
                     </div>
                 </div>

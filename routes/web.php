@@ -45,6 +45,14 @@ Route::get('/pistas', [PageController::class, 'pistas'])
 Route::get('/pistas/{id}', [PageController::class, 'pistaDetalle'])
     ->name('pistas.detalle');
 
+// Página de contacto
+Route::get('/contacto', [PageController::class, 'contacto'])
+    ->name('contacto');
+
+// Página informativa de tienda (landing / info)
+Route::get('/tienda', [PageController::class, 'tienda'])
+    ->name('tienda.index');
+
 // Página informativa de tienda (landing / info)
 Route::get('/tienda', [PageController::class, 'tienda'])
     ->name('tienda.index');
@@ -132,21 +140,10 @@ Route::get('/dashboard', function () {
 
 // Perfil (Breeze)
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
-    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::patch('/profile/medidas', [ProfileController::class, 'updateMedidas'])->name('profile.update-medidas');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
-
-/*
-|--------------------------------------------------------------------------
-| GUÍAS Y RECOMENDACIONES
-|--------------------------------------------------------------------------
-*/
-Route::get('/guias', function () {
-    return view('guias.index');
-})->name('guias.index');
 
 /*
 |--------------------------------------------------------------------------

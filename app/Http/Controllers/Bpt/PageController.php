@@ -55,7 +55,15 @@ class PageController extends Controller
     public function pistaDetalle($id)
     {
         $pista = Pista::with('complejo')->findOrFail($id);
-        return view('pistas.detalle', compact('pista'));
+        
+        // Imágenes de ejemplo para la pista
+        $images = [
+            'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=800', // Pista de pádel
+            'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800', // Otra pista
+            'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=800', // Más pistas
+        ];
+        
+        return view('pistas.detalle', compact('pista', 'images'));
     }
 
     public function reservarFormulario($pistaId)
@@ -83,12 +91,8 @@ class PageController extends Controller
         return redirect()->route('reservas.mis-reservas')->with('success', 'Reserva creada exitosamente');
     }
 
-    public function misReservas()
+    public function contacto()
     {
-        $reservas = Reserva::with('pista.complejo')
-            ->where('user_id', Auth::id())
-            ->orderBy('fecha', 'desc')
-            ->get();
-        return view('reservas.mis-reservas', compact('reservas'));
+        return view('contacto');
     }
 }

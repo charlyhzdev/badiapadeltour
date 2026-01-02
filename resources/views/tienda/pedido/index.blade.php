@@ -1,6 +1,4 @@
-@extends('layouts.base')
-
-@section('title', 'Mis Pedidos - Badia Padel Tour')
+@extends('layouts.app')
 
 @section('content')
 <div class="container py-5">

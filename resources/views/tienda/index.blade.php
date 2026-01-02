@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tienda Profesional - Badia Padel Tour</title>
+    <title>Tienda BPT</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <style>
@@ -17,6 +17,13 @@
             padding: 80px 0 60px;
             position: relative;
             overflow: hidden;
+        }
+        .login-icon {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
         .category-card {
             transition: all 0.3s ease;
@@ -95,6 +102,14 @@
 <body>
     @include('layouts.nav_public')
 
+    @guest
+        <div class="login-icon">
+            <a href="{{ route('login') }}" class="btn btn-primary rounded-circle" style="width: 55px; height: 55px; display: flex; align-items: center; justify-content: center;" title="Iniciar Sesión">
+                <i class="bi bi-person-fill fs-3"></i>
+            </a>
+        </div>
+    @endguest
+
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show m-3" role="alert">
             {{ session('success') }}
@@ -111,9 +126,11 @@
                 <a href="#categorias" class="btn btn-light btn-lg px-4">
                     <i class="bi bi-grid-3x3-gap me-2"></i>Ver Categorías
                 </a>
-                <a href="{{ route('tienda.productos') }}" class="btn btn-outline-light btn-lg px-4">
-                    <i class="bi bi-bag me-2"></i>Ver Todo el Catálogo
-                </a>
+                @auth
+                    <a href="{{ route('tienda.productos') }}" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-bag me-2"></i>Ver Todo el Catálogo
+                    </a>
+                @endauth
             </div>
         </div>
     </section>
@@ -145,7 +162,6 @@
     </section>
 
     <!-- Productos Destacados -->
-    @if($destacados->count() > 0)
     <section class="py-5 bg-light">
         <div class="container">
             <div class="text-center mb-5">
@@ -163,12 +179,10 @@
                             @endif
                             
                             <div class="position-relative overflow-hidden" style="height: 220px;">
-                                <img src="{{ $producto->imagen }}" 
+                                <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=400&h=400&fit=crop" 
                                      class="card-img-top" 
                                      alt="{{ $producto->nombre }}" 
-                                     style="object-fit: cover; height: 100%; cursor: pointer;"
-                                     onclick="window.location='{{ route('tienda.producto', $producto->id) }}'"
-                                     onerror="this.src='https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=400&h=400&fit=crop'">
+                                     style="object-fit: cover; height: 100%;">
                             </div>
                             
                             <div class="card-body d-flex flex-column">
@@ -181,8 +195,8 @@
                                         <small class="text-muted">Stock: {{ $producto->stock }}</small>
                                     </div>
                                     @if($producto->stock > 0)
-                                        <a href="{{ route('tienda.producto', $producto->id) }}" class="btn btn-primary w-100 btn-sm">
-                                            <i class="bi bi-eye me-1"></i> Ver Detalles
+                                        <a href="{{ route('tienda.carrito.add', $producto->id) }}" class="btn btn-primary w-100 btn-sm">
+                                            <i class="bi bi-cart-plus me-1"></i> Añadir
                                         </a>
                                     @else
                                         <button class="btn btn-secondary w-100 btn-sm" disabled>Sin Stock</button>
@@ -193,29 +207,29 @@
                     </div>
                 @endforeach
             </div>
-            <div class="text-center mt-4">
-                <a href="{{ route('tienda.productos') }}" class="btn btn-primary btn-lg px-5">
-                    <i class="bi bi-arrow-right me-2"></i>Ver Todos los Destacados
+            
+            <div class="text-center mt-5">
+                <a href="{{ route('tienda.productos', ['destacados' => 1]) }}" class="btn btn-primary btn-lg">
+                    Ver Todos los Destacados <i class="bi bi-arrow-right ms-2"></i>
                 </a>
             </div>
         </div>
     </section>
-    @endif
 
-    <!-- Confían en Nosotros -->
+    <!-- Jugadores Profesionales -->
     <section class="py-5">
         <div class="container">
             <div class="text-center mb-5">
                 <h2 class="section-title fw-bold">Confían en Nosotros</h2>
                 <p class="text-muted mt-3">Equipamiento usado por profesionales del World Padel Tour</p>
             </div>
+            
             <div class="row g-4">
                 <div class="col-md-6 col-lg-3">
                     <div class="pro-player-card">
-                        <img src="https://www.worldpadeltour.com/sites/default/files/styles/jugador_ficha/public/jugadores/24/ale-galan-ficha-wpt-2024.jpg?itok=oW5f8xpP" 
-                             alt="Ale Galán" 
-                             style="width: 100%; height: 100%; object-fit: cover;"
-                             onerror="this.src='https://images.unsplash.com/photo-1560272564-c83b66b1ad12?w=400&h=500&fit=crop'">
+                        <img src="https://images.unsplash.com/photo-1595435742656-5272d0b3e4b9?w=400&h=500&fit=crop" 
+                             alt="Jugador Pro" 
+                             style="width: 100%; height: 100%; object-fit: cover;">
                         <div class="pro-player-overlay">
                             <h5 class="mb-1">Ale Galán</h5>
                             <small>World Padel Tour</small>
@@ -226,10 +240,9 @@
                 
                 <div class="col-md-6 col-lg-3">
                     <div class="pro-player-card">
-                        <img src="https://www.worldpadeltour.com/sites/default/files/styles/jugador_ficha/public/jugadores/24/gemma-triay-ficha-wpt-2024.jpg?itok=C4lqGF0C" 
-                             alt="Gemma Triay" 
-                             style="width: 100%; height: 100%; object-fit: cover;"
-                             onerror="this.src='https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=400&h=500&fit=crop'">
+                        <img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=400&h=500&fit=crop" 
+                             alt="Jugadora Pro" 
+                             style="width: 100%; height: 100%; object-fit: cover;">
                         <div class="pro-player-overlay">
                             <h5 class="mb-1">Gemma Triay</h5>
                             <small>World Padel Tour</small>
@@ -240,10 +253,9 @@
                 
                 <div class="col-md-6 col-lg-3">
                     <div class="pro-player-card">
-                        <img src="https://www.worldpadeltour.com/sites/default/files/styles/jugador_ficha/public/jugadores/24/miguel-lamperti-ficha-wpt-2024.jpg?itok=3cXqGF0P" 
-                             alt="Miguel Lamperti" 
-                             style="width: 100%; height: 100%; object-fit: cover;"
-                             onerror="this.src='https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=400&h=500&fit=crop'">
+                        <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=400&h=500&fit=crop" 
+                             alt="Jugador Pro" 
+                             style="width: 100%; height: 100%; object-fit: cover;">
                         <div class="pro-player-overlay">
                             <h5 class="mb-1">Miguel Lamperti</h5>
                             <small>World Padel Tour</small>
@@ -254,10 +266,9 @@
                 
                 <div class="col-md-6 col-lg-3">
                     <div class="pro-player-card">
-                        <img src="https://www.worldpadeltour.com/sites/default/files/styles/jugador_ficha/public/jugadores/24/virginia-riera-ficha-wpt-2024.jpg?itok=mW4lqGH1P" 
-                             alt="Virginia Riera" 
-                             style="width: 100%; height: 100%; object-fit: cover;"
-                             onerror="this.src='https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=400&h=500&fit=crop'">
+                        <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=400&h=500&fit=crop" 
+                             alt="Jugadora Pro" 
+                             style="width: 100%; height: 100%; object-fit: cover;">
                         <div class="pro-player-overlay">
                             <h5 class="mb-1">Virginia Riera</h5>
                             <small>World Padel Tour</small>
@@ -284,12 +295,10 @@
                             <span class="product-badge badge badge-new">NUEVO</span>
                             
                             <div class="position-relative overflow-hidden" style="height: 220px;">
-                                <img src="{{ $producto->imagen }}" 
+                                <img src="https://images.unsplash.com/photo-1622163642998-1ea32b0bbc67?w=400&h=400&fit=crop" 
                                      class="card-img-top" 
                                      alt="{{ $producto->nombre }}" 
-                                     style="object-fit: cover; height: 100%; cursor: pointer;"
-                                     onclick="window.location='{{ route('tienda.producto', $producto->id) }}'"
-                                     onerror="this.src='https://images.unsplash.com/photo-1622163642998-1ea32b0bbc67?w=400&h=400&fit=crop'">
+                                     style="object-fit: cover; height: 100%;">
                             </div>
                             
                             <div class="card-body">
@@ -298,8 +307,8 @@
                                 <strong class="text-primary fs-5">{{ number_format($producto->precio, 2) }} €</strong>
                                 <div class="mt-3">
                                     @if($producto->stock > 0)
-                                        <a href="{{ route('tienda.producto', $producto->id) }}" class="btn btn-primary w-100 btn-sm">
-                                            <i class="bi bi-eye me-1"></i> Ver Detalles
+                                        <a href="{{ route('tienda.carrito.add', $producto->id) }}" class="btn btn-primary w-100 btn-sm">
+                                            <i class="bi bi-cart-plus me-1"></i> Añadir
                                         </a>
                                     @else
                                         <button class="btn btn-secondary w-100 btn-sm" disabled>Sin Stock</button>
@@ -319,12 +328,12 @@
         <div class="container">
             <h2 class="display-5 fw-bold mb-3">¿Listo para mejorar tu juego?</h2>
             <p class="lead mb-4">Descubre todo nuestro catálogo y encuentra el equipamiento perfecto</p>
+            @auth
+                <a href="{{ route('tienda.productos') }}" class="btn btn-light btn-lg px-5">
+                    Ver Catálogo Completo
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="btn btn-light btn-lg px-5">
             <a href="{{ route('tienda.productos') }}" class="btn btn-light btn-lg px-5">
-                <i class="bi bi-bag me-2"></i>Ver Catálogo Completo
+                Ver Catálogo Completo
             </a>
-        </div>
-    </section>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>

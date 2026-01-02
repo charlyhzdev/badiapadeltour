@@ -108,6 +108,12 @@ class PistaResource extends Resource
                     ->boolean()
                     ->sortable(),
 
+                Tables\Columns\ImageColumn::make('imagen')
+                    ->label('Imagen')
+                    ->disk('public')
+                    ->height(40)
+                    ->width(40),
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Creado')
                     ->dateTime()
