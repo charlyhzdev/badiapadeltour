@@ -61,13 +61,18 @@
             text-align: center;
         }
         .map-section {
+            position: relative;
             background-color: #111111;
-            padding: 50px 0;
-            color: #FFFFFF;
+            height: 400px;
+            overflow: hidden;
         }
-        .map-section img {
-            max-width: 100%;
-            height: auto;
+        .map-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #FFFFFF;
+            text-align: center;
         }
         .features-section {
             padding: 50px 0;
@@ -190,55 +195,15 @@
 
     <!-- Map Section -->
     <section class="map-section">
-        <div class="container">
-            <div class="row justify-content-center text-center">
-                <div class="col-12 mb-4">
-                    <h2 style="font-weight: bold; color: #C9FF00;">Ubicaciones</h2>
-                    <h3 style="font-weight: normal; color: #FFFFFF;">SEGUIMOS CRECIENDO DIA A DIA</h3>
-                </div>
+        <div class="container-fluid p-0">
+            <div class="row g-0">
                 <div class="col-12">
-                    <img src="/bpt/Assets/MAPA.png" alt="Mapa de ubicaciones" class="img-fluid">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features-section">
-        <div class="container">
-            <div class="row text-center mb-5">
-                <div class="col-12">
-                    <h6 class="text-paradiso text-uppercase" style="font-weight: normal;">Nuestros Complejos</h6>
-                    <h2 style="font-weight: bold; color: #111111;">Elige dónde quieres jugar</h2>
-                    <p style="font-weight: normal; color: #111111;">Contamos con múltiples complejos equipados con las mejores pistas indoor y outdoor.</p>
-                </div>
-            </div>
-            <div class="row">
-                @forelse($complejos as $index => $complejo)
-                    @php
-                        $images = [
-                            '/bpt/Assets/complejo1.jpg', // Assuming images are there
-                            '/bpt/Assets/complejo2.jpg',
-                            '/bpt/Assets/complejo3.jpg',
-                        ];
-                        $img = $images[$index % count($images)] ?? '/bpt/Assets/logo_electriclime.svg';
-                    @endphp
-                <div class="col-md-4 mb-4">
-                    <div class="card feature-card">
-                        <img src="{{ $img }}" class="card-img-top" alt="{{ $complejo->nombre }}" style="height: 200px; object-fit: cover;">
-                        <div class="card-body">
-                            <h5 class="card-title" style="font-weight: bold;">{{ $complejo->nombre }}</h5>
-                            <p class="card-text" style="font-weight: normal;">{{ $complejo->descripcion ?? 'Instalaciones de primera calidad.' }}</p>
-                            <p class="card-text" style="font-weight: normal; color: #3B8080;">{{ $complejo->direccion }}</p>
-                            <a href="{{ route('pistas.index') }}" class="btn btn-primary">Ver Pistas</a>
-                        </div>
+                    <img src="/bpt/Assets/MAPA.png" alt="Mapa de ubicaciones" class="img-fluid w-100 h-100" style="object-fit: cover;">
+                    <div class="map-overlay text-center">
+                        <h2 style="font-weight: bold; color: #C9FF00;">Ubicaciones</h2>
+                        <h3 style="font-weight: normal; color: #FFFFFF;">SEGUIMOS CRECIENDO DIA A DIA</h3>
                     </div>
                 </div>
-                @empty
-                <div class="col-12">
-                    <p style="font-weight: normal;">No hay complejos disponibles.</p>
-                </div>
-                @endforelse
             </div>
         </div>
     </section>
@@ -247,12 +212,17 @@
     <footer class="footer">
         <div class="container">
             <div class="row">
-                <div class="col-md-3">
-                    <img src="/bpt/Assets/logo_electriclime.svg" alt="BPT" height="30">
-                    <p style="font-weight: normal;">Badia Padel Tour<br>Reserva tus pistas fácilmente.</p>
+                <div class="col-md-4">
+                    <img src="/bpt/Assets/logo_electriclime.svg" alt="BPT" height="40" class="mb-3">
+                    <p style="font-weight: normal; color: #FFFFFF;">Badia Padel Tour - Reserva tus pistas fácilmente y disfruta del juego con amigos.</p>
+                    <div class="d-flex gap-2 mt-3">
+                        <a href="#"><img src="/bpt/Assets/facebook_icon.svg" alt="Facebook" height="24"></a>
+                        <a href="#"><img src="/bpt/Assets/instagram_icon.svg" alt="Instagram" height="24"></a>
+                        <a href="#"><img src="/bpt/Assets/chat_icon.svg" alt="Chat" height="24"></a>
+                    </div>
                 </div>
-                <div class="col-md-3">
-                    <h5>Enlaces</h5>
+                <div class="col-md-4">
+                    <h5>Enlaces Rápidos</h5>
                     <ul class="list-unstyled">
                         <li><a href="{{ route('home') }}">Inicio</a></li>
                         <li><a href="{{ route('pistas.index') }}">Pistas</a></li>
@@ -261,20 +231,16 @@
                         <li><a href="{{ route('contacto') }}">Contacto</a></li>
                     </ul>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-4">
                     <h5>Contacto</h5>
-                    <p style="font-weight: normal;"><img src="/bpt/Assets/mail_icon.svg" alt="mail" height="16"> info@bpt.com</p>
-                    <p style="font-weight: normal;"><img src="/bpt/Assets/phone_icon.svg" alt="phone" height="16"> +34 600 000 000</p>
-                    <p style="font-weight: normal;"><img src="/bpt/Assets/location_icon.svg" alt="location" height="16"> Badia del Vallès</p>
+                    <p style="font-weight: normal;"><img src="/bpt/Assets/location_icon.svg" alt="location" height="16" class="me-2">Badia del Vallès, Barcelona</p>
+                    <p style="font-weight: normal;"><img src="/bpt/Assets/mail_icon.svg" alt="mail" height="16" class="me-2">info@bpt.com</p>
+                    <p style="font-weight: normal;"><img src="/bpt/Assets/phone_icon.svg" alt="phone" height="16" class="me-2">+34 600 000 000</p>
                 </div>
-                <div class="col-md-3">
-                    <h5>Síguenos</h5>
-                    <div class="d-flex gap-2">
-                        <a href="#"><img src="/bpt/Assets/facebook_icon.svg" alt="Facebook" height="24"></a>
-                        <a href="#"><img src="/bpt/Assets/instagram_icon.svg" alt="Instagram" height="24"></a>
-                        <a href="#"><img src="/bpt/Assets/chat_icon.svg" alt="Chat" height="24"></a>
-                    </div>
-                </div>
+            </div>
+            <hr class="my-4" style="border-color: #C9FF00;">
+            <div class="text-center">
+                <p style="font-weight: normal; color: #FFFFFF;">&copy; 2026 Badia Padel Tour. Todos los derechos reservados.</p>
             </div>
         </div>
     </footer>
