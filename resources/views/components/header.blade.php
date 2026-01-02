@@ -6,7 +6,7 @@
             </a>
 
             <nav class="main-nav" aria-label="Navegación principal">
-                <a href="{{ route('pistas.index') }}">Pistas</a>
+                <a href="{{ route('complejos.index') }}">Complejos</a>
                 <a href="#">Torneos</a>
                 <a href="{{ route('tienda.index') }}">Tienda</a>
                 <a href="{{ route('contacto') }}">Contacto</a>
@@ -15,6 +15,9 @@
             <div class="auth">
                 @if (Route::has('login'))
                     @auth
+                        @if(auth()->user()->isAdmin())
+                            <a class="auth-admin" href="/admin">Panel Admin</a>
+                        @endif
                         <a class="auth-login" href="{{ url('/dashboard') }}">Dashboard</a>
                     @else
                         <a class="auth-login" href="{{ route('login') }}">Iniciar Sesión</a>
@@ -46,6 +49,8 @@
     .auth a { text-decoration: none; font-weight: 700; font-size: 13px; font-family: 'Gopher', 'Inter', sans-serif; }
     .auth-login { color: #c1f03f; transition: opacity 0.2s; }
     .auth-login:hover { opacity: 0.8; }
+    .auth-admin { background: #4a5d2f; color: #c9ff00; padding: 10px 16px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; min-width: 104px; transition: background-color 0.2s; }
+    .auth-admin:hover { background: #5a6d3f; }
     .auth-register { background: #c9ff00; color: #0f0f0f; padding: 10px 16px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; min-width: 104px; transition: background-color 0.2s; }
     .auth-register:hover { background: #b8ee00; }
 
