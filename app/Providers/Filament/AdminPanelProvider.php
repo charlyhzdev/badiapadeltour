@@ -27,9 +27,26 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->brandName('Badia Padel Tour')
+            ->brandLogo(asset('assets/logo_electriclime.svg'))
+            ->brandLogoHeight('2rem')
+            ->favicon(asset('favicon.png'))
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => [
+                    50 => '#f9ffe6',
+                    100 => '#f0ffc2',
+                    200 => '#e6ff9e',
+                    300 => '#dcff7a',
+                    400 => '#d2ff56',
+                    500 => '#c9ff00', // Electric Lime
+                    600 => '#a8d600',
+                    700 => '#87ad00',
+                    800 => '#668400',
+                    900 => '#455b00',
+                    950 => '#2a3700',
+                ],
             ])
+            ->darkMode(false)
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
@@ -53,6 +70,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-            ]);
+            ])
+            ->viteTheme('resources/css/filament/admin/theme.css');
     }
 }

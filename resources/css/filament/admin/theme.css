@@ -1,0 +1,94 @@
+@import '/vendor/filament/filament/resources/css/theme.css';
+
+:root {
+    --electric-lime: #c9ff00;
+    --dark-bg: #111111;
+    --dark-green: #283300;
+}
+
+/* Personalización del panel admin con electric lime */
+.fi-sidebar-nav-item-active {
+    background-color: var(--electric-lime) !important;
+    color: var(--dark-bg) !important;
+}
+
+.fi-sidebar-nav-item:hover {
+    background-color: rgba(201, 255, 0, 0.1) !important;
+}
+
+/* Botones primarios con electric lime */
+.fi-btn-primary {
+    background-color: var(--electric-lime) !important;
+    color: var(--dark-bg) !important;
+}
+
+.fi-btn-primary:hover {
+    background-color: #b8ee00 !important;
+}
+
+/* Header del panel */
+.fi-topbar {
+    background-color: var(--dark-bg) !important;
+    border-bottom: 2px solid var(--electric-lime) !important;
+}
+
+/* Sidebar */
+.fi-sidebar {
+    background-color: #1a1a1a !important;
+}
+
+.fi-sidebar-header {
+    border-bottom: 2px solid var(--electric-lime) !important;
+}
+
+/* Badges con electric lime */
+.fi-badge-primary {
+    background-color: var(--electric-lime) !important;
+    color: var(--dark-bg) !important;
+}
+
+/* Links */
+.fi-link-primary {
+    color: var(--electric-lime) !important;
+}
+
+.fi-link-primary:hover {
+    color: #b8ee00 !important;
+}
+
+/* Tabs activos */
+.fi-tabs-item-active {
+    border-bottom-color: var(--electric-lime) !important;
+    color: var(--electric-lime) !important;
+}
+
+/* Tables hover */
+.fi-ta-row:hover {
+    background-color: rgba(201, 255, 0, 0.05) !important;
+}
+
+/* Form focus states */
+.fi-input:focus,
+.fi-select:focus,
+.fi-textarea:focus {
+    border-color: var(--electric-lime) !important;
+    --tw-ring-color: rgba(201, 255, 0, 0.3) !important;
+}
+
+/* Checkbox y radio buttons */
+.fi-checkbox:checked,
+.fi-radio:checked {
+    background-color: var(--electric-lime) !important;
+    border-color: var(--electric-lime) !important;
+}
+
+/* Toggle switches */
+.fi-toggle-switch:checked {
+    background-color: var(--electric-lime) !important;
+}
+
+/* Notificaciones de éxito */
+.fi-no-success {
+    background-color: var(--electric-lime) !important;
+    color: var(--dark-bg) !important;
+}
