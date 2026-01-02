@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Badia Padel Tour</title>
+    <title>BPT - Badia Padel Tour</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     
@@ -26,10 +26,10 @@
 </head>
 <body class="bg-light">
 
-    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top" style="background-color: #000000;">
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top" style="background-color: #111111;">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}">
-                <img src="{{ url('/images/LogoPositivo.png') }}" alt="Logo" style="height:36px;" onerror="this.style.display='none'">
+            <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}" style="font-family: 'Gopher', sans-serif; font-weight: bold; color: #C9FF00;">
+                BPT
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -94,39 +94,20 @@
         }
     @endphp
 
-    <div id="homeHeroCarousel" class="carousel slide mb-5 position-relative" data-bs-ride="carousel" data-bs-touch="true" style="max-height: 500px; overflow: hidden;">
-        <div class="carousel-inner position-relative h-100">
-            @foreach($heroImages as $i => $img)
-                <div class="carousel-item {{ $i === 0 ? 'active' : '' }}">
-                    <div class="d-block w-100" style="height:500px; background-image: url('{{ $img }}'); background-size:cover; background-position:center; position: relative;">
-                        <div class="position-absolute w-100 h-100" style="background: linear-gradient(135deg, rgba(0,11,255,0.3) 0%, rgba(0,0,0,0.2) 100%); top: 0; left: 0;"></div>
-                    </div>
-                </div>
-            @endforeach
+    <video autoplay muted loop style="width:100%; height:500px; object-fit:cover;">
+        <source src="/assets/video.mp4" type="video/mp4">
+    </video>
+
+    <section class="py-5" style="background-color: #283300;">
+        <div class="container">
+            <img src="/assets/mapa" alt="Mapa de ubicaciones" class="img-fluid">
         </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#homeHeroCarousel" data-bs-slide="prev" style="z-index: 10;">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Anterior</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#homeHeroCarousel" data-bs-slide="next" style="z-index: 10;">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Siguiente</span>
-        </button>
-        <div class="position-absolute w-100 h-100 d-flex align-items-center justify-content-center" style="top: 0; left: 0; z-index: 5;">
-            <div class="text-center text-white" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">
-                <h1 class="display-3 fw-bold mb-3">Tu pista de pádel,<br>a un clic de distancia.</h1>
-                <p class="lead mb-4" style="max-width: 700px; margin-left: auto; margin-right: auto;">Gestión profesional de complejos deportivos. Encuentra tu pista ideal, reserva al instante y juega sin preocupaciones.</p>
-                <a href="{{ route('pistas.index') }}" class="btn btn-light btn-lg fw-bold px-3 text-uppercase" style="background-color: #fff; color: #000bff; border: none;">
-                    Ver Pistas Disponibles
-                </a>
-            </div>
-        </div>
-    </div>
+    </section>
 
     <div class="container py-5">
         <div class="text-center mb-5">
-            <h6 class="text-uppercase fw-bold" style="color: #000bff">Nuestras Instalaciones</h6>
-            <h2 class="fw-bold">Elige dónde quieres jugar</h2>
+            <h6 class="text-uppercase fw-bold" style="color: #3B8080; font-family: 'Gopher', sans-serif;">Nuestras Instalaciones</h6>
+            <h2 class="fw-bold" style="font-family: 'Gopher', sans-serif; color: #111111;">Elige dónde quieres jugar</h2>
             <p class="text-muted">Contamos con múltiples complejos equipados con las mejores pistas indoor y outdoor.</p>
         </div>
 
@@ -152,7 +133,7 @@
                             </p>
                         </div>
                         <div class="card-footer bg-light border-0 pb-3 pt-0">
-                            <a href="{{ route('pistas.index') }}" class="btn btn-primary w-100">
+                            <a href="{{ route('pistas.index') }}" class="btn w-100" style="background-color: #C9FF00; color: #111111; font-family: 'Gopher', sans-serif; font-weight: bold;">
                                 <i class="bi bi-play"></i> Ver Pistas
                             </a>
                         </div>
@@ -169,11 +150,11 @@
         </div>
     </div>
 
-    <footer class="text-white mt-5 position-relative overflow-hidden" style="background-color: #000000;">
+    <footer class="text-white mt-5 position-relative overflow-hidden" style="background-color: #111111;">
         <div class="container py-5 position-relative z-1">
             <div class="row">
                 <div class="col-md-3 mb-4 mb-md-0">
-                    <img src="{{ url('/images/LogoPositivo.png') }}" alt="Logo" style="height:56px;" onerror="this.style.display='none'">
+                    <h5 style="font-family: 'Gopher', sans-serif; font-weight: bold; color: #C9FF00;">BPT</h5>
                     <p class="text-white-50 small mt-3"><strong>Badia Padel Tour</strong><br>Reserva tus pistas de pádel fácilmente y disfruta del juego con amigos.</p>
                 </div>
                 <div class="col-md-3 mb-4 mb-md-0">
@@ -185,9 +166,9 @@
                     </ul>
                 </div>
                 <div class="col-md-3 mb-4 mb-md-0">
-                    <h6 class="text-white fw-bold mb-3">📋 Contacto</h6>
-                    <p class="text-white-50 small mb-1"><i class="bi bi-envelope"></i> soporte@badiapadeltour.local</p>
-                    <p class="text-white-50 small mb-3"><i class="bi bi-telephone"></i> +34 600 000 000</p>
+                    <h6 class="text-white fw-bold mb-3" style="font-family: 'Gopher', sans-serif;">📋 Contacto</h6>
+                    <p class="text-white-50 small mb-1"><img src="/assets/mail_icon" alt="mail" style="height:16px;"> soporte@badiapadeltour.local</p>
+                    <p class="text-white-50 small mb-3"><img src="/assets/phone_icon" alt="phone" style="height:16px;"> +34 600 000 000</p>
                 </div>
                 <div class="col-md-3">
                     <h6 class="text-white fw-bold mb-3">🌐 Síguenos</h6>
