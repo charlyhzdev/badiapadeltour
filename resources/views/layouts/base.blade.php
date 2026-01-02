@@ -20,10 +20,10 @@
         main {
             flex: 1;
         }
-        /* Primary color blue */
-        .btn-primary, .bg-primary, .text-primary, .link-primary { color: #fff; background-color: #000bff; border-color: #000bff; }
-        .btn-primary:hover { background-color: #0008cc; border-color: #0008cc; }
-        .badge.bg-primary { background-color: #000bff; }
+        /* Primary color electric lime */
+        .btn-primary, .bg-primary, .text-primary, .link-primary { color: #fff; background-color: #C9FF00; border-color: #C9FF00; }
+        .btn-primary:hover { background-color: #B8EE00; border-color: #B8EE00; }
+        .badge.bg-primary { background-color: #C9FF00; color: #111111; }
         /* Override Bootstrap "success" to use primary blue */
         .text-success { color: #000bff !important; }
         .btn-success { background-color: #000bff !important; border-color: #000bff !important; color: #fff !important; }
@@ -31,10 +31,10 @@
         .bg-success { background-color: #000bff !important; }
         .badge.bg-success { background-color: #000bff !important; }
         a.text-success { color: #000bff !important; }
-        /* Hover effects - blue */
+        /* Hover effects - electric lime */
         .hover-shadow { transition: all 0.3s ease; }
-        .hover-shadow:hover { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(0, 11, 255, 0.2) !important; }
-        .card:hover { border-color: #000bff !important; }
+        .hover-shadow:hover { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(201, 255, 0, 0.2) !important; }
+        .card:hover { border-color: #C9FF00 !important; }
     </style>
 
     @yield('styles')
@@ -47,15 +47,15 @@
         @yield('content')
     </main>
 
-    <footer class="text-white mt-5 position-relative overflow-hidden" style="background-color: #000000;">
+    <footer class="text-white mt-5 position-relative overflow-hidden" style="background-color: #111111;">
         <div class="container py-5 position-relative z-1">
             <div class="row">
                 <div class="col-md-3 mb-4 mb-md-0">
-                    <img src="{{ url('/images/LogoPositivo.png') }}" alt="Logo" style="height:56px;" onerror="this.style.display='none'">
+                    <h5 style="font-family: 'Gopher', sans-serif; font-weight: bold; color: #C9FF00;">BPT</h5>
                     <p class="text-white-50 small mt-3"><strong>Badia Padel Tour</strong><br>Reserva tus pistas de pádel fácilmente y disfruta del juego con amigos.</p>
                 </div>
                 <div class="col-md-3 mb-4 mb-md-0">
-                    <h6 class="text-white fw-bold mb-3">🔗 Enlaces</h6>
+                    <h6 class="text-white fw-bold mb-3" style="font-family: 'Gopher', sans-serif;">🔗 Enlaces</h6>
                     <ul class="list-unstyled">
                         <li class="mb-2"><a href="{{ route('home') }}" class="text-white-50 text-decoration-none">↳ Inicio</a></li>
                         <li class="mb-2"><a href="{{ route('complejos.index') }}" class="text-white-50 text-decoration-none">↳ Complejos</a></li>
@@ -63,12 +63,12 @@
                     </ul>
                 </div>
                 <div class="col-md-3 mb-4 mb-md-0">
-                    <h6 class="text-white fw-bold mb-3">📋 Contacto</h6>
-                    <p class="text-white-50 small mb-1"><i class="bi bi-envelope"></i> soporte@badiapadeltour.local</p>
-                    <p class="text-white-50 small mb-3"><i class="bi bi-telephone"></i> +34 600 000 000</p>
+                    <h6 class="text-white fw-bold mb-3" style="font-family: 'Gopher', sans-serif;">📋 Contacto</h6>
+                    <p class="text-white-50 small mb-1"><img src="/assets/mail_icon" alt="mail" style="height:16px;"> soporte@badiapadeltour.local</p>
+                    <p class="text-white-50 small mb-3"><img src="/assets/phone_icon" alt="phone" style="height:16px;"> +34 600 000 000</p>
                 </div>
                 <div class="col-md-3">
-                    <h6 class="text-white fw-bold mb-3">🌐 Síguenos</h6>
+                    <h6 class="text-white fw-bold mb-3" style="font-family: 'Gopher', sans-serif;">🌐 Síguenos</h6>
                     <div class="d-flex gap-2">
                         <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-facebook"></i></a>
                         <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-instagram"></i></a>
