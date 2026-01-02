@@ -1,51 +1,82 @@
-@extends('layouts.base')
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Complejos - Badia Padel Tour</title>
+    <link rel="icon" href="/favicon.png">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
+        :root { --electric: #c9ff00; --black: #0f0f0f; }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: 'Gopher', 'Inter', sans-serif; color: #fff; background: #0f0f0f; }
+        .container { width: min(1200px, calc(100% - 96px)); margin: 0 auto; }
+        
+        .complejos-section { padding: 80px 0 60px; }
+        .complejos-title { margin: 0 0 48px; font-size: 56px; color: var(--electric); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+        
+        .complex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .complex-card { background: #1a1a1a; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,0.3); cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; text-decoration: none; display: block; }
+        .complex-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(201, 255, 0, 0.2); }
+        
+        .complex-thumb { width: 100%; height: 320px; background-size: cover; background-position: center; background-repeat: no-repeat; position: relative; display: flex; align-items: center; justify-content: center; }
+        .complex-thumb::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.35); }
+        .complex-overlay-title { position: relative; z-index: 1; color: #fff; font-size: 32px; font-weight: 800; text-align: center; letter-spacing: 0.02em; text-transform: uppercase; }
+        
+        .complex-body { padding: 20px 24px 24px; }
+        .complex-location { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #999; }
+        .complex-stats { margin: 0 0 16px; font-size: 14px; font-weight: 700; color: #fff; }
+        .complex-btn { background: var(--electric); color: #000; border: none; border-radius: 8px; padding: 12px 0; font-weight: 800; font-size: 13px; width: 100%; text-transform: uppercase; letter-spacing: 0.02em; }
+        
+        @media (max-width: 960px) {
+            .complex-grid { grid-template-columns: 1fr 1fr; }
+            .complejos-title { font-size: 42px; }
+        }
+        
+        @media (max-width: 640px) {
+            .container { width: calc(100% - 48px); }
+            .complex-grid { grid-template-columns: 1fr; }
+            .complejos-title { font-size: 36px; }
+            .complex-thumb { height: 240px; }
+        }
+    </style>
+</head>
+<body>
+    @include('components.header')
 
-@section('title', 'Nuestros complejos - Badia Padel Tour')
-
-@section('content')
-<div class="container py-5">
-    <div class="row mb-4">
-        <div class="col-md-8">
-            <h1 class="h2">Nuestros Complejos de Pádel</h1>
-            <p class="text-muted">Descubre nuestras instalaciones de pádel de primer nivel</p>
-        </div>
-        <div class="col-md-4 text-end">
-            <a href="{{ route('home') }}" class="btn btn-outline-secondary">Volver al inicio</a>
-        </div>
-    </div>
-
-    <div class="row">
-        @forelse($complejos as $complejo)
-            <div class="col-md-6 mb-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ $complejo->nombre }}</h5>
-                        <p class="card-text text-muted">{{ $complejo->descripcion }}</p>
-                        
-                        <div class="mb-3">
-                            <small class="text-secondary d-block">
-                                📍 {{ $complejo->direccion }}
-                            </small>
-                            <small class="badge bg-success">
-                                {{ $complejo->pistas->count() }} pista(s)
-                            </small>
+    <section class="complejos-section">
+        <div class="container">
+            <h1 class="complejos-title">Nuestros Complejos</h1>
+            
+            <div class="complex-grid">
+                @php
+                    $imagenes = [
+                        'Badia Del Vallés' => '/assets/complejos/complejo_badia.png',
+                        'Sabadell' => '/assets/complejos/complejo_sabadell.png',
+                        'Cerdanyola Del Vallés' => '/assets/complejos/complejo_cerdanyola.png',
+                    ];
+                @endphp
+                
+                @forelse($complejos as $complejo)
+                    <a href="{{ route('pistas.index', ['complejo_id' => $complejo->id]) }}" class="complex-card">
+                        <div class="complex-thumb" style="background-image: url('{{ $imagenes[$complejo->nombre] ?? '/assets/complejos/complejo_badia.png' }}')">
+                            <h3 class="complex-overlay-title">{{ strtoupper($complejo->nombre) }}</h3>
                         </div>
-
-                        <div class="d-grid gap-2">
-                            <a href="{{ route('pistas.index') }}" class="btn btn-sm btn-primary">
-                                Ver pistas disponibles
-                            </a>
+                        <div class="complex-body">
+                            <p class="complex-location">📍 {{ $complejo->direccion }}</p>
+                            <p class="complex-stats">{{ $complejo->pistas->count() }} Pistas Disponibles</p>
+                            <button class="complex-btn" type="button">Ver Pistas</button>
                         </div>
+                    </a>
+                @empty
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #999;">
+                        <p>No hay complejos disponibles en este momento.</p>
                     </div>
-                </div>
+                @endforelse
             </div>
-        @empty
-            <div class="col-12">
-                <div class="alert alert-info" role="alert">
-                    <strong>Sin complejos disponibles</strong> en este momento.
-                </div>
-            </div>
-        @endforelse
-    </div>
-</div>
-@endsection
+        </div>
+    </section>
+
+    @include('components.footer')
+</body>
+</html>

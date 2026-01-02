@@ -1,64 +1,107 @@
-@extends('layouts.base')
-
-@section('title', 'Pistas disponibles - Badia Padel Tour')
-
-@section('content')
-@php
-    // Load local images from resources/images (1.jpg,2.jpg...) or fallback to Unsplash
-    $localImages = [];
-    $resDir = resource_path('images');
-    if (is_dir($resDir)) {
-        foreach (glob($resDir . '/*.{jpg,jpeg,png,gif,webp}', GLOB_BRACE) as $f) {
-            $name = basename($f);
-            // Only include numeric-named images or general images if none numeric
-            if (preg_match('/^[0-9]+\.(jpg|jpeg|png|gif|webp)$/i', $name)) {
-                $localImages[] = url('/images/' . $name);
-            }
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pistas Disponibles - Badia Padel Tour</title>
+    <link rel="icon" href="/favicon.png">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
+        :root { --electric: #c9ff00; --black: #0f0f0f; --dark-green: #4a5d2f; }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: 'Gopher', 'Inter', sans-serif; color: #fff; background: #0f0f0f; }
+        .container { width: min(1200px, calc(100% - 96px)); margin: 0 auto; }
+        
+        .pistas-section { padding: 80px 0 60px; }
+        .pistas-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 48px; gap: 32px; }
+        .pistas-title { margin: 0; font-size: 56px; color: var(--electric); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+        
+        .location-selector { background: var(--dark-green); color: var(--electric); padding: 14px 24px; border-radius: 10px; font-size: 16px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; min-width: 240px; }
+        .location-icon { font-size: 20px; }
+        
+        .pistas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .pista-card { background: #1a1a1a; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,0.3); transition: transform 0.3s, box-shadow 0.3s; text-decoration: none; display: flex; flex-direction: column; }
+        .pista-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(201, 255, 0, 0.2); }
+        
+        .pista-thumb { width: 100%; height: 220px; background-size: cover; background-position: center; background-repeat: no-repeat; background-color: #2a2a2a; }
+        
+        .pista-body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; }
+        .pista-name { margin: 0 0 8px; font-size: 18px; font-weight: 800; color: #fff; letter-spacing: 0.01em; }
+        .pista-location { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: #999; }
+        .pista-info { margin: 0 0 4px; font-size: 13px; color: #ccc; }
+        .pista-info strong { color: #fff; font-weight: 700; }
+        .pista-price { margin: 8px 0 16px; font-size: 14px; color: #ccc; }
+        .pista-price strong { color: var(--electric); font-size: 16px; }
+        .pista-btn { background: var(--electric); color: #000; border: none; border-radius: 8px; padding: 12px 0; font-weight: 800; font-size: 13px; width: 100%; text-transform: uppercase; letter-spacing: 0.02em; margin-top: auto; cursor: pointer; transition: background 0.2s; }
+        .pista-btn:hover { background: #b8ee00; }
+        
+        @media (max-width: 960px) {
+            .pistas-grid { grid-template-columns: 1fr 1fr; }
+            .pistas-title { font-size: 42px; }
+            .pistas-header { flex-direction: column; }
         }
-        // If no numeric images, include any images
-        if (empty($localImages)) {
-            foreach (glob($resDir . '/*.{jpg,jpeg,png,gif,webp}', GLOB_BRACE) as $f) {
-                $localImages[] = url('/images/' . basename($f));
-            }
+        
+        @media (max-width: 640px) {
+            .container { width: calc(100% - 48px); }
+            .pistas-grid { grid-template-columns: 1fr; }
+            .pistas-title { font-size: 36px; }
+            .location-selector { width: 100%; justify-content: center; }
         }
-    }
+    </style>
+</head>
+<body>
+    @include('components.header')
 
-    $images = !empty($localImages) ? $localImages : [
-        'https://images.unsplash.com/photo-1554284126-aa88f22d8d62?auto=format&fit=crop&w=1200&q=60',
-        'https://images.unsplash.com/photo-1541534401786-2a5f6f9d8b3b?auto=format&fit=crop&w=1200&q=60',
-        'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=60',
-    ];
-@endphp
-
-<div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3" style="font-family: 'Gopher', sans-serif; font-weight: bold; color: #111111;">Pistas disponibles</h1>
-        <a href="{{ route('home') }}" class="btn btn-secondary">Volver</a>
-    </div>
-
-    <div class="row">
-        @forelse($pistas as $index => $pista)
-            @php $img = $images[$index % count($images)]; @endphp
-            <div class="col-md-4 mb-4">
-                <div class="card h-100 shadow-sm">
-                    <img src="{{ $img }}" class="card-img-top" alt="Pista image" style="height:200px; object-fit:cover;">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ $pista->nombre ?? 'Pista' }}</h5>
-                        <h6 class="card-subtitle mb-2 text-muted">{{ $pista->complejo->nombre ?? 'Complejo' }}</h6>
-                        <p class="card-text">Tipo: <strong>{{ ucfirst($pista->tipo ?? '—') }}</strong></p>
-                        <p class="card-text">Precio/hora: <strong>€{{ number_format($pista->precio_hora ?? 0, 2) }}</strong></p>
+    <section class="pistas-section">
+        <div class="container">
+            <div class="pistas-header">
+                <h1 class="pistas-title">Pistas<br>Disponibles</h1>
+                
+                @if($complejo)
+                    <div class="location-selector">
+                        <span class="location-icon">📍</span>
+                        <span>{{ $complejo->nombre }}</span>
                     </div>
-                    <div class="card-footer bg-white d-flex justify-content-between align-items-center">
-                        <a href="{{ route('pistas.detalle', $pista->id) }}" class="btn" style="background-color: #C9FF00; color: #111111; font-family: 'Gopher', sans-serif; font-weight: bold;">Ver pista</a>
-                        <small class="text-muted">{{ $pista->disponible ? 'Disponible' : 'No disponible' }}</small>
+                @endif
+            </div>
+            
+            <div class="pistas-grid">
+                @php
+                    $pistasImagenes = [
+                        'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=500',
+                        'https://images.unsplash.com/photo-1622163642998-1ea32b0bbc67?w=500',
+                        'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=500',
+                        'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=500',
+                        'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=500',
+                        'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=500',
+                    ];
+                @endphp
+                
+                @forelse($pistas as $index => $pista)
+                    <div class="pista-card">
+                        <div class="pista-thumb" style="background-image: url('{{ $pistasImagenes[$index % count($pistasImagenes)] }}')"></div>
+                        <div class="pista-body">
+                            <h3 class="pista-name">{{ $pista->nombre ?? 'Pista ' . ($index + 1) }}</h3>
+                            <p class="pista-location">{{ $pista->complejo->nombre ?? 'Complejo' }}</p>
+                            <p class="pista-info">Tipo: <strong>{{ ucfirst($pista->tipo ?? 'Interior') }}</strong></p>
+                            <p class="pista-price">Precio/Hora: <strong>€{{ number_format($pista->precio_hora ?? 0, 2) }}</strong></p>
+                            <a href="{{ route('pistas.detalle', $pista->id) }}">
+                                <button class="pista-btn" type="button">Ver Pista</button>
+                            </a>
+                        </div>
                     </div>
-                </div>
+                @empty
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #999;">
+                        <p>No hay pistas disponibles{{ $complejo ? ' en este complejo' : '' }}.</p>
+                        @if($complejo)
+                            <a href="{{ route('complejos.index') }}" style="color: var(--electric); text-decoration: underline;">Ver todos los complejos</a>
+                        @endif
+                    </div>
+                @endforelse
             </div>
-        @empty
-            <div class="col-12">
-                <div class="alert alert-info">No hay pistas disponibles.</div>
-            </div>
-        @endforelse
-    </div>
-</div>
-@endsection
+        </div>
+    </section>
+
+    @include('components.footer')
+</body>
+</html>
