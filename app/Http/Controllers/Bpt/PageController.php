@@ -95,9 +95,4 @@ class PageController extends Controller
     {
         return view('contacto');
     }
-
-    public function contacto()
-    {
-        return view('contacto');
-    }
 }

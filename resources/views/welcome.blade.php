@@ -4,198 +4,162 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BPT - Badia Padel Tour</title>
-<<<<<<< HEAD
     <link rel="icon" href="/favicon.png">
-=======
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>BPT - Badia Padel Tour</title>
-    <link rel="icon" href="/favicon.png">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
-        :root{--electric:#C9FF00;--black:#111111;--footer-teal:#3B8080}
-        body{font-family:'Gopher',sans-serif;margin:0;color:#111}
-        /* Header */
-        .site-header{background:var(--black);padding:22px 0}
-        .site-header .container{display:flex;align-items:center;justify-content:space-between}
-        .brand{display:flex;align-items:center;gap:12px;color:var(--electric);font-weight:700}
-        .brand img{height:34px}
-        .main-nav{display:flex;gap:28px;align-items:center}
-        .main-nav a{color:#fff;text-decoration:none;font-weight:600}
-        .main-nav a:hover{color:var(--electric)}
-        .auth-actions{display:flex;align-items:center;gap:12px}
-        .auth-login{color:#BFEF3F;text-decoration:none;font-weight:600}
-        .auth-register{background:var(--electric);color:var(--black);padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+        :root { --electric: #c9ff00; --black: #0f0f0f; --footer-teal: #3b8080; }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: 'Gopher', 'Inter', sans-serif; color: #111; background: #fff; }
+
+        /* Hero */
+        .hero { position: relative; background: #000; color: #fff; overflow: hidden; }
+        .hero video { width: 100%; height: 680px; object-fit: cover; display: block; filter: brightness(0.55); }
+        .hero-overlay { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; }
+        .hero-content { max-width: 680px; }
+        .hero-kicker { color: var(--electric); font-weight: 800; letter-spacing: 0.08em; margin-bottom: 8px; font-size: 16px; }
+        .hero-title { margin: 0 0 10px; font-size: 48px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+        .hero-cta { background: var(--electric); color: #000; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 800; display: inline-flex; margin-top: 12px; }
 
         /* Stats */
-        .stats{background:#fff;padding:48px 0;text-align:center}
-        .stats .stat h3{font-size:36px;margin:0;font-weight:800;color:#111}
-        .stats .stat h3 .plus{color:var(--electric);margin-left:6px}
-        .stats .stat p{margin:8px 0 0;color:#777;text-transform:capitalize}
+        .stats { padding: 52px 0 48px; background: #fff; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; text-align: center; align-items: start; }
+        .stat-number { margin: 0; font-size: 34px; font-weight: 800; color: #000; letter-spacing: -0.01em; }
+        .stat-number .plus { color: var(--electric); margin-left: 4px; }
+        .stat-label { margin: 8px 0 0; color: #7a7a7a; font-size: 14px; font-weight: 500; letter-spacing: 0.01em; }
+
+        /* Complexes */
+        .complexes { background: var(--electric); padding: 56px 0 52px; text-align: center; }
+        .complexes h4 { margin: 0; color: #1d1d1d; font-weight: 600; letter-spacing: 0.01em; font-size: 18px; }
+        .complexes h2 { margin: 6px 0 32px; font-size: 30px; color: #0a0a0a; font-weight: 800; letter-spacing: -0.01em; }
+        .complex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .complex-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,0.12); display: flex; flex-direction: column; }
+        .complex-thumb { width: 100%; height: 240px; background-size: cover; background-position: center; background-repeat: no-repeat; background-color: #d5e872; position: relative; display: flex; align-items: center; justify-content: center; }
+        .complex-thumb::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.35); }
+        .complex-overlay-title { position: relative; z-index: 1; color: #fff; font-size: 26px; font-weight: 800; text-align: center; letter-spacing: 0.02em; text-transform: uppercase; }
+        .complex-body { padding: 14px 16px 18px; text-align: left; color: #000; }
+        .complex-sub { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #111; }
+        .complex-meta { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: #1e1e1e; display: flex; align-items: center; gap: 6px; }
+        .complex-text { margin: 0 0 12px; font-size: 12px; color: #3a3a3a; line-height: 1.4; }
+        .complex-btn { background: var(--electric); color: #000; border: none; border-radius: 6px; padding: 10px 0; font-weight: 800; font-size: 12px; width: 100%; text-transform: uppercase; }
+        .complex-cta { margin-top: 24px; display: inline-flex; background: #111; color: var(--electric); padding: 12px 26px; border-radius: 6px; font-weight: 800; text-decoration: none; }
 
         /* Map */
-        .map{background:#000;position:relative;padding:0}
-        .map img{display:block;margin:0 auto;max-width:none;width:auto;height:auto;}
-        .map .map-text{position:absolute;left:48px;bottom:48px;color:#fff;text-align:left}
-        .map .map-text h4{font-size:14px;color:#fff;opacity:.9;margin:0 0 8px}
-        .map .map-text h2{font-size:48px;color:#fff;margin:0;font-weight:800}
+        .map { background: #0c0d0c; padding: 0; }
+        .map-frame { position: relative; width: 100%; max-width: 1084px; margin: 0 auto; }
+        .map-frame img { display: block; width: 100%; height: auto; }
+        .map-text { position: absolute; left: 48px; bottom: 48px; color: #fff; text-align: left; }
+        .map-text h4 { margin: 0 0 8px; font-size: 16px; font-weight: 500; letter-spacing: 0.02em; }
+        .map-text h2 { margin: 0; font-size: 36px; font-weight: 800; letter-spacing: -0.02em; }
 
-        /* Footer */
-        .site-footer{background:var(--footer-teal);color:#fff;padding:40px 0}
-        .site-footer .brand{color:var(--electric);font-weight:700}
-        .site-footer .footer-line{height:4px;background:var(--electric);margin:18px 0}
-        .site-footer .foot-links a{color:#fff;text-decoration:none;margin-right:18px}
-        .site-footer .copyright{color:#fff;opacity:.95;margin-top:12px}
+        @media (max-width: 1100px) {
+        }
 
-        @media(max-width:768px){.main-nav{display:none}}
+        @media (max-width: 960px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .complex-grid { grid-template-columns: 1fr 1fr; }
+            .map-text { left: 24px; bottom: 28px; }
+        }
+
+        @media (max-width: 640px) {
+            .hero video { height: 380px; }
+            .hero-title { font-size: 34px; }
+            .stats { padding: 40px 0; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+            .complex-grid { grid-template-columns: 1fr; }
+            .map-text h2 { font-size: 28px; }
+        }
     </style>
 </head>
 <body>
+    @include('components.header')
 
-    <!-- Header -->
-    <header class="site-header">
-        <div class="container">
-            <a href="{{ route('home') }}" class="brand">
-                <img src="/bpt/Assets/logo_electriclime.svg" alt="Badia">
-                <span>BADIA <small style="font-weight:400;color:#fff;margin-left:6px">Padel Tour</small></span>
-            </a>
-
-            <nav class="main-nav" aria-label="Main navigation">
-                <a href="{{ route('pistas.index') }}">Pistas</a>
-                <a href="#">Torneos</a>
-                <a href="{{ route('tienda.index') }}">Tienda</a>
-                <a href="{{ route('contacto') }}">Contacto</a>
-            </nav>
-
-            <div class="auth-actions">
-                @if (Route::has('login'))
-                    @auth
-                        <a href="{{ url('/dashboard') }}" class="auth-login">Dashboard</a>
-                    @else
-                        <a href="{{ route('login') }}" class="auth-login">Iniciar Sesión</a>
-                        @if (Route::has('register'))
-                            <a href="{{ route('register') }}" class="auth-register">Registrarse</a>
-                        @endif
-                    @endauth
-                @endif
+    <section class="hero" aria-label="Hero video">
+        <video src="/assets/video.mp4" autoplay muted loop playsinline></video>
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <div class="hero-kicker">PADEL CLUB</div>
+                <h1 class="hero-title">Live The<br>Experience</h1>
+                <a class="hero-cta" href="#">VER COMPLEJOS</a>
             </div>
         </div>
-    </header>
+    </section>
 
-    <!-- Stats Section -->
     <section class="stats">
         <div class="container">
-            <div class="row text-center">
-                <div class="col-6 col-md-3 stat">
-                    <h3>14<span class="plus">+</span></h3>
-                    <p>complejos deportivos</p>
+            <div class="stats-grid">
+                <div class="stat">
+                    <p class="stat-number">14<span class="plus">+</span></p>
+                    <p class="stat-label">Complejos Deportivos</p>
                 </div>
-                <div class="col-6 col-md-3 stat">
-                    <h3>2.371<span class="plus">+</span></h3>
-                    <p>usuarios registrados</p>
+                <div class="stat">
+                    <p class="stat-number">2.371<span class="plus">+</span></p>
+                    <p class="stat-label">Usuarios Registrados</p>
                 </div>
-                <div class="col-6 col-md-3 stat">
-                    <h3>9<span class="plus">+</span></h3>
-                    <p>años experiencia</p>
+                <div class="stat">
+                    <p class="stat-number">9<span class="plus">+</span></p>
+                    <p class="stat-label">Años Experiencia</p>
                 </div>
-                <div class="col-6 col-md-3 stat">
-                    <h3>79<span class="plus">+</span></h3>
-                    <p>productos físicos</p>
+                <div class="stat">
+                    <p class="stat-number">79<span class="plus">+</span></p>
+                    <p class="stat-label">Productos Físicos</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Map Section -->
-    <section class="map">
-        <img src="/bpt/Assets/MAPA.png" alt="Mapa de ubicaciones" />
-        <div class="map-text">
-            <h4>Ubicaciones</h4>
-            <h2>Seguimos Creciendo Día A Día</h2>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="site-footer">
+    <section class="complexes">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-4 d-flex align-items-center">
-                    <a href="{{ route('home') }}" class="brand">
-                        <img src="/bpt/Assets/logo_electriclime.svg" alt="Badia">
-                        <span>BADIA <small style="font-weight:400;color:#fff;margin-left:6px">Padel Tour</small></span>
-                    </a>
+            <h4>Nuestros Complejos</h4>
+            <h2>Elige Dónde Quieres Jugar</h2>
+            <div class="complex-grid">
+                <div class="complex-card">
+                    <div class="complex-thumb" style="background-image:url('/assets/complejos/complejo_badia.png')">
+                        <h3 class="complex-overlay-title">BADIA DEL<br>VALLÉS</h3>
+                    </div>
+                    <div class="complex-body">
+                        <p class="complex-sub">Badia Padel Center</p>
+                        <p class="complex-meta">📍 Complejo Deportivo Sergio Busquets</p>
+                        <p class="complex-text">Pistas de pádel de primer nivel con pistas con tecnología de última generación.</p>
+                        <button class="complex-btn" type="button">Ver pista</button>
+                    </div>
                 </div>
-                <div class="col-md-4 text-center foot-links">
-                    <a href="{{ route('pistas.index') }}">Pistas</a>
-                    <a href="#">Torneos</a>
-                    <a href="{{ route('tienda.index') }}">Tienda</a>
+                <div class="complex-card">
+                    <div class="complex-thumb" style="background-image:url('/assets/complejos/complejo_sabadell.png')">
+                        <h3 class="complex-overlay-title">SABADELL</h3>
+                    </div>
+                    <div class="complex-body">
+                        <p class="complex-sub">Badia Padel Center</p>
+                        <p class="complex-meta">📍 Complejo Deportivo Sergio Busquets</p>
+                        <p class="complex-text">Pistas de pádel de primer nivel con pistas con tecnología de última generación.</p>
+                        <button class="complex-btn" type="button">Ver pista</button>
+                    </div>
                 </div>
-                <div class="col-md-4 text-end">
-                    <div class="d-inline-block">
-                        <img src="/bpt/Assets/icon_email.svg" alt="email" style="height:20px;margin-right:12px">
-                        <img src="/bpt/Assets/icon_instagram.svg" alt="ig" style="height:20px;margin-right:12px">
-                        <img src="/bpt/Assets/icon_facebook.svg" alt="fb" style="height:20px">
+                <div class="complex-card">
+                    <div class="complex-thumb" style="background-image:url('/assets/complejos/complejo_cerdanyola.png')">
+                        <h3 class="complex-overlay-title">CERDANYOLA<br>DEL VALLÉS</h3>
+                    </div>
+                    <div class="complex-body">
+                        <p class="complex-sub">Badia Padel Center</p>
+                        <p class="complex-meta">📍 Complejo Deportivo Sergio Busquets</p>
+                        <p class="complex-text">Pistas de pádel de primer nivel con pistas con tecnología de última generación.</p>
+                        <button class="complex-btn" type="button">Ver pista</button>
                     </div>
                 </div>
             </div>
-            <div class="footer-line"></div>
-            <div class="row">
-                <div class="col-12 text-center copyright">© 2025 Badia Padel Tour — Gestión Profesional De Complejos Deportivos. Todos Los Derechos Reservados.</div>
+            <a class="complex-cta" href="#">VER TODOS LOS COMPLEJOS</a>
+        </div>
+    </section>
+
+    <section class="map" aria-label="Mapa de ubicaciones">
+        <div class="map-frame">
+            <img src="/assets/MAPA.png" alt="Mapa Badia Padel Tour">
+            <div class="map-text">
+                <h4>Ubicaciones</h4>
+                <h2>Seguimos Creciendo Día A Día</h2>
             </div>
         </div>
-    </footer>
+    </section>
 
-</body>
-</html>
-                        <a href="#"><img src="/bpt/Assets/facebook_icon.svg" alt="Facebook"></a>
-                        <a href="#"><img src="/bpt/Assets/instagram_icon.svg" alt="Instagram"></a>
-                        <a href="#"><img src="/bpt/Assets/chat_icon.svg" alt="Chat"></a>
-                    </div>
-                </div>
-                <div class="col-md-4 links-section">
-                    <h5>Enlaces Rápidos</h5>
-                    <ul>
-                        <li><a href="{{ route('home') }}">Inicio</a></li>
-                        <li><a href="{{ route('pistas.index') }}">Pistas</a></li>
-                        <li><a href="#">Torneos</a></li>
-                        <li><a href="{{ route('tienda.index') }}">Tienda</a></li>
-                        <li><a href="{{ route('contacto') }}">Contacto</a></li>
-                    </ul>
-                </div>
-<<<<<<< HEAD
-                <div class="col-md-4 contact-section">
-                    <h5>Contacto</h5>
-                    <p><img src="/bpt/Assets/location_icon.svg" alt="location">Badia del Vallès, Barcelona</p>
-                    <p><img src="/bpt/Assets/mail_icon.svg" alt="mail">info@bpt.com</p>
-                    <p><img src="/bpt/Assets/phone_icon.svg" alt="phone">+34 600 000 000</p>
-=======
-                <div class="col-md-3 mb-4 mb-md-0">
-                    <h6 class="text-white fw-bold mb-3" style="font-family: 'Gopher', sans-serif;">📋 Contacto</h6>
-                    <p class="text-white-50 small mb-1"><img src="/assets/mail_icon" alt="mail" style="height:16px;"> soporte@badiapadeltour.local</p>
-                    <p class="text-white-50 small mb-3"><img src="/assets/phone_icon" alt="phone" style="height:16px;"> +34 600 000 000</p>
-                </div>
-                <div class="col-md-3">
-                    <h6 class="text-white fw-bold mb-3">🌐 Síguenos</h6>
-                    <div class="d-flex gap-2">
-                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-facebook"></i></a>
-                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-instagram"></i></a>
-                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-twitter-x"></i></a>
-                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-linkedin"></i></a>
-                    </div>
->>>>>>> 77ee55725e888d4075bd9d67ce15336e98d4c328
-                </div>
-            </div>
-            <hr>
-            <div class="copyright">
-                <p>&copy; 2026 Badia Padel Tour. Todos los derechos reservados.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @include('components.footer')
 </body>
 </html>

@@ -42,48 +42,13 @@
 </head>
 <body class="bg-light">
 
-    @include('layouts.nav_public')
+    @include('components.header')
 
     <main>
         @yield('content')
     </main>
 
-    <footer class="text-white mt-5 position-relative overflow-hidden" style="background-color: #111111;">
-        <div class="container py-5 position-relative z-1">
-            <div class="row">
-                <div class="col-md-3 mb-4 mb-md-0">
-                    <h5 style="font-family: 'Gopher', sans-serif; font-weight: bold; color: #C9FF00;">BPT</h5>
-                    <p class="text-white-50 small mt-3"><strong>Badia Padel Tour</strong><br>Reserva tus pistas de pádel fácilmente y disfruta del juego con amigos.</p>
-                </div>
-                <div class="col-md-3 mb-4 mb-md-0">
-                    <h6 class="text-white fw-bold mb-3" style="font-family: 'Gopher', sans-serif;">🔗 Enlaces</h6>
-                    <ul class="list-unstyled">
-                        <li class="mb-2"><a href="{{ route('home') }}" class="text-white-50 text-decoration-none">↳ Inicio</a></li>
-                        <li class="mb-2"><a href="{{ route('complejos.index') }}" class="text-white-50 text-decoration-none">↳ Complejos</a></li>
-                        <li class="mb-2"><a href="{{ route('pistas.index') }}" class="text-white-50 text-decoration-none">↳ Pistas Disponibles</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-3 mb-4 mb-md-0">
-                    <h6 class="text-white fw-bold mb-3" style="font-family: 'Gopher', sans-serif;">📋 Contacto</h6>
-                    <p class="text-white-50 small mb-1"><img src="/assets/mail_icon" alt="mail" style="height:16px;"> soporte@badiapadeltour.local</p>
-                    <p class="text-white-50 small mb-3"><img src="/assets/phone_icon" alt="phone" style="height:16px;"> +34 600 000 000</p>
-                </div>
-                <div class="col-md-3">
-                    <h6 class="text-white fw-bold mb-3" style="font-family: 'Gopher', sans-serif;">🌐 Síguenos</h6>
-                    <div class="d-flex gap-2">
-                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-facebook"></i></a>
-                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-instagram"></i></a>
-                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-twitter-x"></i></a>
-                        <a href="#" class="btn btn-sm btn-outline-light"><i class="bi bi-linkedin"></i></a>
-                    </div>
-                </div>
-            </div>
-            <hr class="border-secondary mt-4">
-            <div class="text-center">
-                <small class="text-white-50">&copy; {{ date('Y') }} <strong>Badia Padel Tour</strong> — Gestión profesional de complejos deportivos. Todos los derechos reservados.</small>
-            </div>
-        </div>
-    </footer>
+    @include('components.footer')
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     @yield('scripts')
