@@ -149,9 +149,9 @@
                 
                 @forelse($pistas as $index => $pista)
                     <div class="pista-card">
-                        <div class="pista-thumb" style="background-image: url('{{ $pistasImagenes[$index % count($pistasImagenes)] }}')"></div>
+                        <div class="pista-thumb" style="background-image: url('{{ $pistasImagenes[$pista->id % count($pistasImagenes)] }}')"></div>
                         <div class="pista-body">
-                            <h3 class="pista-name">{{ $pista->nombre ?? 'Pista ' . ($index + 1) }}</h3>
+                            <h3 class="pista-name">{{ $pista->nombre }}</h3>
                             <p class="pista-location">{{ $pista->complejo->nombre ?? 'Complejo' }}</p>
                             @if($pista->descripcion)
                                 <p class="pista-info small" style="color: #888; margin-bottom: 8px;">{{ \Illuminate\Support\Str::limit($pista->descripcion, 80) }}</p>
