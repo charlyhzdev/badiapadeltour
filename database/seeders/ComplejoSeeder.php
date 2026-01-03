@@ -66,6 +66,12 @@ class ComplejoSeeder extends Seeder
                 'direccion' => 'Carrer de les Pistes, 08192 Sant Quirze del Vallès, Barcelona',
                 'activo' => true,
             ],
+            [
+                'nombre' => 'Barberà Del Vallés',
+                'descripcion' => 'Complejo deportivo con modernas instalaciones de pádel',
+                'direccion' => 'Av. de la Pau, 08210 Barberà del Vallès, Barcelona',
+                'activo' => true,
+            ],
         ];
 
         foreach ($complejos as $complejo) {
@@ -224,6 +230,23 @@ class ComplejoSeeder extends Seeder
                 'tipo' => 'indoor',
                 'es_dobles' => true,
                 'precio_hora' => 48.00,
+                'disponible' => true,
+            ],
+            // Pistas de Barberà Del Vallés (2 pistas)
+            [
+                'complejo_id' => 9,
+                'nombre' => 'Pista 1 - Exterior',
+                'tipo' => 'outdoor',
+                'es_dobles' => true,
+                'precio_hora' => 40.00,
+                'disponible' => true,
+            ],
+            [
+                'complejo_id' => 9,
+                'nombre' => 'Pista 2 - Interior',
+                'tipo' => 'indoor',
+                'es_dobles' => true,
+                'precio_hora' => 45.00,
                 'disponible' => true,
             ],
         ];
