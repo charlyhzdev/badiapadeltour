@@ -44,7 +44,7 @@ class ComplejoSeeder extends Seeder
 
         // Crear pistas para cada complejo
         $pistas = [
-            // Pistas de Badia Del Vallés
+            // Pistas de Badia Del Vallés (2 pistas)
             [
                 'complejo_id' => 1,
                 'nombre' => 'Pista 1 - Exterior',
@@ -61,39 +61,7 @@ class ComplejoSeeder extends Seeder
                 'precio_hora' => 45.00,
                 'disponible' => true,
             ],
-            [
-                'complejo_id' => 1,
-                'nombre' => 'Pista 3 - Exterior',
-                'tipo' => 'outdoor',
-                'es_dobles' => true,
-                'precio_hora' => 43.00,
-                'disponible' => true,
-            ],
-            [
-                'complejo_id' => 1,
-                'nombre' => 'Pista 4 - Interior',
-                'tipo' => 'indoor',
-                'es_dobles' => true,
-                'precio_hora' => 46.00,
-                'disponible' => true,
-            ],
-            [
-                'complejo_id' => 1,
-                'nombre' => 'Pista 5 - Exterior',
-                'tipo' => 'outdoor',
-                'es_dobles' => true,
-                'precio_hora' => 40.00,
-                'disponible' => true,
-            ],
-            [
-                'complejo_id' => 1,
-                'nombre' => 'Pista 6 - Interior',
-                'tipo' => 'indoor',
-                'es_dobles' => true,
-                'precio_hora' => 48.00,
-                'disponible' => true,
-            ],
-            // Pistas de Sabadell
+            // Pistas de Sabadell (4 pistas)
             [
                 'complejo_id' => 2,
                 'nombre' => 'Pista 1 - Exterior',
@@ -126,7 +94,7 @@ class ComplejoSeeder extends Seeder
                 'precio_hora' => 44.00,
                 'disponible' => true,
             ],
-            // Pistas de Cerdanyola Del Vallés
+            // Pistas de Cerdanyola Del Vallés (2 pistas)
             [
                 'complejo_id' => 3,
                 'nombre' => 'Pista 1 - Interior',
@@ -141,22 +109,6 @@ class ComplejoSeeder extends Seeder
                 'tipo' => 'outdoor',
                 'es_dobles' => true,
                 'precio_hora' => 45.00,
-                'disponible' => true,
-            ],
-            [
-                'complejo_id' => 3,
-                'nombre' => 'Pista 3 - Interior',
-                'tipo' => 'indoor',
-                'es_dobles' => true,
-                'precio_hora' => 52.00,
-                'disponible' => true,
-            ],
-            [
-                'complejo_id' => 3,
-                'nombre' => 'Pista 4 - Exterior',
-                'tipo' => 'outdoor',
-                'es_dobles' => true,
-                'precio_hora' => 47.00,
                 'disponible' => true,
             ],
         ];
