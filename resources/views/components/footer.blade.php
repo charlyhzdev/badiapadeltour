@@ -39,13 +39,13 @@
     .footer-nav a { color: #fff; text-decoration: none; transition: opacity 0.2s; }
     .footer-nav a:hover { opacity: 0.8; }
     
-    .footer-icons { display: flex; gap: 60px; align-items: center; }
+    .footer-icons { display: flex; gap: 100px; align-items: center; }
     .footer-icons a { display: flex; align-items: center; justify-content: center; transition: opacity 0.2s; }
     .footer-icons a:hover { opacity: 0.8; }
     .footer-icons img { height: 22px; width: auto; display: block; filter: brightness(0) saturate(100%) invert(88%) sepia(89%) saturate(1352%) hue-rotate(13deg) brightness(104%) contrast(104%); }
     
     .footer-line { height: 4px; background: #c9ff00; margin: 30px 0 20px; }
-    .copyright { text-align: center; color: #fff; font-weight: 500; letter-spacing: 0.01em; font-size: 14px; line-height: 1.5; font-family: 'Gopher', 'Inter', sans-serif; }
+    .copyright { text-align: left; color: #fff; font-weight: 500; letter-spacing: 0.01em; font-size: 14px; line-height: 1.5; font-family: 'Gopher', 'Inter', sans-serif; }
 
     @media (max-width: 960px) {
         .footer-grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
