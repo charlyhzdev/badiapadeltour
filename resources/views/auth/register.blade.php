@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <h2 class="text-2xl font-bold text-center mb-6" style="color: #C9FF00;">Crear Cuenta</h2>
+    <h2 class="text-3xl font-bold text-center mb-8" style="color: #C9FF00;">Crear Cuenta</h2>
 
     <form method="POST" action="{{ route('register') }}">
         @csrf
@@ -9,6 +9,7 @@
                 background-color: #0f0f0f;
                 color: #ffffff;
                 border: 1px solid #C9FF00;
+                padding: 0.625rem 0.75rem;
             }
             .bpt-input:focus {
                 border-color: #C9FF00;
@@ -17,12 +18,13 @@
             .bpt-label {
                 color: #ffffff;
                 font-weight: bold;
+                font-size: 0.875rem;
             }
         </style>
 
         <!-- Name -->
-        <div>
-            <label for="name" class="block text-sm mb-2 bpt-label">Nombre</label>
+        <div class="mb-5">
+            <label for="name" class="block mb-3 bpt-label">Nombre</label>
             <input id="name" 
                    class="block mt-1 w-full rounded-md bpt-input focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50" 
                    type="text" 
@@ -35,8 +37,8 @@
         </div>
 
         <!-- Apellidos -->
-        <div class="mt-4">
-            <label for="apellidos" class="block text-sm mb-2 bpt-label">Apellidos</label>
+        <div class="mb-5">
+            <label for="apellidos" class="block mb-3 bpt-label">Apellidos</label>
             <input id="apellidos" 
                    class="block mt-1 w-full rounded-md bpt-input focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50" 
                    type="text" 
@@ -48,8 +50,8 @@
         </div>
 
         <!-- DNI -->
-        <div class="mt-4">
-            <label for="dni" class="block text-sm mb-2 bpt-label">DNI</label>
+        <div class="mb-5">
+            <label for="dni" class="block mb-3 bpt-label">DNI</label>
             <input id="dni" 
                    class="block mt-1 w-full rounded-md bpt-input focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50" 
                    type="text" 
@@ -60,8 +62,8 @@
         </div>
 
         <!-- Teléfono -->
-        <div class="mt-4">
-            <label for="telefono" class="block text-sm mb-2 bpt-label">Teléfono</label>
+        <div class="mb-5">
+            <label for="telefono" class="block mb-3 bpt-label">Teléfono</label>
             <input id="telefono" 
                    class="block mt-1 w-full rounded-md bpt-input focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50" 
                    type="tel" 
@@ -73,8 +75,8 @@
         </div>
 
         <!-- Email Address -->
-        <div class="mt-4">
-            <label for="email" class="block text-sm mb-2 bpt-label">Email</label>
+        <div class="mb-5">
+            <label for="email" class="block mb-3 bpt-label">Email</label>
             <input id="email" 
                    class="block mt-1 w-full rounded-md bpt-input focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50" 
                    type="email" 
@@ -86,8 +88,8 @@
         </div>
 
         <!-- Password -->
-        <div class="mt-4">
-            <label for="password" class="block text-sm mb-2 bpt-label">Contraseña</label>
+        <div class="mb-5">
+            <label for="password" class="block mb-3 bpt-label">Contraseña</label>
             <input id="password" 
                    class="block mt-1 w-full rounded-md bpt-input focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50"
                    type="password"
@@ -98,8 +100,8 @@
         </div>
 
         <!-- Confirm Password -->
-        <div class="mt-4">
-            <label for="password_confirmation" class="block text-sm mb-2 bpt-label">Confirmar Contraseña</label>
+        <div class="mb-6">
+            <label for="password_confirmation" class="block mb-3 bpt-label">Confirmar Contraseña</label>
             <input id="password_confirmation" 
                    class="block mt-1 w-full rounded-md bpt-input focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50"
                    type="password"
@@ -109,18 +111,20 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="flex flex-col items-center mt-6">
+        <div class="flex flex-col items-center mt-8">
             <button type="submit" 
-                    class="w-full px-6 py-2 rounded-md font-bold transition-colors hover:opacity-90"
+                    class="w-full px-6 py-3 rounded-md font-bold transition-colors hover:opacity-90 text-lg"
                     style="background-color: #C9FF00; color: #111111;">
                 Registrarse
             </button>
 
-            <a class="mt-4 text-sm hover:underline" 
-               style="color: #C9FF00;"
-               href="{{ route('login') }}">
-                ¿Ya estás registrado?
-            </a>
+            <div class="mt-6 text-center w-full border-t-2 pt-6" style="border-color: #333333;">
+                <a class="text-sm hover:underline" 
+                   style="color: #C9FF00;"
+                   href="{{ route('login') }}">
+                    ¿Ya estás registrado? Inicia sesión aquí
+                </a>
+            </div>
         </div>
     </form>
 </x-guest-layout>

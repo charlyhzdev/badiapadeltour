@@ -1,15 +1,15 @@
 <x-guest-layout>
     <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+    <x-auth-session-status class="mb-6" :status="session('status')" />
 
-    <h2 class="text-2xl font-bold text-center mb-6" style="color: #C9FF00;">Iniciar Sesión</h2>
+    <h2 class="text-3xl font-bold text-center mb-8" style="color: #C9FF00;">Iniciar Sesión</h2>
 
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
         <!-- Email Address -->
-        <div>
-            <label for="email" class="block font-bold text-sm mb-2" style="color: #ffffff;">Email</label>
+        <div class="mb-5">
+            <label for="email" class="block font-bold text-sm mb-3" style="color: #ffffff;">Email</label>
             <input id="email" 
                    class="block mt-1 w-full rounded-md border-gray-700 focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50" 
                    style="background-color: #0f0f0f; color: #ffffff; border: 1px solid #C9FF00;"
@@ -23,8 +23,8 @@
         </div>
 
         <!-- Password -->
-        <div class="mt-4">
-            <label for="password" class="block font-bold text-sm mb-2" style="color: #ffffff;">Contraseña</label>
+        <div class="mb-5">
+            <label for="password" class="block font-bold text-sm mb-3" style="color: #ffffff;">Contraseña</label>
             <input id="password" 
                    class="block mt-1 w-full rounded-md border-gray-700 focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50" 
                    style="background-color: #0f0f0f; color: #ffffff; border: 1px solid #C9FF00;"
@@ -36,7 +36,7 @@
         </div>
 
         <!-- Remember Me -->
-        <div class="block mt-4">
+        <div class="block mb-6">
             <label for="remember_me" class="inline-flex items-center">
                 <input id="remember_me" 
                        type="checkbox" 
@@ -46,7 +46,7 @@
             </label>
         </div>
 
-        <div class="flex items-center justify-between mt-6">
+        <div class="flex items-center justify-between mb-8">
             @if (Route::has('password.request'))
                 <a class="text-sm hover:underline" 
                    style="color: #C9FF00;"
@@ -63,10 +63,10 @@
         </div>
 
         <!-- Botón de Registro -->
-        <div class="mt-6 text-center">
-            <p class="text-sm mb-3" style="color: #ffffff;">¿No tienes una cuenta?</p>
+        <div class="text-center border-t-2 pt-6" style="border-color: #333333;">
+            <p class="text-sm mb-4" style="color: #ffffff;">¿No tienes una cuenta?</p>
             <a href="{{ route('register') }}" 
-               class="block w-full px-6 py-2 rounded-md font-bold text-center transition-colors border-2"
+               class="block w-full px-6 py-3 rounded-md font-bold text-center transition-colors border-2"
                style="background-color: transparent; color: #C9FF00; border-color: #C9FF00;"
                onmouseover="this.style.backgroundColor='#C9FF00'; this.style.color='#111111';"
                onmouseout="this.style.backgroundColor='transparent'; this.style.color='#C9FF00';">
