@@ -41,10 +41,26 @@ class PageController extends Controller
         return view('tienda.index', compact('categorias', 'destacados', 'novedades'));
     }
 
-    public function complejos()
+    public function complejos(Request $request)
     {
-        $complejos = Complejo::withCount('pistas')->get();
-        return view('complejos.index', compact('complejos'));
+        // Construir query con filtros
+        $query = Complejo::withCount('pistas');
+        
+        // Filtro por ciudad
+        if ($request->filled('ciudad')) {
+            $query->where('ciudad', $request->ciudad);
+        }
+        
+        $complejos = $query->get();
+        
+        // Obtener todas las ciudades para el filtro
+        $ciudades = Complejo::whereNotNull('ciudad')
+            ->distinct()
+            ->pluck('ciudad')
+            ->sort()
+            ->values();
+        
+        return view('complejos.index', compact('complejos', 'ciudades'));
     }
 
     public function pistas(Request $request)

@@ -34,6 +34,12 @@ class ComplejoResource extends Resource
                             ->maxLength(255)
                             ->placeholder('Ej: Badia Padel Center'),
 
+                        Forms\Components\TextInput::make('ciudad')
+                            ->label('Ciudad')
+                            ->required()
+                            ->maxLength(255)
+                            ->placeholder('Ej: Barcelona'),
+
                         Forms\Components\Textarea::make('descripcion')
                             ->label('Descripción')
                             ->rows(4)
@@ -43,7 +49,7 @@ class ComplejoResource extends Resource
                             ->label('Dirección')
                             ->required()
                             ->maxLength(255)
-                            ->placeholder('Ej: Calle Principal 123, Madrid'),
+                            ->placeholder('Ej: Calle Principal 123'),
 
                         Forms\Components\TimePicker::make('hora_apertura')
                             ->label('Hora de Apertura')

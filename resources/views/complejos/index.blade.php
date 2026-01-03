@@ -13,7 +13,19 @@
         .container { width: min(1200px, calc(100% - 96px)); margin: 0 auto; }
         
         .complejos-section { padding: 80px 0 60px; }
-        .complejos-title { margin: 0 0 48px; font-size: 56px; color: var(--electric); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+        .complejos-title { margin: 0 0 32px; font-size: 56px; color: var(--electric); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+        
+        .filters-container { background: #1a1a1a; border-radius: 12px; padding: 24px; margin-bottom: 32px; }
+        .filters-grid { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: end; }
+        .filter-group { display: flex; flex-direction: column; gap: 8px; }
+        .filter-label { font-size: 13px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.05em; }
+        .filter-select { background: #2a2a2a; color: #fff; border: 2px solid #3a3a3a; border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 600; font-family: 'Gopher', 'Inter', sans-serif; cursor: pointer; transition: border-color 0.2s; }
+        .filter-select:focus { outline: none; border-color: var(--electric); }
+        .filter-select option { background: #2a2a2a; }
+        .filter-btn { background: var(--electric); color: #000; border: none; border-radius: 8px; padding: 12px 24px; font-weight: 800; font-size: 13px; text-transform: uppercase; cursor: pointer; transition: background 0.2s; height: fit-content; }
+        .filter-btn:hover { background: #b8ee00; }
+        .filter-btn-reset { background: #3a3a3a; color: #ccc; }
+        .filter-btn-reset:hover { background: #4a4a4a; }
         
         .complex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
         .complex-card { background: #1a1a1a; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,0.3); cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; text-decoration: none; display: block; }
@@ -48,6 +60,29 @@
         <div class="container">
             <h1 class="complejos-title">Nuestros Complejos</h1>
             
+            <!-- Filtro por Ciudad -->
+            <div class="filters-container">
+                <form method="GET" action="{{ route('complejos.index') }}" id="filterForm">
+                    <div class="filters-grid">
+                        <div class="filter-group">
+                            <label class="filter-label" for="ciudad">Filtrar por Ciudad</label>
+                            <select name="ciudad" id="ciudad" class="filter-select">
+                                <option value="">Todas las ciudades</option>
+                                @foreach($ciudades as $ciudad)
+                                    <option value="{{ $ciudad }}" {{ request('ciudad') == $ciudad ? 'selected' : '' }}>
+                                        {{ $ciudad }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 12px;">
+                            <button type="submit" class="filter-btn">Aplicar</button>
+                            <a href="{{ route('complejos.index') }}" class="filter-btn filter-btn-reset">Limpiar</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
             <div class="complex-grid">
                 @php
                     $imagenes = [
@@ -63,8 +98,8 @@
                             <h3 class="complex-overlay-title">{{ strtoupper($complejo->nombre) }}</h3>
                         </div>
                         <div class="complex-body">
-                            <p class="complex-location">📍 {{ $complejo->direccion }}</p>
-                            <p class="complex-stats">{{ $complejo->pistas->count() }} Pistas Disponibles</p>
+                            <p class="complex-location">📍 {{ $complejo->ciudad ?? $complejo->direccion }}</p>
+                            <p class="complex-stats">{{ $complejo->pistas_count }} Pistas Disponibles</p>
                             <button class="complex-btn" type="button">Ver Pistas</button>
                         </div>
                     </a>
