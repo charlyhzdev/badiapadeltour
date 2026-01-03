@@ -110,10 +110,11 @@
                             <label class="filter-label" for="precio_max">Precio Máximo (€/hora)</label>
                             <select name="precio_max" id="precio_max" class="filter-select">
                                 <option value="">Sin límite</option>
-                                <option value="15" {{ request('precio_max') == '15' ? 'selected' : '' }}>Hasta 15€</option>
-                                <option value="20" {{ request('precio_max') == '20' ? 'selected' : '' }}>Hasta 20€</option>
-                                <option value="25" {{ request('precio_max') == '25' ? 'selected' : '' }}>Hasta 25€</option>
                                 <option value="30" {{ request('precio_max') == '30' ? 'selected' : '' }}>Hasta 30€</option>
+                                <option value="40" {{ request('precio_max') == '40' ? 'selected' : '' }}>Hasta 40€</option>
+                                <option value="50" {{ request('precio_max') == '50' ? 'selected' : '' }}>Hasta 50€</option>
+                                <option value="60" {{ request('precio_max') == '60' ? 'selected' : '' }}>Hasta 60€</option>
+                                <option value="70" {{ request('precio_max') == '70' ? 'selected' : '' }}>Hasta 70€</option>
                             </select>
                         </div>
                         
@@ -155,7 +156,7 @@
                             @if($pista->descripcion)
                                 <p class="pista-info small" style="color: #888; margin-bottom: 8px;">{{ \Illuminate\Support\Str::limit($pista->descripcion, 80) }}</p>
                             @endif
-                            <p class="pista-info">Tipo: <strong>{{ ucfirst($pista->tipo ?? 'Interior') }}</strong></p>
+                            <p class="pista-info">Tipo: <strong>{{ $pista->tipo == 'indoor' ? 'Indoor' : 'Outdoor' }}</strong></p>
                             <p class="pista-price">Precio/Hora: <strong>€{{ number_format($pista->precio_hora ?? 0, 2) }}</strong></p>
                             @if($pista->complejo->hora_apertura && $pista->complejo->hora_cierre)
                                 <p class="pista-info small" style="color: #666;"><i class="bi bi-clock"></i> Horario: {{ \Carbon\Carbon::parse($pista->complejo->hora_apertura)->format('H:i') }} - {{ \Carbon\Carbon::parse($pista->complejo->hora_cierre)->format('H:i') }}</p>
