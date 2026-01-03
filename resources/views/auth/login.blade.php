@@ -2,17 +2,17 @@
     <!-- Session Status -->
     <x-auth-session-status class="mb-8" :status="session('status')" />
 
-    <h2 class="text-center mb-12" style="color: #C9FF00; font-size: 2.5rem; font-weight: 800; letter-spacing: -0.01em;">Iniciar Sesión</h2>
+    <h2 class="text-center mb-12" style="color: #C9FF00; font-size: 2.25rem; font-weight: 800; letter-spacing: -0.01em;">Iniciar Sesión</h2>
 
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
         <!-- Email Address -->
-        <div class="mb-8">
-            <label for="email" class="block font-bold mb-3" style="color: #ffffff; font-size: 0.95rem; letter-spacing: 0.01em;">Email</label>
+        <div class="mb-6">
+            <label for="email" class="block font-bold mb-2" style="color: #C9FF00; font-size: 0.95rem;">Email</label>
             <input id="email" 
                    class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
-                   style="background-color: #0f0f0f; color: #ffffff; border: 2px solid #333333; padding: 1rem 1.25rem; font-size: 1rem;"
+                   style="background-color: #f5f5f5; color: #000000; border: 2px solid transparent; padding: 0.875rem 1rem; font-size: 1rem;"
                    type="email" 
                    name="email" 
                    value="{{ old('email') }}" 
@@ -23,11 +23,11 @@
         </div>
 
         <!-- Password -->
-        <div class="mb-8">
-            <label for="password" class="block font-bold mb-3" style="color: #ffffff; font-size: 0.95rem; letter-spacing: 0.01em;">Contraseña</label>
+        <div class="mb-6">
+            <label for="password" class="block font-bold mb-2" style="color: #C9FF00; font-size: 0.95rem;">Contraseña</label>
             <input id="password" 
                    class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
-                   style="background-color: #0f0f0f; color: #ffffff; border: 2px solid #333333; padding: 1rem 1.25rem; font-size: 1rem;"
+                   style="background-color: #f5f5f5; color: #000000; border: 2px solid transparent; padding: 0.875rem 1rem; font-size: 1rem;"
                    type="password"
                    name="password"
                    required 
@@ -36,12 +36,12 @@
         </div>
 
         <!-- Remember Me y Forgot Password -->
-        <div class="flex items-center justify-between mb-10">
+        <div class="flex items-center justify-between mb-8">
             <label for="remember_me" class="inline-flex items-center">
                 <input id="remember_me" 
                        type="checkbox" 
-                       class="rounded border-[#333333] text-[#C9FF00] focus:ring-[#C9FF00] focus:ring-offset-0" 
-                       style="background-color: #0f0f0f;"
+                       class="rounded border-[#555555] text-[#C9FF00] focus:ring-[#C9FF00] focus:ring-offset-0" 
+                       style="background-color: #f5f5f5;"
                        name="remember">
                 <span class="ms-2 text-sm" style="color: #ffffff;">Recordarme</span>
             </label>
@@ -58,15 +58,15 @@
         <!-- Botón Iniciar Sesión -->
         <button type="submit" 
                 class="w-full rounded-lg font-bold transition-all hover:opacity-90"
-                style="background-color: #C9FF00; color: #0f0f0f; padding: 1rem; font-size: 1rem; letter-spacing: 0.02em; text-transform: uppercase;">
+                style="background-color: #C9FF00; color: #0f0f0f; padding: 0.875rem; font-size: 1rem; letter-spacing: 0.02em; text-transform: uppercase;">
             Iniciar Sesión
         </button>
 
         <!-- Separador y Registro -->
-        <div class="text-center pt-10 mt-10" style="border-top: 1px solid #333333;">
-            <p class="text-sm mb-5" style="color: #999999;">¿No tienes una cuenta?</p>
+        <div class="text-center pt-8 mt-8" style="border-top: 1px solid #333333;">
+            <p class="text-sm mb-4" style="color: #999999;">¿No tienes una cuenta?</p>
             <a href="{{ route('register') }}" 
-               class="inline-block px-8 py-3 rounded-lg font-bold transition-all border-2"
+               class="block w-full px-6 py-3 rounded-lg font-bold transition-all border-2"
                style="background-color: transparent; color: #C9FF00; border-color: #C9FF00; letter-spacing: 0.01em;"
                onmouseover="this.style.backgroundColor='#C9FF00'; this.style.color='#0f0f0f';"
                onmouseout="this.style.backgroundColor='transparent'; this.style.color='#C9FF00';">
