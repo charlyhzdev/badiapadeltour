@@ -13,8 +13,21 @@
         .container { width: min(1200px, calc(100% - 96px)); margin: 0 auto; }
         
         .pistas-section { padding: 80px 0 60px; }
-        .pistas-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 48px; gap: 32px; }
+        .pistas-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; gap: 32px; }
         .pistas-title { margin: 0; font-size: 56px; color: var(--electric); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+        
+        .filters-container { background: #1a1a1a; border-radius: 12px; padding: 24px; margin-bottom: 32px; }
+        .filters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+        .filter-group { display: flex; flex-direction: column; gap: 8px; }
+        .filter-label { font-size: 13px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.05em; }
+        .filter-select { background: #2a2a2a; color: #fff; border: 2px solid #3a3a3a; border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 600; font-family: 'Gopher', 'Inter', sans-serif; cursor: pointer; transition: border-color 0.2s; }
+        .filter-select:focus { outline: none; border-color: var(--electric); }
+        .filter-select option { background: #2a2a2a; }
+        .filters-actions { display: flex; gap: 12px; margin-top: 16px; }
+        .filter-btn { background: var(--electric); color: #000; border: none; border-radius: 8px; padding: 12px 24px; font-weight: 800; font-size: 13px; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
+        .filter-btn:hover { background: #b8ee00; }
+        .filter-btn-reset { background: #3a3a3a; color: #ccc; }
+        .filter-btn-reset:hover { background: #4a4a4a; }
         
         .location-selector { background: var(--dark-green); color: var(--electric); padding: 14px 24px; border-radius: 10px; font-size: 16px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; min-width: 240px; }
         .location-icon { font-size: 20px; }
@@ -63,6 +76,62 @@
                         <span>{{ $complejo->nombre }}</span>
                     </div>
                 @endif
+            </div>
+            
+            <!-- Filtros -->
+            <div class="filters-container">
+                <form method="GET" action="{{ route('pistas.index') }}" id="filterForm">
+                    <div class="filters-grid">
+                        <!-- Filtro por Complejo -->
+                        <div class="filter-group">
+                            <label class="filter-label" for="complejo_id">Complejo</label>
+                            <select name="complejo_id" id="complejo_id" class="filter-select">
+                                <option value="">Todos los complejos</option>
+                                @foreach($complejos as $comp)
+                                    <option value="{{ $comp->id }}" {{ request('complejo_id') == $comp->id ? 'selected' : '' }}>
+                                        {{ $comp->nombre }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        
+                        <!-- Filtro por Tipo (Indoor/Outdoor) -->
+                        <div class="filter-group">
+                            <label class="filter-label" for="tipo">Tipo</label>
+                            <select name="tipo" id="tipo" class="filter-select">
+                                <option value="">Todos los tipos</option>
+                                <option value="interior" {{ request('tipo') == 'interior' ? 'selected' : '' }}>Indoor</option>
+                                <option value="exterior" {{ request('tipo') == 'exterior' ? 'selected' : '' }}>Outdoor</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Filtro por Precio -->
+                        <div class="filter-group">
+                            <label class="filter-label" for="precio_max">Precio Máximo (€/hora)</label>
+                            <select name="precio_max" id="precio_max" class="filter-select">
+                                <option value="">Sin límite</option>
+                                <option value="15" {{ request('precio_max') == '15' ? 'selected' : '' }}>Hasta 15€</option>
+                                <option value="20" {{ request('precio_max') == '20' ? 'selected' : '' }}>Hasta 20€</option>
+                                <option value="25" {{ request('precio_max') == '25' ? 'selected' : '' }}>Hasta 25€</option>
+                                <option value="30" {{ request('precio_max') == '30' ? 'selected' : '' }}>Hasta 30€</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Filtro por Dobles -->
+                        <div class="filter-group">
+                            <label class="filter-label" for="dobles">Apta para Dobles</label>
+                            <select name="dobles" id="dobles" class="filter-select">
+                                <option value="">Todas</option>
+                                <option value="1" {{ request('dobles') == '1' ? 'selected' : '' }}>Solo dobles</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="filters-actions">
+                        <button type="submit" class="filter-btn">Aplicar Filtros</button>
+                        <a href="{{ route('pistas.index') }}" class="filter-btn filter-btn-reset">Limpiar</a>
+                    </div>
+                </form>
             </div>
             
             <div class="pistas-grid">

@@ -7,6 +7,7 @@
 
             <nav class="main-nav" aria-label="Navegación principal">
                 <a href="{{ route('complejos.index') }}">Complejos</a>
+                <a href="{{ route('pistas.index') }}">Pistas</a>
                 <a href="#">Torneos</a>
                 <a href="{{ route('tienda.index') }}">Tienda</a>
                 <a href="{{ route('contacto') }}">Contacto</a>

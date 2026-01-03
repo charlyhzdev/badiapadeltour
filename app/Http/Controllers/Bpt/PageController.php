@@ -49,17 +49,40 @@ class PageController extends Controller
 
     public function pistas(Request $request)
     {
-        $complejoId = $request->query('complejo_id');
+        // Obtener todos los complejos para el filtro
+        $complejos = Complejo::all();
         
-        if ($complejoId) {
-            $complejo = Complejo::findOrFail($complejoId);
-            $pistas = Pista::where('complejo_id', $complejoId)->with('complejo')->get();
-        } else {
-            $complejo = null;
-            $pistas = Pista::with('complejo')->get();
+        // Construir query con filtros
+        $query = Pista::with('complejo');
+        
+        // Filtro por complejo
+        if ($request->filled('complejo_id')) {
+            $query->where('complejo_id', $request->complejo_id);
         }
         
-        return view('pistas.index', compact('pistas', 'complejo'));
+        // Filtro por tipo (indoor/outdoor)
+        if ($request->filled('tipo')) {
+            $query->where('tipo', $request->tipo);
+        }
+        
+        // Filtro por precio máximo
+        if ($request->filled('precio_max')) {
+            $query->where('precio_hora', '<=', $request->precio_max);
+        }
+        
+        // Filtro por apta para dobles
+        if ($request->filled('dobles') && $request->dobles == '1') {
+            $query->where('apta_dobles', true);
+        }
+        
+        $pistas = $query->get();
+        
+        // Obtener complejo específico si se está filtrando
+        $complejo = $request->filled('complejo_id') 
+            ? Complejo::find($request->complejo_id) 
+            : null;
+        
+        return view('pistas.index', compact('pistas', 'complejo', 'complejos'));
     }
 
     public function pistaDetalle($id)
@@ -324,3 +347,4 @@ class PageController extends Controller
         return redirect()->route('reservas.mis-reservas')
             ->with('success', 'Reserva cancelada exitosamente');
     }
+}

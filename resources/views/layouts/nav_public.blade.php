@@ -1,12 +1,7 @@
 <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background-color: #111111;">
     <div class="container">
-<<<<<<< HEAD
-        <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}">
-            <img src="/bpt/Assets/logo_electriclime.svg" alt="BPT" height="40">
-=======
         <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}" style="font-family: 'Gopher', sans-serif; font-weight: bold; color: #C9FF00;">
             BPT
->>>>>>> 77ee55725e888d4075bd9d67ce15336e98d4c328
         </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">

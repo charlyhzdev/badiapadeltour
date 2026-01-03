@@ -32,9 +32,9 @@
         .reserva-label { margin: 0 0 6px; font-size: 12px; color: #888; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
         .reserva-value { margin: 0; font-size: 16px; color: #fff; font-weight: 700; }
         
-        .reserva-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1px solid #2a2a2a; }
+        .reserva-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1px solid #2a2a2a; flex-wrap: wrap; gap: 16px; }
         .reserva-precio { margin: 0; font-size: 28px; font-weight: 800; color: var(--electric); }
-        .reserva-btn { background: var(--electric); color: #000; border: none; border-radius: 8px; padding: 12px 24px; font-weight: 800; font-size: 13px; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-flex; transition: background-color 0.2s; }
+        .reserva-btn { background: var(--electric); color: #000; border: none; border-radius: 8px; padding: 12px 24px; font-weight: 800; font-size: 13px; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-flex; transition: background-color 0.2s; margin: 4px; }
         .reserva-btn:hover { background: #b8ee00; }
         
         .empty-state { text-align: center; padding: 80px 20px; }
@@ -105,16 +105,16 @@
                             
                             <div class="reserva-footer">
                                 <p class="reserva-precio">{{ number_format($reserva->precio_total, 2) }}€</p>
-                                <div class="d-flex gap-2">
+                                <div class="d-flex gap-3 flex-wrap">
                                     @if($reserva->estado === 'confirmada' && $reserva->fecha_reserva >= now()->format('Y-m-d'))
-                                        <a href="{{ route('reservas.editar', $reserva->id) }}" class="reserva-btn" style="background: #3B8080;">Editar</a>
+                                        <a href="{{ route('reservas.editar', $reserva->id) }}" class="reserva-btn" style="background: #3B8080; min-width: 100px;">Editar</a>
                                         <form method="POST" action="{{ route('reservas.cancelar', $reserva->id) }}" class="d-inline" onsubmit="return confirm('¿Estás seguro de cancelar esta reserva?');">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="reserva-btn" style="background: #7a2626; color: #ff6b6b;">Cancelar</button>
+                                            <button type="submit" class="reserva-btn" style="background: #7a2626; color: #ff6b6b; min-width: 100px;">Cancelar</button>
                                         </form>
                                     @endif
-                                    <a href="{{ route('pistas.detalle', $reserva->pista->id) }}" class="reserva-btn">Ver Pista</a>
+                                    <a href="{{ route('pistas.detalle', $reserva->pista->id) }}" class="reserva-btn" style="min-width: 110px;">Ver Pista</a>
                                 </div>
                             </div>
                         </div>
