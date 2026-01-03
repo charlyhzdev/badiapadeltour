@@ -6,6 +6,7 @@
             </a>
 
             <div class="footer-nav" aria-label="Navegación footer">
+                <a href="{{ route('complejos.index') }}">Complejos</a>
                 <a href="{{ route('pistas.index') }}">Pistas</a>
                 <a href="#">Torneos</a>
                 <a href="{{ route('tienda.index') }}">Tienda</a>
