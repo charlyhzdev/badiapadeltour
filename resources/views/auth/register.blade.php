@@ -1,32 +1,15 @@
 <x-guest-layout>
-    <h2 class="text-3xl font-bold text-center mb-8" style="color: #C9FF00;">Crear Cuenta</h2>
+    <h2 class="text-center mb-12" style="color: #C9FF00; font-size: 2.5rem; font-weight: 800; letter-spacing: -0.01em;">Crear Cuenta</h2>
 
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
-        <style>
-            .bpt-input {
-                background-color: #0f0f0f;
-                color: #ffffff;
-                border: 1px solid #C9FF00;
-                padding: 0.625rem 0.75rem;
-            }
-            .bpt-input:focus {
-                border-color: #C9FF00;
-                ring-color: #C9FF00;
-            }
-            .bpt-label {
-                color: #ffffff;
-                font-weight: bold;
-                font-size: 0.875rem;
-            }
-        </style>
-
         <!-- Name -->
-        <div class="mb-5">
-            <label for="name" class="block mb-3 bpt-label">Nombre</label>
+        <div class="mb-8">
+            <label for="name" class="block font-bold mb-3" style="color: #ffffff; font-size: 0.95rem; letter-spacing: 0.01em;">Nombre</label>
             <input id="name" 
-                   class="block mt-1 w-full rounded-md bpt-input focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50" 
+                   class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
+                   style="background-color: #0f0f0f; color: #ffffff; border: 2px solid #333333; padding: 1rem 1.25rem; font-size: 1rem;"
                    type="text" 
                    name="name" 
                    value="{{ old('name') }}" 
@@ -37,10 +20,11 @@
         </div>
 
         <!-- Apellidos -->
-        <div class="mb-5">
-            <label for="apellidos" class="block mb-3 bpt-label">Apellidos</label>
+        <div class="mb-8">
+            <label for="apellidos" class="block font-bold mb-3" style="color: #ffffff; font-size: 0.95rem; letter-spacing: 0.01em;">Apellidos</label>
             <input id="apellidos" 
-                   class="block mt-1 w-full rounded-md bpt-input focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50" 
+                   class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
+                   style="background-color: #0f0f0f; color: #ffffff; border: 2px solid #333333; padding: 1rem 1.25rem; font-size: 1rem;"
                    type="text" 
                    name="apellidos" 
                    value="{{ old('apellidos') }}" 
@@ -50,10 +34,11 @@
         </div>
 
         <!-- DNI -->
-        <div class="mb-5">
-            <label for="dni" class="block mb-3 bpt-label">DNI</label>
+        <div class="mb-8">
+            <label for="dni" class="block font-bold mb-3" style="color: #ffffff; font-size: 0.95rem; letter-spacing: 0.01em;">DNI</label>
             <input id="dni" 
-                   class="block mt-1 w-full rounded-md bpt-input focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50" 
+                   class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
+                   style="background-color: #0f0f0f; color: #ffffff; border: 2px solid #333333; padding: 1rem 1.25rem; font-size: 1rem;"
                    type="text" 
                    name="dni" 
                    value="{{ old('dni') }}" 
@@ -62,10 +47,11 @@
         </div>
 
         <!-- Teléfono -->
-        <div class="mb-5">
-            <label for="telefono" class="block mb-3 bpt-label">Teléfono</label>
+        <div class="mb-8">
+            <label for="telefono" class="block font-bold mb-3" style="color: #ffffff; font-size: 0.95rem; letter-spacing: 0.01em;">Teléfono</label>
             <input id="telefono" 
-                   class="block mt-1 w-full rounded-md bpt-input focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50" 
+                   class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
+                   style="background-color: #0f0f0f; color: #ffffff; border: 2px solid #333333; padding: 1rem 1.25rem; font-size: 1rem;"
                    type="tel" 
                    name="telefono" 
                    value="{{ old('telefono') }}" 
@@ -75,10 +61,11 @@
         </div>
 
         <!-- Email Address -->
-        <div class="mb-5">
-            <label for="email" class="block mb-3 bpt-label">Email</label>
+        <div class="mb-8">
+            <label for="email" class="block font-bold mb-3" style="color: #ffffff; font-size: 0.95rem; letter-spacing: 0.01em;">Email</label>
             <input id="email" 
-                   class="block mt-1 w-full rounded-md bpt-input focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50" 
+                   class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
+                   style="background-color: #0f0f0f; color: #ffffff; border: 2px solid #333333; padding: 1rem 1.25rem; font-size: 1rem;"
                    type="email" 
                    name="email" 
                    value="{{ old('email') }}" 
@@ -88,10 +75,11 @@
         </div>
 
         <!-- Password -->
-        <div class="mb-5">
-            <label for="password" class="block mb-3 bpt-label">Contraseña</label>
+        <div class="mb-8">
+            <label for="password" class="block font-bold mb-3" style="color: #ffffff; font-size: 0.95rem; letter-spacing: 0.01em;">Contraseña</label>
             <input id="password" 
-                   class="block mt-1 w-full rounded-md bpt-input focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50"
+                   class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
+                   style="background-color: #0f0f0f; color: #ffffff; border: 2px solid #333333; padding: 1rem 1.25rem; font-size: 1rem;"
                    type="password"
                    name="password"
                    required 
@@ -100,10 +88,11 @@
         </div>
 
         <!-- Confirm Password -->
-        <div class="mb-6">
-            <label for="password_confirmation" class="block mb-3 bpt-label">Confirmar Contraseña</label>
+        <div class="mb-10">
+            <label for="password_confirmation" class="block font-bold mb-3" style="color: #ffffff; font-size: 0.95rem; letter-spacing: 0.01em;">Confirmar Contraseña</label>
             <input id="password_confirmation" 
-                   class="block mt-1 w-full rounded-md bpt-input focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50"
+                   class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
+                   style="background-color: #0f0f0f; color: #ffffff; border: 2px solid #333333; padding: 1rem 1.25rem; font-size: 1rem;"
                    type="password"
                    name="password_confirmation" 
                    required 
@@ -111,20 +100,21 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="flex flex-col items-center mt-8">
-            <button type="submit" 
-                    class="w-full px-6 py-3 rounded-md font-bold transition-colors hover:opacity-90 text-lg"
-                    style="background-color: #C9FF00; color: #111111;">
-                Registrarse
-            </button>
+        <!-- Botón Registrarse -->
+        <button type="submit" 
+                class="w-full rounded-lg font-bold transition-all hover:opacity-90"
+                style="background-color: #C9FF00; color: #0f0f0f; padding: 1rem; font-size: 1rem; letter-spacing: 0.02em; text-transform: uppercase;">
+            Registrarse
+        </button>
 
-            <div class="mt-6 text-center w-full border-t-2 pt-6" style="border-color: #333333;">
-                <a class="text-sm hover:underline" 
-                   style="color: #C9FF00;"
-                   href="{{ route('login') }}">
-                    ¿Ya estás registrado? Inicia sesión aquí
-                </a>
-            </div>
+        <!-- Separador y Login -->
+        <div class="text-center pt-10 mt-10" style="border-top: 1px solid #333333;">
+            <p class="text-sm mb-5" style="color: #999999;">¿Ya tienes una cuenta?</p>
+            <a class="text-sm hover:opacity-80 transition-opacity font-semibold" 
+               style="color: #C9FF00;"
+               href="{{ route('login') }}">
+                Inicia sesión aquí
+            </a>
         </div>
     </form>
 </x-guest-layout>

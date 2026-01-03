@@ -34,13 +34,13 @@
     </head>
     <body class="antialiased" style="background-color: #111111;">
         <div class="min-h-screen flex flex-col sm:justify-center items-center py-12 px-4">
-            <div class="mb-8">
+            <div class="mb-10">
                 <a href="/">
-                    <img src="/images/LogoPositivo.png" alt="Badia Padel Tour" class="h-24 w-auto">
+                    <img src="/assets/logo_electriclime.svg" alt="Badia Padel Tour" class="h-28 w-auto">
                 </a>
             </div>
 
-            <div class="w-full sm:max-w-lg px-10 py-10 shadow-2xl overflow-hidden rounded-xl" style="background-color: #1a1a1a; border: 3px solid #C9FF00;">
+            <div class="w-full sm:max-w-xl px-14 py-14 shadow-2xl overflow-hidden rounded-2xl" style="background-color: #1a1a1a; border: 3px solid #C9FF00;">
                 {{ $slot }}
             </div>
         </div>
