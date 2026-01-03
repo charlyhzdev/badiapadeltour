@@ -2,46 +2,76 @@
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
+    <h2 class="text-2xl font-bold text-center mb-6" style="color: #C9FF00;">Iniciar Sesión</h2>
+
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
         <!-- Email Address -->
         <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
+            <label for="email" class="block font-bold text-sm mb-2" style="color: #ffffff;">Email</label>
+            <input id="email" 
+                   class="block mt-1 w-full rounded-md border-gray-700 focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50" 
+                   style="background-color: #0f0f0f; color: #ffffff; border: 1px solid #C9FF00;"
+                   type="email" 
+                   name="email" 
+                   value="{{ old('email') }}" 
+                   required 
+                   autofocus 
+                   autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
         <!-- Password -->
         <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
+            <label for="password" class="block font-bold text-sm mb-2" style="color: #ffffff;">Contraseña</label>
+            <input id="password" 
+                   class="block mt-1 w-full rounded-md border-gray-700 focus:border-[#C9FF00] focus:ring focus:ring-[#C9FF00] focus:ring-opacity-50" 
+                   style="background-color: #0f0f0f; color: #ffffff; border: 1px solid #C9FF00;"
+                   type="password"
+                   name="password"
+                   required 
+                   autocomplete="current-password" />
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
         <!-- Remember Me -->
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
+                <input id="remember_me" 
+                       type="checkbox" 
+                       class="rounded border-[#C9FF00] text-[#C9FF00] shadow-sm focus:ring-[#C9FF00]" 
+                       name="remember">
+                <span class="ms-2 text-sm" style="color: #ffffff;">Recordarme</span>
             </label>
         </div>
 
-        <div class="flex items-center justify-end mt-4">
+        <div class="flex items-center justify-between mt-6">
             @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
+                <a class="text-sm hover:underline" 
+                   style="color: #C9FF00;"
+                   href="{{ route('password.request') }}">
+                    ¿Olvidaste tu contraseña?
                 </a>
             @endif
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
+            <button type="submit" 
+                    class="px-6 py-2 rounded-md font-bold transition-colors hover:opacity-90"
+                    style="background-color: #C9FF00; color: #111111;">
+                Iniciar Sesión
+            </button>
+        </div>
+
+        <!-- Botón de Registro -->
+        <div class="mt-6 text-center">
+            <p class="text-sm mb-3" style="color: #ffffff;">¿No tienes una cuenta?</p>
+            <a href="{{ route('register') }}" 
+               class="block w-full px-6 py-2 rounded-md font-bold text-center transition-colors border-2"
+               style="background-color: transparent; color: #C9FF00; border-color: #C9FF00;"
+               onmouseover="this.style.backgroundColor='#C9FF00'; this.style.color='#111111';"
+               onmouseout="this.style.backgroundColor='transparent'; this.style.color='#C9FF00';">
+                Crear Cuenta
+            </a>
         </div>
     </form>
 </x-guest-layout>

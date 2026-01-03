@@ -51,6 +51,7 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        // Redirigir a la URL anterior o al home si no hay URL anterior
+        return redirect()->intended(route('home', absolute: false));
     }
 }
