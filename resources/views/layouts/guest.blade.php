@@ -40,7 +40,7 @@
                 </a>
             </div>
 
-            <div class="w-full sm:max-w-xl px-14 py-14 shadow-2xl overflow-hidden rounded-2xl" style="background-color: #1a1a1a;">
+            <div class="w-full sm:max-w-xl px-14 py-14 shadow-2xl overflow-hidden rounded-2xl">
                 {{ $slot }}
             </div>
         </div>
