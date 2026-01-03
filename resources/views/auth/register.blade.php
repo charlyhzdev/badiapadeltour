@@ -4,116 +4,119 @@
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
-        <!-- Fila 1: Nombre y Apellidos -->
-        <div class="grid grid-cols-2 gap-4 mb-5">
-            <!-- Name -->
-            <div>
-                <label for="name" class="block font-bold mb-2" style="color: #C9FF00; font-size: 1rem;">Nombre</label>
-                <input id="name" 
-                       class="block w-full rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
-                       style="background-color: #e8e8f0; color: #000000; border: none; padding: 1rem 1.25rem; font-size: 1rem;"
-                       type="text" 
-                       name="name" 
-                       value="{{ old('name') }}" 
-                       required 
-                       autofocus 
-                       autocomplete="given-name" />
-                <x-input-error :messages="$errors->get('name')" class="mt-2" />
+        <!-- Grid de 2 columnas uniforme -->
+        <div class="grid grid-cols-2 gap-4">
+            <!-- Columna Izquierda -->
+            <div class="space-y-4">
+                <!-- Name -->
+                <div>
+                    <input id="name" 
+                           class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
+                           style="background-color: #4a4a4a; color: #ffffff; border: none; padding: 0.875rem 1rem; font-size: 0.95rem;"
+                           type="text" 
+                           name="name" 
+                           placeholder="Nombre"
+                           value="{{ old('name') }}" 
+                           required 
+                           autofocus 
+                           autocomplete="given-name" />
+                    <x-input-error :messages="$errors->get('name')" class="mt-2" />
+                </div>
+
+                <!-- DNI -->
+                <div>
+                    <input id="dni" 
+                           class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
+                           style="background-color: #4a4a4a; color: #ffffff; border: none; padding: 0.875rem 1rem; font-size: 0.95rem;"
+                           type="text" 
+                           name="dni" 
+                           placeholder="DNI"
+                           value="{{ old('dni') }}" 
+                           required />
+                    <x-input-error :messages="$errors->get('dni')" class="mt-2" />
+                </div>
+
+                <!-- Email Address -->
+                <div>
+                    <input id="email" 
+                           class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
+                           style="background-color: #4a4a4a; color: #ffffff; border: none; padding: 0.875rem 1rem; font-size: 0.95rem;"
+                           type="email" 
+                           name="email" 
+                           placeholder="Email"
+                           value="{{ old('email') }}" 
+                           required 
+                           autocomplete="username" />
+                    <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <input id="password" 
+                           class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
+                           style="background-color: #4a4a4a; color: #ffffff; border: none; padding: 0.875rem 1rem; font-size: 0.95rem;"
+                           type="password"
+                           name="password"
+                           placeholder="Contraseña"
+                           required 
+                           autocomplete="new-password" />
+                    <x-input-error :messages="$errors->get('password')" class="mt-2" />
+                </div>
             </div>
 
-            <!-- Apellidos -->
-            <div>
-                <label for="apellidos" class="block font-bold mb-2" style="color: #C9FF00; font-size: 1rem;">Apellidos</label>
-                <input id="apellidos" 
-                       class="block w-full rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
-                       style="background-color: #e8e8f0; color: #000000; border: none; padding: 1rem 1.25rem; font-size: 1rem;"
-                       type="text" 
-                       name="apellidos" 
-                       value="{{ old('apellidos') }}" 
-                       required 
-                       autocomplete="family-name" />
-                <x-input-error :messages="$errors->get('apellidos')" class="mt-2" />
-            </div>
-        </div>
+            <!-- Columna Derecha -->
+            <div class="space-y-4">
+                <!-- Apellidos -->
+                <div>
+                    <input id="apellidos" 
+                           class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
+                           style="background-color: #4a4a4a; color: #ffffff; border: none; padding: 0.875rem 1rem; font-size: 0.95rem;"
+                           type="text" 
+                           name="apellidos" 
+                           placeholder="Apellidos"
+                           value="{{ old('apellidos') }}" 
+                           required 
+                           autocomplete="family-name" />
+                    <x-input-error :messages="$errors->get('apellidos')" class="mt-2" />
+                </div>
 
-        <!-- Fila 2: DNI, Email y Teléfono -->
-        <div class="grid grid-cols-3 gap-4 mb-5">
-            <!-- DNI -->
-            <div>
-                <label for="dni" class="block font-bold mb-2" style="color: #C9FF00; font-size: 1rem;">DNI</label>
-                <input id="dni" 
-                       class="block w-full rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
-                       style="background-color: #e8e8f0; color: #000000; border: none; padding: 1rem 1.25rem; font-size: 1rem;"
-                       type="text" 
-                       name="dni" 
-                       value="{{ old('dni') }}" 
-                       required />
-                <x-input-error :messages="$errors->get('dni')" class="mt-2" />
-            </div>
+                <!-- Teléfono -->
+                <div>
+                    <input id="telefono" 
+                           class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
+                           style="background-color: #4a4a4a; color: #ffffff; border: none; padding: 0.875rem 1rem; font-size: 0.95rem;"
+                           type="tel" 
+                           name="telefono" 
+                           placeholder="Teléfono"
+                           value="{{ old('telefono') }}" 
+                           required 
+                           autocomplete="tel" />
+                    <x-input-error :messages="$errors->get('telefono')" class="mt-2" />
+                </div>
 
-            <!-- Email Address -->
-            <div>
-                <label for="email" class="block font-bold mb-2" style="color: #C9FF00; font-size: 1rem;">Email</label>
-                <input id="email" 
-                       class="block w-full rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
-                       style="background-color: #e8e8f0; color: #000000; border: none; padding: 1rem 1.25rem; font-size: 1rem;"
-                       type="email" 
-                       name="email" 
-                       value="{{ old('email') }}" 
-                       required 
-                       autocomplete="username" />
-                <x-input-error :messages="$errors->get('email')" class="mt-2" />
-            </div>
+                <!-- Espacio vacío (placeholder invisible) -->
+                <div style="height: 60px;"></div>
 
-            <!-- Teléfono -->
-            <div>
-                <label for="telefono" class="block font-bold mb-2" style="color: #C9FF00; font-size: 1rem;">Teléfono</label>
-                <input id="telefono" 
-                       class="block w-full rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
-                       style="background-color: #e8e8f0; color: #000000; border: none; padding: 1rem 1.25rem; font-size: 1rem;"
-                       type="tel" 
-                       name="telefono" 
-                       value="{{ old('telefono') }}" 
-                       required 
-                       autocomplete="tel" />
-                <x-input-error :messages="$errors->get('telefono')" class="mt-2" />
-            </div>
-        </div>
-
-        <!-- Fila 3: Contraseña y Confirmar Contraseña -->
-        <div class="grid grid-cols-2 gap-4 mb-6">
-            <!-- Password -->
-            <div>
-                <label for="password" class="block font-bold mb-2" style="color: #C9FF00; font-size: 1rem;">Contraseña</label>
-                <input id="password" 
-                       class="block w-full rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
-                       style="background-color: #e8e8f0; color: #000000; border: none; padding: 1rem 1.25rem; font-size: 1rem;"
-                       type="password"
-                       name="password"
-                       required 
-                       autocomplete="new-password" />
-                <x-input-error :messages="$errors->get('password')" class="mt-2" />
-            </div>
-
-            <!-- Confirm Password -->
-            <div>
-                <label for="password_confirmation" class="block font-bold mb-2" style="color: #C9FF00; font-size: 1rem;">Confirmar Contraseña</label>
-                <input id="password_confirmation" 
-                       class="block w-full rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
-                       style="background-color: #e8e8f0; color: #000000; border: none; padding: 1rem 1.25rem; font-size: 1rem;"
-                       type="password"
-                       name="password_confirmation" 
-                       required 
-                       autocomplete="new-password" />
-                <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+                <!-- Confirm Password -->
+                <div>
+                    <input id="password_confirmation" 
+                           class="block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9FF00]" 
+                           style="background-color: #4a4a4a; color: #ffffff; border: none; padding: 0.875rem 1rem; font-size: 0.95rem;"
+                           type="password"
+                           name="password_confirmation" 
+                           placeholder="Confirmar Contraseña"
+                           required 
+                           autocomplete="new-password" />
+                    <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+                </div>
             </div>
         </div>
 
         <!-- Botón Registrarse -->
         <button type="submit" 
-                class="w-full rounded-xl font-black transition-all hover:opacity-90 mb-8"
+                class="w-full rounded-xl font-black transition-all hover:opacity-90 mt-6 mb-8"
                 style="background-color: #C9FF00; color: #000000; padding: 1rem; font-size: 1rem; letter-spacing: 0.05em; text-transform: uppercase;">
-            REGISTRARSE
+            CREAR CUENTA
         </button>
 
         <!-- Separador y Login -->
