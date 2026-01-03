@@ -80,10 +80,22 @@ class PageController extends Controller
     {
         $pista = Pista::with('complejo')->findOrFail($pistaId);
         
-        // Obtener horario de disponibilidad (8 AM a 10 PM)
+        // Obtener horario de disponibilidad del complejo
+        $complejo = $pista->complejo;
         $horariosDisponibles = [];
-        for ($hora = 8; $hora < 22; $hora++) {
-            $horariosDisponibles[] = str_pad($hora, 2, '0', STR_PAD_LEFT) . ':00';
+        
+        if ($complejo->hora_apertura && $complejo->hora_cierre) {
+            $horaInicio = intval(substr($complejo->hora_apertura, 0, 2));
+            $horaFin = intval(substr($complejo->hora_cierre, 0, 2));
+            
+            for ($hora = $horaInicio; $hora < $horaFin; $hora++) {
+                $horariosDisponibles[] = str_pad($hora, 2, '0', STR_PAD_LEFT) . ':00';
+            }
+        } else {
+            // Horarios por defecto si no están configurados (8 AM a 10 PM)
+            for ($hora = 8; $hora < 22; $hora++) {
+                $horariosDisponibles[] = str_pad($hora, 2, '0', STR_PAD_LEFT) . ':00';
+            }
         }
         
         // Obtener próximos 30 días
@@ -187,4 +199,128 @@ class PageController extends Controller
             
         return view('reservas.mis-reservas', compact('reservas'));
     }
-}
+
+    public function editarReserva($id)
+    {
+        $reserva = Reserva::with(['pista.complejo'])->findOrFail($id);
+        
+        // Verificar que la reserva pertenece al usuario autenticado
+        if ($reserva->user_id !== Auth::id()) {
+            abort(403, 'No tienes permiso para editar esta reserva');
+        }
+        
+        // Verificar que la reserva es futura
+        if ($reserva->fecha_reserva < now()->format('Y-m-d')) {
+            return redirect()->route('reservas.mis-reservas')
+                ->with('error', 'No puedes editar una reserva pasada');
+        }
+        
+        // Obtener horarios disponibles del complejo
+        $complejo = $reserva->pista->complejo;
+        $horariosDisponibles = [];
+        
+        if ($complejo->hora_apertura && $complejo->hora_cierre) {
+            $horaInicio = intval(substr($complejo->hora_apertura, 0, 2));
+            $horaFin = intval(substr($complejo->hora_cierre, 0, 2));
+            
+            for ($hora = $horaInicio; $hora < $horaFin; $hora++) {
+                $horariosDisponibles[] = str_pad($hora, 2, '0', STR_PAD_LEFT) . ':00';
+            }
+        } else {
+            // Horarios por defecto si no están configurados
+            for ($hora = 8; $hora < 22; $hora++) {
+                $horariosDisponibles[] = str_pad($hora, 2, '0', STR_PAD_LEFT) . ':00';
+            }
+        }
+        
+        return view('reservas.editar', compact('reserva', 'horariosDisponibles'));
+    }
+
+    public function actualizarReserva(Request $request, $id)
+    {
+        $reserva = Reserva::findOrFail($id);
+        
+        // Verificar que la reserva pertenece al usuario autenticado
+        if ($reserva->user_id !== Auth::id()) {
+            abort(403, 'No tienes permiso para editar esta reserva');
+        }
+        
+        // Verificar que la reserva es futura
+        if ($reserva->fecha_reserva < now()->format('Y-m-d')) {
+            return redirect()->route('reservas.mis-reservas')
+                ->with('error', 'No puedes editar una reserva pasada');
+        }
+        
+        // Validar campos
+        $validated = $request->validate([
+            'fecha' => 'required|date|after_or_equal:today',
+            'hora_inicio' => 'required|date_format:H:i',
+            'hora_fin' => 'required|date_format:H:i',
+        ]);
+        
+        // Validar que la hora de fin sea después de la hora de inicio
+        $horaInicioMinutos = intval(substr($validated['hora_inicio'], 0, 2)) * 60 + intval(substr($validated['hora_inicio'], 3, 2));
+        $horaFinMinutos = intval(substr($validated['hora_fin'], 0, 2)) * 60 + intval(substr($validated['hora_fin'], 3, 2));
+        
+        if ($horaFinMinutos <= $horaInicioMinutos) {
+            return back()->withErrors([
+                'hora_fin' => 'La hora de fin debe ser posterior a la hora de inicio.'
+            ])->withInput();
+        }
+        
+        // Verificar disponibilidad (excluyendo la reserva actual)
+        $reservasExistentes = Reserva::where('pista_id', $reserva->pista_id)
+            ->where('fecha_reserva', $validated['fecha'])
+            ->where('estado', '!=', 'cancelada')
+            ->where('id', '!=', $id)
+            ->get();
+        
+        foreach ($reservasExistentes as $reservaExistente) {
+            $reservaInicioMinutos = intval(substr($reservaExistente->hora_inicio, 0, 2)) * 60 + intval(substr($reservaExistente->hora_inicio, 3, 2));
+            $reservaFinMinutos = intval(substr($reservaExistente->hora_fin, 0, 2)) * 60 + intval(substr($reservaExistente->hora_fin, 3, 2));
+            
+            if ($horaInicioMinutos < $reservaFinMinutos && $horaFinMinutos > $reservaInicioMinutos) {
+                return back()->withErrors([
+                    'horario' => 'El horario seleccionado no está disponible. Por favor, elige otro horario.'
+                ])->withInput();
+            }
+        }
+        
+        // Calcular nuevo precio total
+        $pista = $reserva->pista;
+        $horas = ($horaFinMinutos - $horaInicioMinutos) / 60;
+        $precioTotal = $horas * $pista->precio_hora;
+        
+        // Actualizar reserva
+        $reserva->update([
+            'fecha_reserva' => $validated['fecha'],
+            'hora_inicio' => $validated['hora_inicio'],
+            'hora_fin' => $validated['hora_fin'],
+            'precio_total' => $precioTotal,
+        ]);
+        
+        return redirect()->route('reservas.mis-reservas')
+            ->with('success', 'Reserva actualizada exitosamente');
+    }
+
+    public function cancelarReserva($id)
+    {
+        $reserva = Reserva::findOrFail($id);
+        
+        // Verificar que la reserva pertenece al usuario autenticado
+        if ($reserva->user_id !== Auth::id()) {
+            abort(403, 'No tienes permiso para cancelar esta reserva');
+        }
+        
+        // Verificar que la reserva es futura
+        if ($reserva->fecha_reserva < now()->format('Y-m-d')) {
+            return redirect()->route('reservas.mis-reservas')
+                ->with('error', 'No puedes cancelar una reserva pasada');
+        }
+        
+        // Cambiar estado a cancelada
+        $reserva->update(['estado' => 'cancelada']);
+        
+        return redirect()->route('reservas.mis-reservas')
+            ->with('success', 'Reserva cancelada exitosamente');
+    }

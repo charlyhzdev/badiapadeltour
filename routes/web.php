@@ -83,6 +83,21 @@ Route::get('/mis-reservas', [PageController::class, 'misReservas'])
     ->middleware('auth')
     ->name('reservas.mis-reservas');
 
+// Editar reserva (formulario)
+Route::get('/reserva/{id}/editar', [PageController::class, 'editarReserva'])
+    ->middleware('auth')
+    ->name('reservas.editar');
+
+// Actualizar reserva
+Route::put('/reserva/{id}', [PageController::class, 'actualizarReserva'])
+    ->middleware('auth')
+    ->name('reservas.actualizar');
+
+// Cancelar reserva
+Route::delete('/reserva/{id}', [PageController::class, 'cancelarReserva'])
+    ->middleware('auth')
+    ->name('reservas.cancelar');
+
 /*
 |--------------------------------------------------------------------------
 | TIENDA - Productos y Carrito (Público)

@@ -60,6 +60,18 @@
 
     <section class="reservas-section">
         <div class="container">
+            @if(session('success'))
+                <div class="alert alert-success mb-4" style="font-family: 'Gopher', sans-serif; background-color: #283300; color: #C9FF00; border: 2px solid #C9FF00;">
+                    {{ session('success') }}
+                </div>
+            @endif
+            
+            @if(session('error'))
+                <div class="alert alert-danger mb-4" style="font-family: 'Gopher', sans-serif; background-color: #7a2626; color: #ff6b6b; border: 2px solid #ff6b6b;">
+                    {{ session('error') }}
+                </div>
+            @endif
+
             <h1 class="reservas-title">Mis Reservas</h1>
             <p class="reservas-subtitle">Gestiona todas tus reservas de pistas de pádel</p>
             
@@ -93,7 +105,17 @@
                             
                             <div class="reserva-footer">
                                 <p class="reserva-precio">{{ number_format($reserva->precio_total, 2) }}€</p>
-                                <a href="{{ route('pistas.detalle', $reserva->pista->id) }}" class="reserva-btn">Ver Pista</a>
+                                <div class="d-flex gap-2">
+                                    @if($reserva->estado === 'confirmada' && $reserva->fecha_reserva >= now()->format('Y-m-d'))
+                                        <a href="{{ route('reservas.editar', $reserva->id) }}" class="reserva-btn" style="background: #3B8080;">Editar</a>
+                                        <form method="POST" action="{{ route('reservas.cancelar', $reserva->id) }}" class="d-inline" onsubmit="return confirm('¿Estás seguro de cancelar esta reserva?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="reserva-btn" style="background: #7a2626; color: #ff6b6b;">Cancelar</button>
+                                        </form>
+                                    @endif
+                                    <a href="{{ route('pistas.detalle', $reserva->pista->id) }}" class="reserva-btn">Ver Pista</a>
+                                </div>
                             </div>
                         </div>
                     @endforeach
