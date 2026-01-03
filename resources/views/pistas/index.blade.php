@@ -83,8 +83,14 @@
                         <div class="pista-body">
                             <h3 class="pista-name">{{ $pista->nombre ?? 'Pista ' . ($index + 1) }}</h3>
                             <p class="pista-location">{{ $pista->complejo->nombre ?? 'Complejo' }}</p>
+                            @if($pista->descripcion)
+                                <p class="pista-info small" style="color: #888; margin-bottom: 8px;">{{ \Illuminate\Support\Str::limit($pista->descripcion, 80) }}</p>
+                            @endif
                             <p class="pista-info">Tipo: <strong>{{ ucfirst($pista->tipo ?? 'Interior') }}</strong></p>
                             <p class="pista-price">Precio/Hora: <strong>€{{ number_format($pista->precio_hora ?? 0, 2) }}</strong></p>
+                            @if($pista->complejo->hora_apertura && $pista->complejo->hora_cierre)
+                                <p class="pista-info small" style="color: #666;"><i class="bi bi-clock"></i> Horario: {{ \Carbon\Carbon::parse($pista->complejo->hora_apertura)->format('H:i') }} - {{ \Carbon\Carbon::parse($pista->complejo->hora_cierre)->format('H:i') }}</p>
+                            @endif
                             <a href="{{ route('pistas.detalle', $pista->id) }}">
                                 <button class="pista-btn" type="button">Ver Pista</button>
                             </a>

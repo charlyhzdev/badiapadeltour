@@ -51,6 +51,12 @@ class PistaResource extends Resource
                             ->label('Apta para Dobles')
                             ->default(true),
 
+                        Forms\Components\Textarea::make('descripcion')
+                            ->label('Descripción')
+                            ->rows(3)
+                            ->placeholder('Descripción breve de la pista')
+                            ->columnSpanFull(),
+
                         Forms\Components\TextInput::make('precio_hora')
                             ->label('Precio por Hora (€)')
                             ->numeric()

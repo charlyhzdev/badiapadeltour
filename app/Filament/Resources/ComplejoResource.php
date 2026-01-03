@@ -45,6 +45,16 @@ class ComplejoResource extends Resource
                             ->maxLength(255)
                             ->placeholder('Ej: Calle Principal 123, Madrid'),
 
+                        Forms\Components\TimePicker::make('hora_apertura')
+                            ->label('Hora de Apertura')
+                            ->required()
+                            ->default('08:00'),
+
+                        Forms\Components\TimePicker::make('hora_cierre')
+                            ->label('Hora de Cierre')
+                            ->required()
+                            ->default('23:00'),
+
                         Forms\Components\Toggle::make('activo')
                             ->label('Complejo Activo')
                             ->default(true)
@@ -70,6 +80,16 @@ class ComplejoResource extends Resource
                 Tables\Columns\TextColumn::make('pistas_count')
                     ->label('Pistas')
                     ->counts('pistas')
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('hora_apertura')
+                    ->label('Apertura')
+                    ->time('H:i')
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('hora_cierre')
+                    ->label('Cierre')
+                    ->time('H:i')
                     ->sortable(),
 
                 Tables\Columns\IconColumn::make('activo')
