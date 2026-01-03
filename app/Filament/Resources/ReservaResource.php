@@ -73,8 +73,27 @@ class ReservaResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\TextColumn::make('user.name')
+                    ->label('Nombre')
+                    ->searchable()
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('user.apellidos')
+                    ->label('Apellidos')
+                    ->searchable()
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('user.dni')
+                    ->label('DNI')
+                    ->searchable()
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('user.telefono')
+                    ->label('Teléfono')
+                    ->searchable(),
+
                 Tables\Columns\TextColumn::make('user.email')
-                    ->label('Usuario')
+                    ->label('Email')
                     ->searchable()
                     ->sortable(),
 
