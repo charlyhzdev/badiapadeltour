@@ -39,7 +39,7 @@
     .footer-nav a { color: #fff; text-decoration: none; transition: opacity 0.2s; }
     .footer-nav a:hover { opacity: 0.8; }
     
-    .footer-icons { display: flex; gap: 100px; align-items: center; }
+    .footer-icons { display: flex; gap: 60px; align-items: center; }
     .footer-icons a { display: flex; align-items: center; justify-content: center; transition: opacity 0.2s; }
     .footer-icons a:hover { opacity: 0.8; }
     .footer-icons img { height: 22px; width: auto; display: block; filter: brightness(0) saturate(100%) invert(88%) sepia(89%) saturate(1352%) hue-rotate(13deg) brightness(104%) contrast(104%); }
