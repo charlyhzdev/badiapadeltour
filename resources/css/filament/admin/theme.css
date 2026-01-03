@@ -153,6 +153,18 @@ input[type="checkbox"]:checked + .fi-fo-toggle-switch-slider {
     filter: none !important;
 }
 
+/* Override Tailwind Prose colors */
+.prose {
+    --tw-prose-body: #ffffff !important;
+    --tw-prose-headings: #c9ff00 !important;
+    --tw-prose-lead: #cccccc !important;
+    --tw-prose-links: #c9ff00 !important;
+    --tw-prose-bold: #c9ff00 !important;
+    --tw-prose-quotes: #ffffff !important;
+    --tw-prose-kbd: #c9ff00 !important;
+    --tw-prose-code: #c9ff00 !important;
+}
+
 /* Modal backgrounds */
 .fi-modal {
     background-color: var(--dark-bg) !important;
