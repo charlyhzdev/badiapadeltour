@@ -92,7 +92,20 @@
                 
                 <div class="contacto-form">
                     <h2 class="form-title">Get In Touch</h2>
-                    <form action="#" method="POST">
+                    
+                    @if ($message = Session::get('success'))
+                        <div style="background-color: #4CAF50; color: white; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; text-align: center;">
+                            {{ $message }}
+                        </div>
+                    @endif
+
+                    @if ($message = Session::get('error'))
+                        <div style="background-color: #f44336; color: white; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; text-align: center;">
+                            {{ $message }}
+                        </div>
+                    @endif
+                    
+                    <form action="{{ route('contacto.enviar') }}" method="POST">
                         @csrf
                         <div class="form-group">
                             <input type="text" name="name" class="form-input" placeholder="Name" required>

@@ -228,6 +228,30 @@ class PageController extends Controller
         return view('contacto');
     }
 
+    public function enviarContacto(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'message' => 'required|string|max:5000',
+        ]);
+
+        try {
+            \Illuminate\Support\Facades\Mail::to('23cheredia@gmail.com')
+                ->send(new \App\Mail\ContactoMail(
+                    $validated['name'],
+                    $validated['email'],
+                    $validated['message']
+                ));
+
+            return redirect()->route('contacto')
+                ->with('success', 'Mensaje enviado correctamente. Te contactaremos pronto.');
+        } catch (\Exception $e) {
+            return redirect()->route('contacto')
+                ->with('error', 'Hubo un problema al enviar el mensaje. Por favor, intenta de nuevo.');
+        }
+    }
+
     public function misReservas()
     {
         $reservas = Reserva::with(['pista.complejo'])
