@@ -45,8 +45,22 @@ class AdminPanelProvider extends PanelProvider
                     900 => '#455b00',
                     950 => '#2a3700',
                 ],
+                'gray' => [
+                    50 => '#2a2a2a',
+                    100 => '#242424',
+                    200 => '#1e1e1e',
+                    300 => '#181818',
+                    400 => '#151515',
+                    500 => '#111111', // Night Rider
+                    600 => '#0d0d0d',
+                    700 => '#0a0a0a',
+                    800 => '#070707',
+                    900 => '#040404',
+                    950 => '#020202',
+                ],
             ])
-            ->darkMode(false)
+            ->darkMode(true)
+            ->font('Gopher')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([

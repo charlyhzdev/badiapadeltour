@@ -1,73 +1,128 @@
 @import '/vendor/filament/filament/resources/css/theme.css';
 
+@font-face {
+    font-family: 'Gopher';
+    src: url('/fonts/Gopher/Gopher-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Gopher';
+    src: url('/fonts/Gopher/Gopher-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
 :root {
     --electric-lime: #c9ff00;
-    --dark-bg: #111111;
-    --dark-green: #283300;
+    --night-rider: #111111;
+    --dark-bg: #1a1a1a;
+    --darker-bg: #0f0f0f;
 }
 
-/* Personalización del panel admin con electric lime */
-.fi-sidebar-nav-item-active {
-    background-color: var(--electric-lime) !important;
-    color: var(--dark-bg) !important;
+/* Fondo general del panel */
+body {
+    background-color: var(--darker-bg) !important;
+    font-family: 'Gopher', sans-serif !important;
 }
 
-.fi-sidebar-nav-item:hover {
-    background-color: rgba(201, 255, 0, 0.1) !important;
-}
-
-/* Botones primarios con electric lime */
-.fi-btn-primary {
-    background-color: var(--electric-lime) !important;
-    color: var(--dark-bg) !important;
-}
-
-.fi-btn-primary:hover {
-    background-color: #b8ee00 !important;
-}
-
-/* Header del panel */
-.fi-topbar {
-    background-color: var(--dark-bg) !important;
-    border-bottom: 2px solid var(--electric-lime) !important;
-}
-
-/* Sidebar */
+/* Sidebar principal */
 .fi-sidebar {
-    background-color: #1a1a1a !important;
+    background-color: var(--night-rider) !important;
+    border-right: 2px solid var(--electric-lime) !important;
 }
 
 .fi-sidebar-header {
     border-bottom: 2px solid var(--electric-lime) !important;
+    background-color: var(--night-rider) !important;
 }
 
-/* Badges con electric lime */
-.fi-badge-primary {
+.fi-sidebar-nav {
+    background-color: var(--night-rider) !important;
+}
+
+/* Items de navegación */
+.fi-sidebar-nav-item {
+    color: #ffffff !important;
+}
+
+.fi-sidebar-nav-item-active {
     background-color: var(--electric-lime) !important;
-    color: var(--dark-bg) !important;
+    color: var(--night-rider) !important;
+    font-weight: bold !important;
+}
+
+.fi-sidebar-nav-item:hover {
+    background-color: rgba(201, 255, 0, 0.15) !important;
+}
+
+/* Header/Topbar */
+.fi-topbar {
+    background-color: var(--night-rider) !important;
+    border-bottom: 2px solid var(--electric-lime) !important;
+}
+
+/* Botones primarios */
+.fi-btn-primary,
+.fi-btn.fi-color-primary {
+    background-color: var(--electric-lime) !important;
+    color: var(--night-rider) !important;
+    font-weight: bold !important;
+}
+
+.fi-btn-primary:hover,
+.fi-btn.fi-color-primary:hover {
+    background-color: #b8ee00 !important;
+}
+
+/* Cards y paneles */
+.fi-section,
+.fi-card {
+    background-color: var(--dark-bg) !important;
+    border: 1px solid #2a2a2a !important;
+}
+
+/* Tables */
+.fi-ta-table {
+    background-color: var(--dark-bg) !important;
+}
+
+.fi-ta-header {
+    background-color: var(--night-rider) !important;
+    border-bottom: 2px solid var(--electric-lime) !important;
+}
+
+.fi-ta-row:hover {
+    background-color: rgba(201, 255, 0, 0.08) !important;
+}
+
+/* Badges primarios */
+.fi-badge.fi-color-primary {
+    background-color: var(--electric-lime) !important;
+    color: var(--night-rider) !important;
+    font-weight: bold !important;
 }
 
 /* Links */
+a.fi-link,
 .fi-link-primary {
     color: var(--electric-lime) !important;
 }
 
+a.fi-link:hover,
 .fi-link-primary:hover {
     color: #b8ee00 !important;
 }
 
 /* Tabs activos */
-.fi-tabs-item-active {
+.fi-tabs-item[aria-selected="true"] {
     border-bottom-color: var(--electric-lime) !important;
     color: var(--electric-lime) !important;
+    font-weight: bold !important;
 }
 
-/* Tables hover */
-.fi-ta-row:hover {
-    background-color: rgba(201, 255, 0, 0.05) !important;
-}
-
-/* Form focus states */
+/* Form inputs focus */
 .fi-input:focus,
 .fi-select:focus,
 .fi-textarea:focus {
@@ -75,7 +130,7 @@
     --tw-ring-color: rgba(201, 255, 0, 0.3) !important;
 }
 
-/* Checkbox y radio buttons */
+/* Checkbox y radio */
 .fi-checkbox:checked,
 .fi-radio:checked {
     background-color: var(--electric-lime) !important;
@@ -83,12 +138,42 @@
 }
 
 /* Toggle switches */
-.fi-toggle-switch:checked {
+input[type="checkbox"]:checked + .fi-fo-toggle-switch-slider {
     background-color: var(--electric-lime) !important;
 }
 
-/* Notificaciones de éxito */
-.fi-no-success {
+/* Notificaciones success */
+.fi-notification.fi-color-success {
     background-color: var(--electric-lime) !important;
-    color: var(--dark-bg) !important;
+    color: var(--night-rider) !important;
+}
+
+/* Brand logo */
+.fi-sidebar-header .fi-logo {
+    filter: none !important;
+}
+
+/* Modal backgrounds */
+.fi-modal {
+    background-color: var(--dark-bg) !important;
+}
+
+/* Dropdowns */
+.fi-dropdown-list {
+    background-color: var(--dark-bg) !important;
+    border: 1px solid var(--electric-lime) !important;
+}
+
+.fi-dropdown-list-item:hover {
+    background-color: rgba(201, 255, 0, 0.1) !important;
+}
+
+/* Stats cards */
+.fi-wi-stats-overview-stat {
+    background-color: var(--dark-bg) !important;
+    border: 1px solid #2a2a2a !important;
+}
+
+.fi-wi-stats-overview-stat-value {
+    color: var(--electric-lime) !important;
 }
