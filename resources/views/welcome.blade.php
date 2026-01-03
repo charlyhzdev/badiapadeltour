@@ -125,7 +125,7 @@
                             <h3 class="complex-overlay-title">{{ strtoupper($complejo->nombre) }}</h3>
                         </div>
                         <div class="complex-body">
-                            <p class="complex-meta">📍 {{ $complejo->direccion }}</p>
+                            <p class="complex-meta"><img src="/assets/location_icon.svg" alt="location" style="height: 18px; width: auto; vertical-align: middle; margin-right: 6px;"> {{ $complejo->direccion }}</p>
                             <p class="complex-text">{{ $complejo->descripcion ?? 'Pistas de pádel de primer nivel con tecnología de última generación.' }}</p>
                             <a href="{{ route('pistas.index', ['complejo_id' => $complejo->id]) }}" class="complex-btn" style="display: inline-block; text-align: center; text-decoration: none;">VER PISTAS DEL COMPLEJO</a>
                         </div>

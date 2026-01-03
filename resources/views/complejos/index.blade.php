@@ -98,7 +98,7 @@
                             <h3 class="complex-overlay-title">{{ strtoupper($complejo->nombre) }}</h3>
                         </div>
                         <div class="complex-body">
-                            <p class="complex-location">📍 {{ $complejo->ciudad ?? $complejo->direccion }}</p>
+                            <p class="complex-location"><img src="/assets/location_icon.svg" alt="location" style="height: 18px; width: auto; vertical-align: middle; margin-right: 6px;"> {{ $complejo->ciudad ?? $complejo->direccion }}</p>
                             <p class="complex-stats">{{ $complejo->pistas_count }} Pistas Disponibles</p>
                             <button class="complex-btn" type="button">Ver Pistas</button>
                         </div>

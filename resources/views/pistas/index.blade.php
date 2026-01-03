@@ -72,7 +72,7 @@
                 
                 @if($complejo)
                     <div class="location-selector">
-                        <span class="location-icon">📍</span>
+                        <img src="/assets/location_icon.svg" alt="location" style="height: 18px; width: auto; vertical-align: middle; margin-right: 6px;">
                         <span>{{ $complejo->nombre }}</span>
                     </div>
                 @endif

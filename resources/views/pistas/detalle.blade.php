@@ -63,7 +63,7 @@
             <div class="pista-header">
                 <h1 class="pista-title">{{ $pista->nombre ?? 'Pista' }}</h1>
                 <div class="location-badge">
-                    <span>📍</span>
+                    <img src="/assets/location_icon.svg" alt="location" style="height: 18px; width: auto; vertical-align: middle; margin-right: 6px;">
                     <span>{{ $pista->complejo->nombre ?? 'Complejo' }}</span>
                 </div>
             </div>
