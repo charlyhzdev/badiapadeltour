@@ -58,9 +58,20 @@ body {
 }
 
 /* Header/Topbar */
-.fi-topbar {
+.fi-topbar,
+.fi-topbar nav,
+[class*="flex h-16 items-center"],
+header[class*="bg-white"],
+header[class*="dark:bg-gray-900"] {
     background-color: var(--night-rider) !important;
     border-bottom: 2px solid var(--electric-lime) !important;
+}
+
+/* Forzar Night Rider en header container */
+.dark .fi-topbar,
+.dark header {
+    --tw-bg-opacity: 1 !important;
+    background-color: var(--night-rider) !important;
 }
 
 /* Botones primarios */
@@ -188,4 +199,36 @@ input[type="checkbox"]:checked + .fi-fo-toggle-switch-slider {
 
 .fi-wi-stats-overview-stat-value {
     color: var(--electric-lime) !important;
+}
+
+/* Table header toolbar y pagination - Forzar Night Rider */
+.fi-ta-header-toolbar,
+[class*="fi-ta-header-toolbar"],
+.fi-pagination,
+.fi-ta-pagination,
+[class*="fi-pagination"] {
+    background-color: var(--night-rider) !important;
+}
+
+/* Override completo de gray-900 en modo oscuro */
+.dark *[class*="dark:bg-gray-900"],
+.dark [class*="bg-gray-900"] {
+    --tw-bg-opacity: 1 !important;
+    background-color: var(--night-rider) !important;
+}
+
+/* Asegurar que optgroup y option usen Night Rider */
+.dark optgroup,
+.dark option {
+    background-color: var(--night-rider) !important;
+}
+
+/* Ring colors gray-900 override */
+.dark *[class*="ring-gray-900"] {
+    --tw-ring-color: rgba(17, 17, 17, 0.5) !important;
+}
+
+/* Ring offset gray-900 override */
+.dark *[class*="ring-offset-gray-900"] {
+    --tw-ring-offset-color: var(--night-rider) !important;
 }
