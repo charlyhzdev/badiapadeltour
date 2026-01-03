@@ -6,11 +6,11 @@
             </a>
 
             <nav class="main-nav" aria-label="Navegación principal">
-                <a href="{{ route('complejos.index') }}">Complejos</a>
-                <a href="{{ route('pistas.index') }}">Pistas</a>
+                <a href="{{ route('complejos.index') }}" class="{{ Route::currentRouteName() === 'complejos.index' ? 'nav-active' : '' }}">Complejos</a>
+                <a href="{{ route('pistas.index') }}" class="{{ Route::currentRouteName() === 'pistas.index' ? 'nav-active' : '' }}">Pistas</a>
                 <a href="#">Torneos</a>
-                <a href="{{ route('tienda.index') }}">Tienda</a>
-                <a href="{{ route('contacto') }}">Contacto</a>
+                <a href="{{ route('tienda.index') }}" class="{{ Route::currentRouteName() === 'tienda.index' ? 'nav-active' : '' }}">Tienda</a>
+                <a href="{{ route('contacto') }}" class="{{ Route::currentRouteName() === 'contacto' ? 'nav-active' : '' }}">Contacto</a>
             </nav>
 
             <div class="auth">
@@ -45,6 +45,7 @@
     .main-nav { display: flex; justify-content: center; gap: 32px; }
     .main-nav a { color: #fdfdfd; text-decoration: none; font-weight: 700; font-size: 15px; letter-spacing: 0.01em; font-family: 'Gopher', 'Inter', sans-serif; transition: color 0.2s; }
     .main-nav a:hover { color: #c9ff00; }
+    .main-nav a.nav-active { color: #c9ff00; }
     
     .auth { display: flex; align-items: center; gap: 12px; justify-content: flex-end; }
     .auth a { text-decoration: none; font-weight: 700; font-size: 13px; font-family: 'Gopher', 'Inter', sans-serif; }
