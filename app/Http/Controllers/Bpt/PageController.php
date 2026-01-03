@@ -72,7 +72,7 @@ class PageController extends Controller
         
         // Filtro por apta para dobles
         if ($request->filled('dobles') && $request->dobles == '1') {
-            $query->where('apta_dobles', true);
+            $query->where('es_dobles', true);
         }
         
         $pistas = $query->get();

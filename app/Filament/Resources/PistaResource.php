@@ -42,12 +42,12 @@ class PistaResource extends Resource
                         Forms\Components\Select::make('tipo')
                             ->label('Tipo')
                             ->options([
-                                'interior' => 'Interior',
-                                'exterior' => 'Exterior',
+                                'indoor' => 'Indoor / Interior',
+                                'outdoor' => 'Outdoor / Exterior',
                             ])
                             ->required(),
 
-                        Forms\Components\Toggle::make('apta_dobles')
+                        Forms\Components\Toggle::make('es_dobles')
                             ->label('Apta para Dobles')
                             ->default(true),
 

@@ -100,8 +100,8 @@
                             <label class="filter-label" for="tipo">Tipo</label>
                             <select name="tipo" id="tipo" class="filter-select">
                                 <option value="">Todos los tipos</option>
-                                <option value="interior" {{ request('tipo') == 'interior' ? 'selected' : '' }}>Indoor</option>
-                                <option value="exterior" {{ request('tipo') == 'exterior' ? 'selected' : '' }}>Outdoor</option>
+                                <option value="indoor" {{ request('tipo') == 'indoor' ? 'selected' : '' }}>Indoor</option>
+                                <option value="outdoor" {{ request('tipo') == 'outdoor' ? 'selected' : '' }}>Outdoor</option>
                             </select>
                         </div>
                         
