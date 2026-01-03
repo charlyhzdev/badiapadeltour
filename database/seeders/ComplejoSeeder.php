@@ -36,6 +36,36 @@ class ComplejoSeeder extends Seeder
                 'direccion' => 'Av. de la Generalitat, 08290 Cerdanyola del Vallès, Barcelona',
                 'activo' => true,
             ],
+            [
+                'nombre' => 'Castellar Del Vallés',
+                'descripcion' => 'Moderno complejo de pádel con todas las comodidades',
+                'direccion' => 'Carrer Principal, 08183 Castellar del Vallès, Barcelona',
+                'activo' => true,
+            ],
+            [
+                'nombre' => 'Castellbisbal',
+                'descripcion' => 'Centro deportivo con pistas de última tecnología',
+                'direccion' => 'Av. del Deporte, 08720 Castellbisbal, Barcelona',
+                'activo' => true,
+            ],
+            [
+                'nombre' => 'Rubí',
+                'descripcion' => 'Club de pádel con excelentes instalaciones',
+                'direccion' => 'Carrer de l\'Esport, 08191 Rubí, Barcelona',
+                'activo' => true,
+            ],
+            [
+                'nombre' => 'Santa Perpètua De Mogoda',
+                'descripcion' => 'Instalaciones deportivas modernas y accesibles',
+                'direccion' => 'Av. del Pàdel, 08130 Santa Perpètua de Mogoda, Barcelona',
+                'activo' => true,
+            ],
+            [
+                'nombre' => 'Sant Quirze Del Vallés',
+                'descripcion' => 'Club de pádel con servicios de primera categoría',
+                'direccion' => 'Carrer de les Pistes, 08192 Sant Quirze del Vallès, Barcelona',
+                'activo' => true,
+            ],
         ];
 
         foreach ($complejos as $complejo) {
@@ -109,6 +139,91 @@ class ComplejoSeeder extends Seeder
                 'tipo' => 'outdoor',
                 'es_dobles' => true,
                 'precio_hora' => 45.00,
+                'disponible' => true,
+            ],
+            // Pistas de Castellar Del Vallés (2 pistas)
+            [
+                'complejo_id' => 4,
+                'nombre' => 'Pista 1 - Exterior',
+                'tipo' => 'outdoor',
+                'es_dobles' => true,
+                'precio_hora' => 42.00,
+                'disponible' => true,
+            ],
+            [
+                'complejo_id' => 4,
+                'nombre' => 'Pista 2 - Interior',
+                'tipo' => 'indoor',
+                'es_dobles' => true,
+                'precio_hora' => 47.00,
+                'disponible' => true,
+            ],
+            // Pistas de Castellbisbal (2 pistas)
+            [
+                'complejo_id' => 5,
+                'nombre' => 'Pista 1 - Exterior',
+                'tipo' => 'outdoor',
+                'es_dobles' => true,
+                'precio_hora' => 39.00,
+                'disponible' => true,
+            ],
+            [
+                'complejo_id' => 5,
+                'nombre' => 'Pista 2 - Interior',
+                'tipo' => 'indoor',
+                'es_dobles' => true,
+                'precio_hora' => 43.00,
+                'disponible' => true,
+            ],
+            // Pistas de Rubí (2 pistas)
+            [
+                'complejo_id' => 6,
+                'nombre' => 'Pista 1 - Exterior',
+                'tipo' => 'outdoor',
+                'es_dobles' => true,
+                'precio_hora' => 41.00,
+                'disponible' => true,
+            ],
+            [
+                'complejo_id' => 6,
+                'nombre' => 'Pista 2 - Interior',
+                'tipo' => 'indoor',
+                'es_dobles' => true,
+                'precio_hora' => 46.00,
+                'disponible' => true,
+            ],
+            // Pistas de Santa Perpètua De Mogoda (2 pistas)
+            [
+                'complejo_id' => 7,
+                'nombre' => 'Pista 1 - Exterior',
+                'tipo' => 'outdoor',
+                'es_dobles' => true,
+                'precio_hora' => 40.00,
+                'disponible' => true,
+            ],
+            [
+                'complejo_id' => 7,
+                'nombre' => 'Pista 2 - Interior',
+                'tipo' => 'indoor',
+                'es_dobles' => true,
+                'precio_hora' => 44.00,
+                'disponible' => true,
+            ],
+            // Pistas de Sant Quirze Del Vallés (2 pistas)
+            [
+                'complejo_id' => 8,
+                'nombre' => 'Pista 1 - Exterior',
+                'tipo' => 'outdoor',
+                'es_dobles' => true,
+                'precio_hora' => 42.00,
+                'disponible' => true,
+            ],
+            [
+                'complejo_id' => 8,
+                'nombre' => 'Pista 2 - Interior',
+                'tipo' => 'indoor',
+                'es_dobles' => true,
+                'precio_hora' => 48.00,
                 'disponible' => true,
             ],
         ];
