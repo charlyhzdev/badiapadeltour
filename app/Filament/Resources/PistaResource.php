@@ -71,7 +71,9 @@ class PistaResource extends Resource
                         Forms\Components\FileUpload::make('imagen')
                             ->label('Imagen de la Pista')
                             ->image()
-                            ->directory('pistas')
+                            ->disk('public')
+                            ->directory('Pistas')
+                            ->visibility('public')
                             ->maxSize(5120)
                             ->columnSpanFull(),
                     ])->columns(2),

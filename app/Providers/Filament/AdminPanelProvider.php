@@ -27,6 +27,8 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->loginRouteSlug('login')
+            ->homeUrl('/')
             ->brandName('Badia Padel Tour')
             ->brandLogo(asset('assets/logo_electriclime.svg'))
             ->brandLogoHeight('2rem')
