@@ -233,17 +233,27 @@ input[type="checkbox"]:checked + .fi-fo-toggle-switch-slider {
     --tw-ring-offset-color: var(--night-rider) !important;
 }
 
-/* Toggle switches - Electric Lime cuando activo */
+/* Toggle switches - Electric Lime cuando activo - MÁS ESPECÍFICO */
 .dark .fi-fo-toggle.fi-color-primary,
+.dark button.fi-fo-toggle.fi-color-primary,
+.dark .fi-fo-toggle[aria-checked="true"],
 .dark .fi-fo-toggle.bg-custom-600,
-.dark .fi-fo-toggle[class*="bg-custom"] {
+.dark .fi-fo-toggle[class*="bg-custom"],
+.dark .fi-fo-toggle[class*="bg-primary"] {
     background-color: var(--electric-lime) !important;
     border-color: var(--electric-lime) !important;
 }
 
 .dark .fi-fo-toggle.fi-color-primary:hover,
+.dark button.fi-fo-toggle.fi-color-primary:hover,
+.dark .fi-fo-toggle[aria-checked="true"]:hover,
 .dark .fi-fo-toggle.bg-custom-600:hover {
     background-color: #b8ee00 !important;
+}
+
+/* Circle indicator dentro del toggle */
+.dark .fi-fo-toggle > span {
+    background-color: #fff !important;
 }
 
 /* Toggle switch background cuando inactivo (gris) */
