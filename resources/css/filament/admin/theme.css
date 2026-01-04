@@ -232,3 +232,16 @@ input[type="checkbox"]:checked + .fi-fo-toggle-switch-slider {
 .dark *[class*="ring-offset-gray-900"] {
     --tw-ring-offset-color: var(--night-rider) !important;
 }
+
+/* Toggle switches - Electric Lime cuando activo */
+.fi-toggle input:checked + span {
+    background-color: var(--electric-lime) !important;
+}
+
+.fi-toggle input:checked:hover + span {
+    background-color: #b8ee00 !important;
+}
+
+.fi-toggle input:checked + span > span {
+    background-color: #000 !important;
+}
