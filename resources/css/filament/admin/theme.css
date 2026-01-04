@@ -234,23 +234,20 @@ input[type="checkbox"]:checked + .fi-fo-toggle-switch-slider {
 }
 
 /* Toggle switches - Electric Lime cuando activo */
-.fi-fo-toggle input:checked ~ span,
-.fi-toggle input:checked + span {
+.dark .fi-fo-toggle.fi-color-primary,
+.dark .fi-fo-toggle.bg-custom-600,
+.dark .fi-fo-toggle[class*="bg-custom"] {
     background-color: var(--electric-lime) !important;
     border-color: var(--electric-lime) !important;
 }
 
-.fi-fo-toggle input:checked ~ span:hover,
-.fi-toggle input:checked:hover + span {
+.dark .fi-fo-toggle.fi-color-primary:hover,
+.dark .fi-fo-toggle.bg-custom-600:hover {
     background-color: #b8ee00 !important;
 }
 
-.fi-fo-toggle input:checked ~ span > span,
-.fi-toggle input:checked + span > span {
-    background-color: #000 !important;
-}
-
-/* Toggle switch background cuando inactivo */
-.dark .fi-fo-toggle.fi-color-gray {
+/* Toggle switch background cuando inactivo (gris) */
+.dark .fi-fo-toggle.fi-color-gray,
+.dark .fi-fo-toggle[class*="bg-gray"] {
     background-color: #3a3a3a !important;
 }
