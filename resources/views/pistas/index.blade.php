@@ -175,9 +175,6 @@
                         <div class="pista-body">
                             <h3 class="pista-name">{{ $pista->nombre }}</h3>
                             <p class="pista-location">{{ $pista->complejo->nombre ?? 'Complejo' }}</p>
-                            @if($pista->descripcion)
-                                <p class="pista-info small" style="color: #888; margin-bottom: 8px;">{{ \Illuminate\Support\Str::limit($pista->descripcion, 80) }}</p>
-                            @endif
                             <p class="pista-info">Tipo: <strong>{{ $pista->tipo == 'indoor' ? 'Indoor' : 'Outdoor' }}</strong></p>
                             <p class="pista-price">Precio/Hora: <strong>€{{ number_format($pista->precio_hora ?? 0, 2) }}</strong></p>
                             @if($pista->complejo->hora_apertura && $pista->complejo->hora_cierre)
