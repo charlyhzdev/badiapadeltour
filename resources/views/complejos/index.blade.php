@@ -98,7 +98,7 @@
                         <div class="complex-body">
                             <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;">
                                 <img src="/assets/location_icon.svg" alt="location" style="height: 18px; width: 18px; flex-shrink: 0; margin-top: 2px;">
-                                <p class="complex-location" style="margin: 0; flex: 1; line-height: 1.4; color: #c9ff00;">{{ $complejo->direccion }}</p>
+                                <p class="complex-location" style="margin: 0; flex: 1; line-height: 1.4;">{{ $complejo->direccion }}</p>
                             </div>
                             
                             @if($complejo->hora_apertura && $complejo->hora_cierre)
