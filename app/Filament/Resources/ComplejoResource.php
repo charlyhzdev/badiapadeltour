@@ -64,6 +64,8 @@ class ComplejoResource extends Resource
                         Forms\Components\Toggle::make('activo')
                             ->label('Complejo Activo')
                             ->default(true)
+                            ->onColor('primary')
+                            ->offColor('gray')
                             ->helperText('Marca si el complejo está disponible para reservas'),
                     ])->columns(2),
             ]);

@@ -49,7 +49,9 @@ class PistaResource extends Resource
 
                         Forms\Components\Toggle::make('es_dobles')
                             ->label('Apta para Dobles')
-                            ->default(true),
+                            ->default(true)
+                            ->onColor('primary')
+                            ->offColor('gray'),
 
                         Forms\Components\Textarea::make('descripcion')
                             ->label('Descripción')
@@ -66,7 +68,9 @@ class PistaResource extends Resource
 
                         Forms\Components\Toggle::make('disponible')
                             ->label('Disponible para Reservar')
-                            ->default(true),
+                            ->default(true)
+                            ->onColor('primary')
+                            ->offColor('gray'),
 
                         Forms\Components\FileUpload::make('imagen')
                             ->label('Imagen de la Pista')
