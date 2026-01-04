@@ -34,12 +34,6 @@ class ComplejoResource extends Resource
                             ->maxLength(255)
                             ->placeholder('Ej: Badia Padel Center'),
 
-                        Forms\Components\TextInput::make('ciudad')
-                            ->label('Ciudad')
-                            ->required()
-                            ->maxLength(255)
-                            ->placeholder('Ej: Barcelona'),
-
                         Forms\Components\Textarea::make('descripcion')
                             ->label('Descripción')
                             ->rows(4)

@@ -60,29 +60,6 @@
         <div class="container">
             <h1 class="complejos-title">Nuestros Complejos</h1>
             
-            <!-- Filtro por Ciudad -->
-            <div class="filters-container">
-                <form method="GET" action="{{ route('complejos.index') }}" id="filterForm">
-                    <div class="filters-grid">
-                        <div class="filter-group">
-                            <label class="filter-label" for="ciudad">Filtrar por Ciudad</label>
-                            <select name="ciudad" id="ciudad" class="filter-select">
-                                <option value="">Todas las ciudades</option>
-                                @foreach($ciudades as $ciudad)
-                                    <option value="{{ $ciudad }}" {{ request('ciudad') == $ciudad ? 'selected' : '' }}>
-                                        {{ $ciudad }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div style="display: flex; gap: 12px;">
-                            <button type="submit" class="filter-btn">Aplicar</button>
-                            <a href="{{ route('complejos.index') }}" class="filter-btn filter-btn-reset">Limpiar</a>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            
             <div class="complex-grid">
                 @php
                     $imagenes = [
@@ -98,7 +75,7 @@
                             <h3 class="complex-overlay-title">{{ strtoupper($complejo->nombre) }}</h3>
                         </div>
                         <div class="complex-body">
-                            <p class="complex-location"><img src="/assets/location_icon.svg" alt="location" style="height: 18px; width: auto; vertical-align: middle; margin-right: 6px;"> {{ $complejo->ciudad ?? $complejo->direccion }}</p>
+                            <p class="complex-location"><img src="/assets/location_icon.svg" alt="location" style="height: 18px; width: auto; vertical-align: middle; margin-right: 6px;"> {{ $complejo->direccion }}</p>
                             <p class="complex-stats">{{ $complejo->pistas_count }} Pistas Disponibles</p>
                             <button class="complex-btn" type="button">Ver Pistas</button>
                         </div>

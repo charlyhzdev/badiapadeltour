@@ -47,20 +47,9 @@ class PageController extends Controller
         $query = Complejo::withCount('pistas');
         
         // Filtro por ciudad
-        if ($request->filled('ciudad')) {
-            $query->where('ciudad', $request->ciudad);
-        }
-        
         $complejos = $query->get();
         
-        // Obtener todas las ciudades para el filtro
-        $ciudades = Complejo::whereNotNull('ciudad')
-            ->distinct()
-            ->pluck('ciudad')
-            ->sort()
-            ->values();
-        
-        return view('complejos.index', compact('complejos', 'ciudades'));
+        return view('complejos.index', compact('complejos'));
     }
 
     public function pistas(Request $request)
