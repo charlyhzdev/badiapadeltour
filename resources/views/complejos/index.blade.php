@@ -87,6 +87,12 @@
                         'Badia Del Vallés' => '/assets/complejos/complejo_badia.png',
                         'Sabadell' => '/assets/complejos/complejo_sabadell.png',
                         'Cerdanyola Del Vallés' => '/assets/complejos/complejo_cerdanyola.png',
+                        'Castellar Del Vallés' => '/assets/complejos/complejo_castellar.png',
+                        'Castellbisbal' => '/assets/complejos/complejo_castellbisbal.png',
+                        'Rubí' => '/assets/complejos/complejo_rubi.png',
+                        'Santa Perpètua De Mogoda' => '/assets/complejos/complejo_santaperpetua.png',
+                        'Sant Quirze Del Vallés' => '/assets/complejos/complejo_santquirze.png',
+                        'Barberà Del Vallés' => '/assets/complejos/complejo_barbera.png',
                     ];
                 @endphp
                 
