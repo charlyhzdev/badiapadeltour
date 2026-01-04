@@ -60,6 +60,27 @@
         <div class="container">
             <h1 class="complejos-title">Nuestros Complejos</h1>
             
+            <!-- Buscador de Complejos -->
+            <div class="filters-container" style="margin-bottom: 32px;">
+                <form method="GET" action="{{ route('complejos.index') }}" id="searchForm">
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <input 
+                            type="text" 
+                            name="buscar" 
+                            id="buscar" 
+                            class="filter-select" 
+                            placeholder="Buscar complejo por nombre o dirección..."
+                            value="{{ request('buscar') }}"
+                            style="flex: 1; padding: 12px 16px; border-radius: 8px; background: #2a2a2a; color: #fff; border: 2px solid #3a3a3a; font-size: 14px; font-weight: 600;"
+                        >
+                        <button type="submit" class="filter-btn" style="padding: 12px 28px;">Buscar</button>
+                        @if(request('buscar'))
+                            <a href="{{ route('complejos.index') }}" class="filter-btn filter-btn-reset" style="padding: 12px 28px;">Limpiar</a>
+                        @endif
+                    </div>
+                </form>
+            </div>
+            
             <div class="complex-grid">
                 @php
                     $imagenes = [

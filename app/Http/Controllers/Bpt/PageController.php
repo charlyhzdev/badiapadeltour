@@ -46,7 +46,15 @@ class PageController extends Controller
         // Construir query con filtros
         $query = Complejo::withCount('pistas');
         
-        // Filtro por ciudad
+        // Filtro de búsqueda por nombre o dirección
+        if ($request->filled('buscar')) {
+            $buscar = $request->buscar;
+            $query->where(function($q) use ($buscar) {
+                $q->where('nombre', 'like', '%' . $buscar . '%')
+                  ->orWhere('direccion', 'like', '%' . $buscar . '%');
+            });
+        }
+        
         $complejos = $query->get();
         
         return view('complejos.index', compact('complejos'));
