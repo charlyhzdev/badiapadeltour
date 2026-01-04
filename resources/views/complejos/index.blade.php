@@ -96,7 +96,21 @@
                             <h3 class="complex-overlay-title">{{ strtoupper($complejo->nombre) }}</h3>
                         </div>
                         <div class="complex-body">
-                            <p class="complex-location"><img src="/assets/location_icon.svg" alt="location" style="height: 18px; width: auto; vertical-align: middle; margin-right: 6px;"> {{ $complejo->direccion }}</p>
+                            <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;">
+                                <img src="/assets/location_icon.svg" alt="location" style="height: 18px; width: 18px; flex-shrink: 0; filter: brightness(0) invert(1); margin-top: 2px;">
+                                <p class="complex-location" style="margin: 0; flex: 1; line-height: 1.4;">{{ $complejo->direccion }}</p>
+                            </div>
+                            
+                            @if($complejo->hora_apertura && $complejo->hora_cierre)
+                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #c9ff00; font-size: 13px; font-weight: 600;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                    <span>{{ \Carbon\Carbon::parse($complejo->hora_apertura)->format('H:i') }} - {{ \Carbon\Carbon::parse($complejo->hora_cierre)->format('H:i') }}</span>
+                                </div>
+                            @endif
+                            
                             <p class="complex-stats">{{ $complejo->pistas_count }} Pistas Disponibles</p>
                             <button class="complex-btn" type="button">Ver Pistas</button>
                         </div>
