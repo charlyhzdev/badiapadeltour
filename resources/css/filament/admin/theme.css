@@ -233,37 +233,34 @@ input[type="checkbox"]:checked + .fi-fo-toggle-switch-slider {
     --tw-ring-offset-color: var(--night-rider) !important;
 }
 
-/* Toggle switches - Electric Lime cuando activo - FORZAR CON !IMPORTANT */
-.dark button[data-es_dobles].fi-fo-toggle,
-.dark button[data-disponible].fi-fo-toggle,
-.dark button[data-activo].fi-fo-toggle,
+/* Toggle switches - Electric Lime cuando activo - MÁXIMA ESPECIFICIDAD */
+.dark button.fi-fo-toggle[data-es_dobles].fi-color-primary,
+.dark button.fi-fo-toggle[data-disponible].fi-color-primary,
+.dark button.fi-fo-toggle[data-activo].fi-color-primary,
+.dark button.fi-fo-toggle.fi-color-primary[aria-checked="true"],
+.dark .fi-fo-field-wrp button.fi-fo-toggle.fi-color-primary,
 .dark .fi-fo-toggle.fi-color-primary,
-.dark button.fi-fo-toggle.fi-color-primary,
-.dark .fi-fo-toggle[aria-checked="true"],
-.dark .fi-fo-toggle.bg-custom-600,
-.dark .fi-fo-toggle[class*="bg-custom"],
-.dark .fi-fo-toggle[class*="bg-primary"] {
+.dark button.fi-fo-toggle.fi-color-primary {
     background-color: #c9ff00 !important;
     border-color: #c9ff00 !important;
 }
 
-.dark button[data-es_dobles].fi-fo-toggle:hover,
-.dark button[data-disponible].fi-fo-toggle:hover,
-.dark button[data-activo].fi-fo-toggle:hover,
-.dark .fi-fo-toggle.fi-color-primary:hover,
-.dark button.fi-fo-toggle.fi-color-primary:hover,
-.dark .fi-fo-toggle[aria-checked="true"]:hover,
-.dark .fi-fo-toggle.bg-custom-600:hover {
+.dark button.fi-fo-toggle[data-es_dobles].fi-color-primary:hover,
+.dark button.fi-fo-toggle[data-disponible].fi-color-primary:hover,
+.dark button.fi-fo-toggle[data-activo].fi-color-primary:hover,
+.dark button.fi-fo-toggle.fi-color-primary:hover {
     background-color: #b8ee00 !important;
 }
 
-/* Circle indicator dentro del toggle */
-.dark .fi-fo-toggle > span {
-    background-color: #fff !important;
+/* Circle indicator dentro del toggle - blanco */
+.dark button.fi-fo-toggle > span[class*="translate"] {
+    background-color: #000 !important;
 }
 
 /* Toggle switch background cuando inactivo (gris) */
-.dark .fi-fo-toggle.fi-color-gray,
-.dark .fi-fo-toggle[class*="bg-gray"] {
+.dark button.fi-fo-toggle.fi-color-gray,
+.dark .fi-fo-toggle[class*="bg-gray"],
+.dark button.fi-fo-toggle[aria-checked="false"] {
     background-color: #3a3a3a !important;
+    border-color: #3a3a3a !important;
 }
