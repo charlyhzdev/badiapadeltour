@@ -50,6 +50,24 @@ class ComplejoResource extends Resource
                             ->image()
                             ->disk('public_assets')
                             ->directory('complejos')
+                            ->dehydrateStateUsing(function ($state) {
+                                // Normalize possible array structures from FileUpload (associative keyed by uuid)
+                                if (is_array($state)) {
+                                    $first = array_values($state)[0] ?? null;
+                                    if (is_array($first)) {
+                                        $first = array_values($first)[0] ?? null;
+                                    }
+                                    $state = $first;
+                                }
+
+                                if (!is_string($state) || $state === '') {
+                                    return null;
+                                }
+
+                                return str_starts_with($state, 'assets/')
+                                    ? $state
+                                    : 'assets/' . ltrim($state, '/');
+                            })
                             ->getUploadedFileNameForStorageUsing(function ($file, $get) {
                                 $nombre = $get('nombre');
                                 if (!$nombre) {
@@ -62,6 +80,7 @@ class ComplejoResource extends Resource
                                 $extension = $file->getClientOriginalExtension();
                                 return "complejo_{$nombreLimpio}.{$extension}";
                             })
+                            ->preserveFilenames()
                             ->imageEditor()
                             ->maxSize(5120)
                             ->columnSpanFull()

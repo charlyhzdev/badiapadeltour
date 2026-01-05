@@ -72,6 +72,23 @@ class ProductoResource extends Resource
                                 $productoId = $record?->id ?? 'temp';
                                 return "productos/{$productoId}";
                             })
+                            ->dehydrateStateUsing(function ($state) {
+                                if (is_array($state)) {
+                                    $first = array_values($state)[0] ?? null;
+                                    if (is_array($first)) {
+                                        $first = array_values($first)[0] ?? null;
+                                    }
+                                    $state = $first;
+                                }
+
+                                if (!is_string($state) || $state === '') {
+                                    return null;
+                                }
+
+                                return str_starts_with($state, 'assets/')
+                                    ? $state
+                                    : 'assets/' . ltrim($state, '/');
+                            })
                             ->getUploadedFileNameForStorageUsing(function ($file, $get, $record) {
                                 $nombre = $get('nombre');
                                 if (!$nombre) {
@@ -83,6 +100,7 @@ class ProductoResource extends Resource
                                 $extension = $file->getClientOriginalExtension();
                                 return "{$nombreLimpio}.{$extension}";
                             })
+                            ->preserveFilenames()
                             ->imageEditor()
                             ->maxSize(5120),
                         
@@ -94,6 +112,30 @@ class ProductoResource extends Resource
                             ->directory(function ($get, $record) {
                                 $productoId = $record?->id ?? 'temp';
                                 return "productos/{$productoId}";
+                            })
+                            ->dehydrateStateUsing(function ($state) {
+                                if (!$state) {
+                                    return null;
+                                }
+
+                                $paths = [];
+                                foreach ((array) $state as $item) {
+                                    if (is_array($item)) {
+                                        $first = array_values($item)[0] ?? null;
+                                        if (is_array($first)) {
+                                            $first = array_values($first)[0] ?? null;
+                                        }
+                                        $item = $first;
+                                    }
+
+                                    if (is_string($item) && $item !== '') {
+                                        $paths[] = str_starts_with($item, 'assets/')
+                                            ? $item
+                                            : 'assets/' . ltrim($item, '/');
+                                    }
+                                }
+
+                                return $paths ?: null;
                             })
                             ->getUploadedFileNameForStorageUsing(function ($file, $get, $record) {
                                 $nombre = $get('nombre');
@@ -112,6 +154,7 @@ class ProductoResource extends Resource
                                 $extension = $file->getClientOriginalExtension();
                                 return "{$nombreLimpio}{$sufijo}.{$extension}";
                             })
+                            ->preserveFilenames()
                             ->imageEditor()
                             ->maxSize(5120)
                             ->maxFiles(5)
