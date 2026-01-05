@@ -51,7 +51,13 @@ class ProductoController extends Controller
         $productos = $query->paginate(12)->withQueryString();
         $categorias = Categoria::withCount('productos')->orderBy('orden')->get();
         
-        return view('tienda.productos.index', compact('productos', 'categorias'));
+        // Obtener categoría seleccionada si existe
+        $categoriaSeleccionada = null;
+        if ($request->has('categoria') && $request->categoria != '') {
+            $categoriaSeleccionada = Categoria::find($request->categoria);
+        }
+        
+        return view('tienda.productos.index', compact('productos', 'categorias', 'categoriaSeleccionada'));
     }
 
     public function show($id)

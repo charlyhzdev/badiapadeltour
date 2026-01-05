@@ -3,337 +3,527 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tienda BPT</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <title>Tienda BPT - Badia Padel Tour</title>
+    <link rel="icon" href="/favicon.png">
+    
+    <!-- Fonts Gopher -->
     <style>
-        :root {
-            --primary-color: #000bff;
-            --primary-hover: #0008cc;
+        @font-face {
+            font-family: 'Gopher';
+            src: url('/fonts/Gopher/Gopher-Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
         }
-        .hero-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 80px 0 60px;
-            position: relative;
-            overflow: hidden;
+        @font-face {
+            font-family: 'Gopher';
+            src: url('/fonts/Gopher/Gopher-Bold.ttf') format('truetype');
+            font-weight: bold;
+            font-style: normal;
         }
-        .login-icon {
-            position: fixed;
-            top: 80px;
-            right: 20px;
-            z-index: 1000;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        .category-card {
-            transition: all 0.3s ease;
+        
+        body {
+            font-family: 'Gopher', sans-serif;
+            background-color: #f5f5f5;
+            color: #111111;
+        }
+        
+        .tienda-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+        }
+        
+        .tienda-header {
+            padding: 60px 0 40px;
+        }
+        
+        .tienda-title {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #111111;
+            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+        }
+        
+        .tienda-subtitle {
+            font-size: 1.1rem;
+            color: #666666;
+            font-weight: 500;
+        }
+        
+        .categories-section {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 24px;
+        }
+        
+        .category-item {
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 16px;
+            border-radius: 12px;
+            background-color: #fafafa;
+        }
+        
+        .category-item:hover {
+            background-color: #111111;
+            transform: translateY(-4px);
+        }
+        
+        .category-item:hover .category-icon {
+            filter: brightness(0) saturate(100%) invert(88%) sepia(89%) saturate(1352%) hue-rotate(13deg) brightness(104%) contrast(104%);
+        }
+        
+        .category-item:hover .category-name {
+            color: #C9FF00;
+        }
+        
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 12px;
+            font-size: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .category-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #111111;
+            transition: all 0.3s;
+        }
+        
+        .filters-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        
+        .filters-button {
+            background-color: #111111;
+            color: #C9FF00;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
             cursor: pointer;
-            border: 2px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
         }
-        .category-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
-            border-color: var(--primary-color);
+        
+        .filters-button:hover {
+            background-color: #C9FF00;
+            color: #111111;
         }
+        
+        .results-count {
+            font-size: 1.1rem;
+            color: #666666;
+            font-weight: 600;
+        }
+        
+        .products-section {
+            margin-top: 40px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #111111;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-badge {
+            background-color: #C9FF00;
+            color: #111111;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+        
         .product-card {
-            transition: all 0.3s ease;
-            height: 100%;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: relative;
         }
+        
         .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
         }
+        
         .product-badge {
             position: absolute;
-            top: 10px;
-            left: 10px;
+            top: 16px;
+            left: 16px;
+            background-color: #C9FF00;
+            color: #111111;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
             z-index: 10;
         }
-        .pro-player-card {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: white;
-            border-radius: 15px;
+        
+        .product-badge.new {
+            background-color: #ff4444;
+            color: #ffffff;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            background-color: #f5f5f5;
+        }
+        
+        .product-info {
+            padding: 24px;
+        }
+        
+        .product-category {
+            color: #999999;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+        
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #111111;
+            margin-bottom: 12px;
+            line-height: 1.3;
+            min-height: 3rem;
+        }
+        
+        .product-description {
+            color: #666666;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
             overflow: hidden;
-            position: relative;
-            min-height: 300px;
         }
-        .pro-player-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-            padding: 30px 20px;
+        
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #111111;
+            margin-bottom: 16px;
         }
-        .btn-primary {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
+        
+        .product-actions {
+            display: flex;
+            gap: 12px;
         }
-        .btn-primary:hover {
-            background-color: var(--primary-hover);
-            border-color: var(--primary-hover);
+        
+        .btn-view {
+            flex: 1;
+            background-color: transparent;
+            color: #111111;
+            border: 2px solid #111111;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s;
+            cursor: pointer;
         }
-        .text-primary {
-            color: var(--primary-color) !important;
+        
+        .btn-view:hover {
+            background-color: #111111;
+            color: #C9FF00;
         }
-        .badge-new {
-            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+        
+        .btn-add {
+            flex: 1;
+            background-color: #C9FF00;
+            color: #111111;
+            border: 2px solid #C9FF00;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s;
+            cursor: pointer;
         }
-        .badge-featured {
-            background: linear-gradient(135deg, #f093fb, #f5576c);
+        
+        .btn-add:hover {
+            background-color: #111111;
+            color: #C9FF00;
+            border-color: #111111;
         }
-        .section-title {
-            position: relative;
+        
+        .btn-catalog {
             display: inline-block;
-            padding-bottom: 15px;
+            background-color: #111111;
+            color: #C9FF00;
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.2s;
+            margin-top: 20px;
         }
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 60px;
-            height: 4px;
-            background: var(--primary-color);
-            border-radius: 2px;
+        
+        .btn-catalog:hover {
+            background-color: #C9FF00;
+            color: #111111;
+            transform: translateY(-2px);
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #111111 0%, #2a2a2a 100%);
+            color: #ffffff;
+            padding: 80px 40px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #C9FF00;
+            margin-bottom: 16px;
+        }
+        
+        .cta-text {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 32px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: #ffffff;
+            border-radius: 12px;
+        }
+        
+        .empty-icon {
+            font-size: 4rem;
+            color: #cccccc;
+            margin-bottom: 20px;
+        }
+        
+        .empty-text {
+            color: #666666;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .tienda-title {
+                font-size: 2.5rem;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+                gap: 16px;
+            }
+            
+            .category-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .cta-title {
+                font-size: 1.8rem;
+            }
         }
     </style>
+    
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    @include('layouts.nav_public')
+    <x-header />
 
-    @guest
-        <div class="login-icon">
-            <a href="{{ route('login') }}" class="btn btn-primary rounded-circle" style="width: 55px; height: 55px; display: flex; align-items: center; justify-content: center;" title="Iniciar Sesión">
-                <i class="bi bi-person-fill fs-3"></i>
-            </a>
+    <div class="tienda-container">
+        <!-- Header -->
+        <div class="tienda-header">
+            <h1 class="tienda-title">Tienda</h1>
+            <p class="tienda-subtitle">Descubre nuestra colección completa de palas, ropa y accesorios de pádel</p>
         </div>
-    @endguest
 
-    @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show m-3" role="alert">
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-
-    <!-- Hero Section -->
-    <section class="hero-section text-center">
-        <div class="container position-relative">
-            <h1 class="display-3 fw-bold mb-3">Tienda Oficial Badia Padel Tour</h1>
-            <p class="lead mb-4">Equipamiento profesional para jugadores exigentes</p>
-            <div class="d-flex justify-content-center gap-3 flex-wrap">
-                <a href="#categorias" class="btn btn-light btn-lg px-4">
-                    <i class="bi bi-grid-3x3-gap me-2"></i>Ver Categorías
+        <!-- Categories -->
+        <div class="categories-section">
+            <div class="categories-grid">
+                <a href="{{ route('tienda.productos') }}" class="category-item">
+                    <div class="category-icon">🎾</div>
+                    <div class="category-name">Todas</div>
                 </a>
-                @auth
-                    <a href="{{ route('tienda.productos') }}" class="btn btn-outline-light btn-lg px-4">
-                        <i class="bi bi-bag me-2"></i>Ver Todo el Catálogo
-                    </a>
-                @endauth
-            </div>
-        </div>
-    </section>
-
-    <!-- Categorías -->
-    <section id="categorias" class="py-5">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="section-title fw-bold">Explora por Categorías</h2>
-                <p class="text-muted mt-3">Encuentra exactamente lo que necesitas</p>
-            </div>
-            <div class="row g-4">
+                
                 @foreach($categorias as $categoria)
-                    <div class="col-md-6 col-lg-4">
-                        <a href="{{ route('tienda.productos', ['categoria' => $categoria->id]) }}" class="text-decoration-none">
-                            <div class="card category-card h-100 border-0 shadow-sm">
-                                <div class="card-body text-center p-4">
-                                    <i class="bi {{ $categoria->icono }} display-1 text-primary mb-3"></i>
-                                    <h4 class="card-title mb-2">{{ $categoria->nombre }}</h4>
-                                    <p class="card-text text-muted small">{{ $categoria->descripcion }}</p>
-                                    <span class="badge bg-light text-dark">{{ $categoria->productos_count }} productos</span>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <!-- Productos Destacados -->
-    <section class="py-5 bg-light">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="section-title fw-bold">Productos Destacados</h2>
-                <p class="text-muted mt-3">Los favoritos de los profesionales</p>
-            </div>
-            <div class="row g-4">
-                @foreach($destacados as $producto)
-                    <div class="col-md-6 col-lg-3">
-                        <div class="card product-card border-0 shadow-sm position-relative">
-                            @if($producto->novedad)
-                                <span class="product-badge badge badge-new">NUEVO</span>
-                            @elseif($producto->destacado)
-                                <span class="product-badge badge badge-featured">DESTACADO</span>
+                    <a href="{{ route('tienda.productos', ['categoria' => $categoria->id]) }}" class="category-item">
+                        <div class="category-icon">
+                            @if($categoria->nombre == 'Palas')
+                                🏸
+                            @elseif($categoria->nombre == 'Ropa')
+                                👕
+                            @elseif($categoria->nombre == 'Accesorios')
+                                🎒
+                            @else
+                                🎾
                             @endif
+                        </div>
+                        <div class="category-name">{{ $categoria->nombre }}</div>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+
+        <!-- Filters Bar -->
+        <div class="filters-bar">
+            <button class="filters-button" onclick="window.location.href='{{ route('tienda.productos') }}'">
+                ⚙️ Ver filtros y ordenar
+            </button>
+            <span class="results-count">
+                @php
+                    $totalProductos = $destacados->count() + $novedades->count();
+                @endphp
+                {{ $totalProductos }} Productos
+            </span>
+        </div>
+
+        <!-- Productos Destacados -->
+        @if($destacados->count() > 0)
+            <div class="products-section">
+                <h2 class="section-title">
+                    Productos Destacados
+                    <span class="section-badge">Popular</span>
+                </h2>
+                
+                <div class="products-grid">
+                    @foreach($destacados as $producto)
+                        <div class="product-card">
+                            <span class="product-badge">Destacado</span>
                             
-                            <div class="position-relative overflow-hidden" style="height: 220px;">
-                                <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=400&h=400&fit=crop" 
-                                     class="card-img-top" 
-                                     alt="{{ $producto->nombre }}" 
-                                     style="object-fit: cover; height: 100%;">
-                            </div>
+                            <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=600&h=600&fit=crop" 
+                                 class="product-image" 
+                                 alt="{{ $producto->nombre }}">
                             
-                            <div class="card-body d-flex flex-column">
-                                <small class="text-muted text-uppercase mb-1">{{ $producto->categoria->nombre ?? 'Sin categoría' }}</small>
-                                <h6 class="card-title mb-2">{{ Str::limit($producto->nombre, 40) }}</h6>
-                                <p class="card-text text-muted small flex-grow-1">{{ Str::limit($producto->descripcion, 60) }}</p>
-                                <div class="mt-auto">
-                                    <div class="d-flex justify-content-between align-items-center mb-2">
-                                        <strong class="text-primary fs-5">{{ number_format($producto->precio, 2) }} €</strong>
-                                        <small class="text-muted">Stock: {{ $producto->stock }}</small>
-                                    </div>
+                            <div class="product-info">
+                                <div class="product-category">{{ $producto->categoria->nombre ?? 'Producto' }}</div>
+                                <h3 class="product-name">{{ $producto->nombre }}</h3>
+                                <p class="product-description">{{ Str::limit($producto->descripcion, 100) }}</p>
+                                <div class="product-price">{{ number_format($producto->precio, 2) }} €</div>
+                                
+                                <div class="product-actions">
+                                    <a href="{{ route('tienda.producto', $producto->id) }}" class="btn-view">Ver Detalles</a>
                                     @if($producto->stock > 0)
-                                        <a href="{{ route('tienda.carrito.add', $producto->id) }}" class="btn btn-primary w-100 btn-sm">
-                                            <i class="bi bi-cart-plus me-1"></i> Añadir
-                                        </a>
-                                    @else
-                                        <button class="btn btn-secondary w-100 btn-sm" disabled>Sin Stock</button>
+                                        <a href="{{ route('tienda.carrito.add', $producto->id) }}" class="btn-add">Añadir</a>
                                     @endif
                                 </div>
                             </div>
                         </div>
-                    </div>
-                @endforeach
+                    @endforeach
+                </div>
             </div>
-            
-            <div class="text-center mt-5">
-                <a href="{{ route('tienda.productos', ['destacados' => 1]) }}" class="btn btn-primary btn-lg">
-                    Ver Todos los Destacados <i class="bi bi-arrow-right ms-2"></i>
-                </a>
-            </div>
-        </div>
-    </section>
+        @endif
 
-    <!-- Jugadores Profesionales -->
-    <section class="py-5">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="section-title fw-bold">Confían en Nosotros</h2>
-                <p class="text-muted mt-3">Equipamiento usado por profesionales del World Padel Tour</p>
-            </div>
-            
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3">
-                    <div class="pro-player-card">
-                        <img src="https://images.unsplash.com/photo-1595435742656-5272d0b3e4b9?w=400&h=500&fit=crop" 
-                             alt="Jugador Pro" 
-                             style="width: 100%; height: 100%; object-fit: cover;">
-                        <div class="pro-player-overlay">
-                            <h5 class="mb-1">Ale Galán</h5>
-                            <small>World Padel Tour</small>
-                            <p class="small mt-2 mb-0">"Uso Adidas Metalbone para mi juego agresivo"</p>
-                        </div>
-                    </div>
-                </div>
+        <!-- Novedades -->
+        @if($novedades->count() > 0)
+            <div class="products-section">
+                <h2 class="section-title">
+                    Novedades
+                    <span class="section-badge" style="background-color: #ff4444; color: #ffffff;">Nuevo</span>
+                </h2>
                 
-                <div class="col-md-6 col-lg-3">
-                    <div class="pro-player-card">
-                        <img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=400&h=500&fit=crop" 
-                             alt="Jugadora Pro" 
-                             style="width: 100%; height: 100%; object-fit: cover;">
-                        <div class="pro-player-overlay">
-                            <h5 class="mb-1">Gemma Triay</h5>
-                            <small>World Padel Tour</small>
-                            <p class="small mt-2 mb-0">"Mi Bullpadel Vertex me da la potencia que necesito"</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-6 col-lg-3">
-                    <div class="pro-player-card">
-                        <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=400&h=500&fit=crop" 
-                             alt="Jugador Pro" 
-                             style="width: 100%; height: 100%; object-fit: cover;">
-                        <div class="pro-player-overlay">
-                            <h5 class="mb-1">Miguel Lamperti</h5>
-                            <small>World Padel Tour</small>
-                            <p class="small mt-2 mb-0">"Nox AT10, precisión y control absolutos"</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-6 col-lg-3">
-                    <div class="pro-player-card">
-                        <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=400&h=500&fit=crop" 
-                             alt="Jugadora Pro" 
-                             style="width: 100%; height: 100%; object-fit: cover;">
-                        <div class="pro-player-overlay">
-                            <h5 class="mb-1">Virginia Riera</h5>
-                            <small>World Padel Tour</small>
-                            <p class="small mt-2 mb-0">"StarVie Metheora, mi mejor aliada en la pista"</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Novedades -->
-    @if($novedades->count() > 0)
-    <section class="py-5 bg-light">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="section-title fw-bold">Últimas Novedades</h2>
-                <p class="text-muted mt-3">Lo más nuevo en equipamiento de pádel</p>
-            </div>
-            <div class="row g-4">
-                @foreach($novedades as $producto)
-                    <div class="col-md-6 col-lg-3">
-                        <div class="card product-card border-0 shadow-sm position-relative">
-                            <span class="product-badge badge badge-new">NUEVO</span>
+                <div class="products-grid">
+                    @foreach($novedades as $producto)
+                        <div class="product-card">
+                            <span class="product-badge new">Nuevo</span>
                             
-                            <div class="position-relative overflow-hidden" style="height: 220px;">
-                                <img src="https://images.unsplash.com/photo-1622163642998-1ea32b0bbc67?w=400&h=400&fit=crop" 
-                                     class="card-img-top" 
-                                     alt="{{ $producto->nombre }}" 
-                                     style="object-fit: cover; height: 100%;">
-                            </div>
+                            <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=600&h=600&fit=crop" 
+                                 class="product-image" 
+                                 alt="{{ $producto->nombre }}">
                             
-                            <div class="card-body">
-                                <small class="text-muted text-uppercase mb-1">{{ $producto->categoria->nombre ?? '' }}</small>
-                                <h6 class="card-title mb-2">{{ Str::limit($producto->nombre, 40) }}</h6>
-                                <strong class="text-primary fs-5">{{ number_format($producto->precio, 2) }} €</strong>
-                                <div class="mt-3">
+                            <div class="product-info">
+                                <div class="product-category">{{ $producto->categoria->nombre ?? 'Producto' }}</div>
+                                <h3 class="product-name">{{ $producto->nombre }}</h3>
+                                <p class="product-description">{{ Str::limit($producto->descripcion, 100) }}</p>
+                                <div class="product-price">{{ number_format($producto->precio, 2) }} €</div>
+                                
+                                <div class="product-actions">
+                                    <a href="{{ route('tienda.producto', $producto->id) }}" class="btn-view">Ver Detalles</a>
                                     @if($producto->stock > 0)
-                                        <a href="{{ route('tienda.carrito.add', $producto->id) }}" class="btn btn-primary w-100 btn-sm">
-                                            <i class="bi bi-cart-plus me-1"></i> Añadir
-                                        </a>
-                                    @else
-                                        <button class="btn btn-secondary w-100 btn-sm" disabled>Sin Stock</button>
+                                        <a href="{{ route('tienda.carrito.add', $producto->id) }}" class="btn-add">Añadir</a>
                                     @endif
                                 </div>
                             </div>
                         </div>
-                    </div>
-                @endforeach
+                    @endforeach
+                </div>
             </div>
-        </div>
-    </section>
-    @endif
+        @endif
 
-    <!-- CTA Final -->
-    <section class="py-5 text-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
-        <div class="container">
-            <h2 class="display-5 fw-bold mb-3">¿Listo para mejorar tu juego?</h2>
-            <p class="lead mb-4">Descubre todo nuestro catálogo y encuentra el equipamiento perfecto</p>
-            @auth
-                <a href="{{ route('tienda.productos') }}" class="btn btn-light btn-lg px-5">
-                    Ver Catálogo Completo
-                </a>
-            @else
-                <a href="{{ route('login') }}" class="btn btn-light btn-lg px-5">
-            <a href="{{ route('tienda.productos') }}" class="btn btn-light btn-lg px-5">
-                Ver Catálogo Completo
-            </a>
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2 class="cta-title">¿Listo para mejorar tu juego?</h2>
+            <p class="cta-text">Explora nuestro catálogo completo y encuentra el equipamiento perfecto para ti</p>
+            <a href="{{ route('tienda.productos') }}" class="btn-catalog">Ver Catálogo Completo</a>
+        </div>
+    </div>
+
+    <x-footer />
+</body>
+</html>
