@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 namespace App\Models;
 
@@ -9,8 +9,8 @@ class Reserva extends Model
 {
     use HasFactory;
 
-    // AÑADE ESTO
-    // Desactivamos la protección contra asignación masiva para agilizar
+    // AÃ‘ADE ESTO
+    // Desactivamos la protecciÃ³n contra asignaciÃ³n masiva para agilizar
     protected $guarded = [];
 
     public function user()
