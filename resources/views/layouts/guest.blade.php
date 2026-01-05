@@ -36,7 +36,7 @@
         <div class="min-h-screen flex flex-col sm:justify-center items-center py-12 px-4">
             <div class="mb-10">
                 <a href="/">
-                    <img src="/assets/logo_electriclime.svg" alt="Badia Padel Tour" class="h-28 w-auto">
+                    <img src="/assets/logo_electriclime.svg" alt="Badia Padel Tour" class="h-20 w-auto">
                 </a>
             </div>
 

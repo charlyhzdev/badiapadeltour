@@ -19,7 +19,7 @@
                         @if(auth()->user()->isAdmin())
                             <a class="auth-admin" href="/admin">Panel Admin</a>
                         @endif
-                        <a class="auth-login" href="{{ url('/dashboard') }}">Dashboard</a>
+                        <a class="auth-login" href="{{ url('/dashboard') }}">Perfil</a>
                     @else
                         <a class="auth-login" href="{{ route('login') }}">Iniciar Sesión</a>
                         @if (Route::has('register'))
