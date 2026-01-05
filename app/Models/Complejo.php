@@ -12,6 +12,16 @@ class Complejo extends Model
     // ESTA ES LA CLAVE: Desactivamos la protección contra asignación masiva
     protected $guarded = [];
 
+    protected $fillable = [
+        'nombre',
+        'descripcion',
+        'direccion',
+        'activo',
+        'hora_apertura',
+        'hora_cierre',
+        'imagen'
+    ];
+
     // Relación con las pistas
     public function pistas()
     {

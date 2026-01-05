@@ -13,6 +13,16 @@ class Pista extends Model
     // Desactivamos la protección contra asignación masiva para agilizar
     protected $guarded = [];
 
+    protected $fillable = [
+        'complejo_id',
+        'nombre',
+        'tipo',
+        'es_dobles',
+        'precio_hora',
+        'disponible',
+        'imagen'
+    ];
+
     public function complejo()
     {
         return $this->belongsTo(Complejo::class);

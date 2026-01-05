@@ -45,6 +45,28 @@ class ComplejoResource extends Resource
                             ->maxLength(255)
                             ->placeholder('Ej: Calle Principal 123'),
 
+                        Forms\Components\FileUpload::make('imagen')
+                            ->label('Imagen del Complejo')
+                            ->image()
+                            ->disk('public_assets')
+                            ->directory('complejos')
+                            ->getUploadedFileNameForStorageUsing(function ($file, $get) {
+                                $nombre = $get('nombre');
+                                if (!$nombre) {
+                                    $nombre = 'complejo';
+                                }
+                                // Normalizar caracteres especiales y acentos
+                                $nombreLimpio = iconv('UTF-8', 'ASCII//TRANSLIT', $nombre);
+                                $nombreLimpio = preg_replace('/[^a-zA-Z0-9]/', '', $nombreLimpio);
+                                $nombreLimpio = strtolower($nombreLimpio);
+                                $extension = $file->getClientOriginalExtension();
+                                return "complejo_{$nombreLimpio}.{$extension}";
+                            })
+                            ->imageEditor()
+                            ->maxSize(5120)
+                            ->columnSpanFull()
+                            ->helperText('Imagen representativa del complejo. Se guardará como: complejo_(nombre).ext'),
+
                         Forms\Components\TimePicker::make('hora_apertura')
                             ->label('Hora de Apertura')
                             ->required()
