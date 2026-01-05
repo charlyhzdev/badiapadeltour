@@ -136,42 +136,9 @@
             </div>
             
             <div class="pistas-grid">
-                @php
-                    // Mapeo de complejos a sus imágenes locales
-                    $imagenesPorComplejo = [
-                        'badia del vallés' => ['/assets/Pistas/badia_pista.jpg', '/assets/Pistas/badia_pista2.webp'],
-                        'sabadell' => ['/assets/Pistas/sabadell_pista.webp', '/assets/Pistas/sabadell_pista2.webp', '/assets/Pistas/sabadell_pista3.webp', '/assets/Pistas/sabadell_pista4.jpg'],
-                        'cerdanyola del vallés' => ['/assets/Pistas/cerdanyola_pista.jpg', '/assets/Pistas/cerdanyola_pista2.jpg'],
-                        'castellar del vallés' => ['/assets/Pistas/castellar_pista.webp', '/assets/Pistas/castellar_pista2.jfif'],
-                        'castellbisbal' => ['/assets/Pistas/castellbisbal_pista.webp', '/assets/Pistas/castellbisbal_pista2.webp'],
-                        'rubí' => ['/assets/Pistas/rubi_pista.webp', '/assets/Pistas/rubi_pista2.jpg'],
-                        'santa perpètua de mogoda' => ['/assets/Pistas/santaperpetua_pista.webp', '/assets/Pistas/santaperpetua_pista2.webp'],
-                        'sant quirze del vallés' => ['/assets/Pistas/santquirze_pista.webp', '/assets/Pistas/santquirze_pista2.webp'],
-                        'barberà del vallés' => ['/assets/Pistas/barbera_pista.jpg', '/assets/Pistas/barbera_pista2.jfif'],
-                    ];
-                    
-                    $fotosPorPista = [];
-                @endphp
-                
                 @forelse($pistas as $index => $pista)
-                    @php
-                        $complejoNombre = strtolower($pista->complejo->nombre ?? '');
-                        $imagenes = $imagenesPorComplejo[$complejoNombre] ?? [];
-                        
-                        // Si no hay imágenes aún, usar una alternativa
-                        if (empty($imagenes)) {
-                            $imagenes = ['https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=500'];
-                        }
-                        
-                        // Seleccionar imagen basado en el número de pista
-                        if (!isset($fotosPorPista[$pista->complejo_id])) {
-                            $fotosPorPista[$pista->complejo_id] = 0;
-                        }
-                        $imagenActual = $imagenes[$fotosPorPista[$pista->complejo_id] % count($imagenes)];
-                        $fotosPorPista[$pista->complejo_id]++;
-                    @endphp
                     <div class="pista-card">
-                        <div class="pista-thumb" style="background-image: url('{{ $imagenActual }}')"></div>
+                        <div class="pista-thumb" style="background-image: url('{{ $pista->imagen ? asset($pista->imagen) : 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=500' }}');"></div>
                         <div class="pista-body">
                             <h3 class="pista-name">{{ $pista->nombre }}</h3>
                             <p class="pista-location">{{ $pista->complejo->nombre ?? 'Complejo' }}</p>

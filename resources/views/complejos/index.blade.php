@@ -82,23 +82,10 @@
             </div>
             
             <div class="complex-grid">
-                @php
-                    $imagenes = [
-                        'Badia Del Vallés' => '/assets/complejos/complejo_badia.png',
-                        'Sabadell' => '/assets/complejos/complejo_sabadell.png',
-                        'Cerdanyola Del Vallés' => '/assets/complejos/complejo_cerdanyola.png',
-                        'Castellar Del Vallés' => '/assets/complejos/complejo_castellar.png',
-                        'Castellbisbal' => '/assets/complejos/complejo_castellbisbal.png',
-                        'Rubí' => '/assets/complejos/complejo_rubi.png',
-                        'Santa Perpètua De Mogoda' => '/assets/complejos/complejo_santaperpetua.png',
-                        'Sant Quirze Del Vallés' => '/assets/complejos/complejo_santquirze.png',
-                        'Barberà Del Vallés' => '/assets/complejos/complejo_barbera.png',
-                    ];
-                @endphp
                 
                 @forelse($complejos as $complejo)
                     <a href="{{ route('pistas.index', ['complejo_id' => $complejo->id]) }}" class="complex-card">
-                        <div class="complex-thumb" style="background-image: url('{{ $imagenes[$complejo->nombre] ?? '/assets/complejos/complejo_badia.png' }}')">
+                        <div class="complex-thumb" style="background-image: url('{{ $complejo->imagen ? asset($complejo->imagen) : '/assets/complejos/complejo_badia.png' }}');">
                             <h3 class="complex-overlay-title">{{ strtoupper($complejo->nombre) }}</h3>
                         </div>
                         <div class="complex-body">

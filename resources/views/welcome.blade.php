@@ -111,17 +111,9 @@
             <h4>Nuestros Complejos</h4>
             <h2>Elige Dónde Quieres Jugar</h2>
             <div class="complex-grid">
-                @php
-                    $imagenes = [
-                        'Badia Del Vallés' => '/assets/complejos/complejo_badia.png',
-                        'Sabadell' => '/assets/complejos/complejo_sabadell.png',
-                        'Cerdanyola Del Vallés' => '/assets/complejos/complejo_cerdanyola.png',
-                    ];
-                @endphp
-                
                 @foreach($complejos->take(3) as $complejo)
                     <div class="complex-card">
-                        <div class="complex-thumb" style="background-image:url('{{ $imagenes[$complejo->nombre] ?? '/assets/complejos/complejo_badia.png' }}')">
+                        <div class="complex-thumb" style="background-image:url('{{ $complejo->imagen ? asset($complejo->imagen) : '/assets/complejos/complejo_badia.png' }}')">
                             <h3 class="complex-overlay-title">{{ strtoupper($complejo->nombre) }}</h3>
                         </div>
                         <div class="complex-body">

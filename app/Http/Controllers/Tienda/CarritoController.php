@@ -25,6 +25,10 @@ class CarritoController extends Controller
         $carrito = session()->get('carrito', []);
 
         if (isset($carrito[$id])) {
+            // Verificar que no se exceda el stock
+            if ($carrito[$id]['cantidad'] >= $producto->stock) {
+                return redirect()->back()->with('error', "Stock máximo alcanzado para {$producto->nombre} ({$producto->stock} unidades)");
+            }
             $carrito[$id]['cantidad']++;
         } else {
             $carrito[$id] = [
@@ -53,10 +57,18 @@ class CarritoController extends Controller
 
     public function updateQuantity(Request $request, $id)
     {
+        $producto = Producto::findOrFail($id);
         $carrito = session()->get('carrito', []);
         
         if (isset($carrito[$id])) {
             $cantidad = max(1, intval($request->cantidad));
+            
+            // Verificar que no se exceda el stock disponible
+            if ($cantidad > $producto->stock) {
+                return redirect()->route('tienda.carrito')
+                    ->with('error', "Stock insuficiente para {$producto->nombre}. Solo quedan {$producto->stock} unidades");
+            }
+            
             $carrito[$id]['cantidad'] = $cantidad;
             session()->put('carrito', $carrito);
         }

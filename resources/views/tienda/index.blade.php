@@ -29,8 +29,8 @@
         
         body {
             font-family: 'Gopher', sans-serif;
-            background-color: #f5f5f5;
-            color: #111111;
+            background-color: #111111;
+            color: #ffffff;
         }
         
         .tienda-container {
@@ -46,23 +46,24 @@
         .tienda-title {
             font-size: 4rem;
             font-weight: 800;
-            color: #111111;
+            color: #C9FF00;
             margin-bottom: 12px;
             letter-spacing: -0.03em;
         }
         
         .tienda-subtitle {
             font-size: 1.1rem;
-            color: #666666;
+            color: #cccccc;
             font-weight: 500;
         }
         
         .categories-section {
-            background-color: #ffffff;
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
             border-radius: 16px;
             padding: 32px;
             margin-bottom: 40px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
         }
         
         .categories-grid {
@@ -77,20 +78,22 @@
             transition: all 0.3s;
             padding: 16px;
             border-radius: 12px;
-            background-color: #fafafa;
+            background-color: #2a2a2a;
+            border: 1px solid #3a3a3a;
         }
         
         .category-item:hover {
-            background-color: #111111;
+            background-color: #C9FF00;
+            border-color: #C9FF00;
             transform: translateY(-4px);
         }
         
         .category-item:hover .category-icon {
-            filter: brightness(0) saturate(100%) invert(88%) sepia(89%) saturate(1352%) hue-rotate(13deg) brightness(104%) contrast(104%);
+            filter: brightness(0);
         }
         
         .category-item:hover .category-name {
-            color: #C9FF00;
+            color: #000000;
         }
         
         .category-icon {
@@ -107,7 +110,7 @@
         .category-name {
             font-size: 1rem;
             font-weight: 700;
-            color: #111111;
+            color: #ffffff;
             transition: all 0.3s;
         }
         
@@ -142,8 +145,51 @@
         
         .results-count {
             font-size: 1.1rem;
-            color: #666666;
+            color: #999999;
             font-weight: 600;
+        }
+        
+        /* Botón del carrito flotante */
+        .cart-button {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 64px;
+            height: 64px;
+            background-color: #C9FF00;
+            color: #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(201, 255, 0, 0.3);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .cart-button:hover {
+            transform: scale(1.1) translateY(-4px);
+            box-shadow: 0 8px 20px rgba(201, 255, 0, 0.5);
+            background-color: #ffffff;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background-color: #ff0000;
+            color: #ffffff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            border: 2px solid #111111;
         }
         
         .products-section {
@@ -178,17 +224,19 @@
         }
         
         .product-card {
-            background-color: #ffffff;
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
             border-radius: 12px;
             overflow: hidden;
             transition: all 0.3s;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
             position: relative;
         }
         
         .product-card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 12px 24px rgba(201, 255, 0, 0.1);
+            border-color: #C9FF00;
         }
         
         .product-badge {
@@ -214,7 +262,7 @@
             width: 100%;
             height: 350px;
             object-fit: cover;
-            background-color: #f5f5f5;
+            background-color: #2a2a2a;
         }
         
         .product-info {
@@ -222,7 +270,7 @@
         }
         
         .product-category {
-            color: #999999;
+            color: #C9FF00;
             font-size: 0.85rem;
             font-weight: 700;
             text-transform: uppercase;
@@ -233,14 +281,14 @@
         .product-name {
             font-size: 1.2rem;
             font-weight: 700;
-            color: #111111;
+            color: #ffffff;
             margin-bottom: 12px;
             line-height: 1.3;
             min-height: 3rem;
         }
         
         .product-description {
-            color: #666666;
+            color: #999999;
             font-size: 0.95rem;
             margin-bottom: 16px;
             line-height: 1.5;
@@ -253,7 +301,7 @@
         .product-price {
             font-size: 1.8rem;
             font-weight: 800;
-            color: #111111;
+            color: #C9FF00;
             margin-bottom: 16px;
         }
         
@@ -265,8 +313,8 @@
         .btn-view {
             flex: 1;
             background-color: transparent;
-            color: #111111;
-            border: 2px solid #111111;
+            color: #C9FF00;
+            border: 2px solid #C9FF00;
             padding: 12px 20px;
             border-radius: 8px;
             font-weight: 700;
@@ -279,14 +327,14 @@
         }
         
         .btn-view:hover {
-            background-color: #111111;
-            color: #C9FF00;
+            background-color: #C9FF00;
+            color: #000000;
         }
         
         .btn-add {
             flex: 1;
             background-color: #C9FF00;
-            color: #111111;
+            color: #000000;
             border: 2px solid #C9FF00;
             padding: 12px 20px;
             border-radius: 8px;
@@ -300,9 +348,9 @@
         }
         
         .btn-add:hover {
-            background-color: #111111;
+            background-color: #000000;
             color: #C9FF00;
-            border-color: #111111;
+            border-color: #C9FF00;
         }
         
         .btn-catalog {
@@ -350,18 +398,19 @@
         .empty-state {
             text-align: center;
             padding: 60px 20px;
-            background-color: #ffffff;
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
             border-radius: 12px;
         }
         
         .empty-icon {
             font-size: 4rem;
-            color: #cccccc;
+            color: #666666;
             margin-bottom: 20px;
         }
         
         .empty-text {
-            color: #666666;
+            color: #999999;
             font-size: 1.1rem;
         }
         
@@ -416,11 +465,22 @@
                     <a href="{{ route('tienda.productos', ['categoria' => $categoria->id]) }}" class="category-item">
                         <div class="category-icon">
                             @if($categoria->nombre == 'Palas')
-                                🏸
-                            @elseif($categoria->nombre == 'Ropa')
-                                👕
-                            @elseif($categoria->nombre == 'Accesorios')
-                                🎒
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="18" rx="1"></rect>
+                                    <rect x="14" y="3" width="7" height="18" rx="1"></rect>
+                                    <line x1="10" y1="8" x2="14" y2="8"></line>
+                                    <line x1="10" y1="16" x2="14" y2="16"></line>
+                                </svg>
+                            @elseif($categoria->nombre === 'Ropa')
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"></path>
+                                </svg>
+                            @elseif($categoria->nombre === 'Accesorios')
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 7h-7c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h7l2.4-5L20 7z"></path>
+                                    <path d="M5 7h8v8H5a1 1 0 01-1-1V8a1 1 0 011-1z"></path>
+                                    <path d="M11 21H6a2 2 0 01-2-2v-2h9"></path>
+                                </svg>
                             @else
                                 🎾
                             @endif
@@ -457,7 +517,7 @@
                         <div class="product-card">
                             <span class="product-badge">Destacado</span>
                             
-                            <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=600&h=600&fit=crop" 
+                            <img src="{{ $producto->imagen ? asset($producto->imagen) : 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=600&h=600&fit=crop' }}" 
                                  class="product-image" 
                                  alt="{{ $producto->nombre }}">
                             
@@ -493,7 +553,7 @@
                         <div class="product-card">
                             <span class="product-badge new">Nuevo</span>
                             
-                            <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=600&h=600&fit=crop" 
+                            <img src="{{ $producto->imagen ? asset($producto->imagen) : 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=600&h=600&fit=crop' }}" 
                                  class="product-image" 
                                  alt="{{ $producto->nombre }}">
                             
@@ -523,6 +583,18 @@
             <a href="{{ route('tienda.productos') }}" class="btn-catalog">Ver Catálogo Completo</a>
         </div>
     </div>
+
+    <!-- Botón del carrito flotante -->
+    <a href="{{ route('tienda.carrito') }}" class="cart-button">
+        🛒
+        @php
+            $carrito = session()->get('carrito', []);
+            $totalItems = array_sum(array_column($carrito, 'cantidad'));
+        @endphp
+        @if($totalItems > 0)
+            <span class="cart-badge">{{ $totalItems }}</span>
+        @endif
+    </a>
 
     <x-footer />
 </body>

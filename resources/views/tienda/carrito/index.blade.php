@@ -1,81 +1,518 @@
-@extends('layouts.app')
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Badia Padel Tour</title>
+    <link rel="icon" href="/favicon.png">
+    
+    <!-- Fonts Gopher -->
+    <style>
+        @font-face {
+            font-family: 'Gopher';
+            src: url('/fonts/Gopher/Gopher-Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Gopher';
+            src: url('/fonts/Gopher/Gopher-Bold.ttf') format('truetype');
+            font-weight: bold;
+            font-style: normal;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Gopher', sans-serif;
+            background-color: #111111;
+            color: #ffffff;
+        }
+        
+        .cart-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+        
+        .cart-header {
+            margin-bottom: 40px;
+        }
+        
+        .cart-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #C9FF00;
+            margin-bottom: 8px;
+        }
+        
+        .cart-subtitle {
+            color: #999999;
+            font-size: 1rem;
+        }
+        
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+        }
+        
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .cart-item {
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 24px;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .cart-item:hover {
+            border-color: #C9FF00;
+            box-shadow: 0 4px 12px rgba(201, 255, 0, 0.1);
+        }
+        
+        .item-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #2a2a2a;
+        }
+        
+        .item-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .item-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+        
+        .item-category {
+            color: #C9FF00;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .item-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #C9FF00;
+            margin-top: 8px;
+        }
+        
+        .item-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: flex-end;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background-color: #2a2a2a;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+        
+        .quantity-btn {
+            background-color: transparent;
+            color: #C9FF00;
+            border: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 4px 12px;
+            transition: all 0.2s;
+        }
+        
+        .quantity-btn:hover {
+            color: #ffffff;
+            transform: scale(1.2);
+        }
+        
+        .quantity-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        .item-subtotal {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        
+        .btn-remove {
+            background-color: transparent;
+            color: #ff4444;
+            border: 2px solid #ff4444;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+        
+        .btn-remove:hover {
+            background-color: #ff4444;
+            color: #ffffff;
+        }
+        
+        .cart-summary {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .summary-card {
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 32px;
+        }
+        
+        .summary-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #C9FF00;
+            margin-bottom: 24px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        
+        .summary-row:last-child {
+            border-bottom: none;
+            padding-top: 24px;
+            margin-top: 8px;
+        }
+        
+        .summary-label {
+            color: #999999;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .summary-value {
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        
+        .summary-total {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #C9FF00;
+        }
+        
+        .btn-checkout {
+            width: 100%;
+            background-color: #C9FF00;
+            color: #000000;
+            border: none;
+            padding: 18px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+        
+        .btn-checkout:hover {
+            background-color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(201, 255, 0, 0.2);
+        }
+        
+        .btn-continue {
+            width: 100%;
+            background-color: transparent;
+            color: #C9FF00;
+            border: 2px solid #C9FF00;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+        
+        .btn-continue:hover {
+            background-color: #C9FF00;
+            color: #000000;
+        }
+        
+        .btn-clear {
+            width: 100%;
+            background-color: transparent;
+            color: #ff4444;
+            border: 2px solid #ff4444;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+        
+        .btn-clear:hover {
+            background-color: #ff4444;
+            color: #ffffff;
+        }
+        
+        .empty-cart {
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            padding: 80px 40px;
+            text-align: center;
+        }
+        
+        .empty-icon {
+            font-size: 5rem;
+            color: #666666;
+            margin-bottom: 24px;
+        }
+        
+        .empty-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+        
+        .empty-text {
+            color: #999999;
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+        }
+        
+        .auth-notice {
+            background-color: #2a2a2a;
+            border: 1px solid #C9FF00;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        
+        .auth-notice p {
+            color: #cccccc;
+            margin-bottom: 12px;
+        }
+        
+        .auth-notice a {
+            color: #C9FF00;
+            text-decoration: underline;
+            font-weight: 700;
+        }
+        
+        @media (max-width: 1024px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-summary {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .cart-title {
+                font-size: 2rem;
+            }
+            
+            .cart-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .item-image {
+                margin: 0 auto;
+            }
+            
+            .item-actions {
+                align-items: center;
+            }
+        }
+    </style>
+    
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body>
+    <x-header />
 
-@section('content')
-<div class="container py-5">
-    <h1 class="mb-4">Mi Carrito</h1>
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1 class="cart-title">🛒 Mi Carrito</h1>
+            <p class="cart-subtitle">
+                @if(!empty($carrito))
+                    {{ count($carrito) }} {{ count($carrito) == 1 ? 'producto' : 'productos' }} en tu carrito
+                @else
+                    Tu carrito está vacío
+                @endif
+            </p>
+        </div>
 
-    @if (!empty($carrito))
-        <div class="row">
-            <div class="col-md-8">
-                <div class="table-responsive">
-                    <table class="table">
-                        <thead>
-                            <tr>
-                                <th>Producto</th>
-                                <th>Precio</th>
-                                <th>Cantidad</th>
-                                <th>Subtotal</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @php $total = 0; @endphp
-                            @foreach ($carrito as $id => $item)
-                                @php 
-                                    $subtotal = $item['precio'] * $item['cantidad'];
-                                    $total += $subtotal;
-                                @endphp
-                                <tr>
-                                    <td>{{ $item['nombre'] }}</td>
-                                    <td>{{ number_format($item['precio'], 2) }} €</td>
-                                    <td>{{ $item['cantidad'] }}</td>
-                                    <td>{{ number_format($subtotal, 2) }} €</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                                <th colspan="3" class="text-end">Total:</th>
-                                <th>{{ number_format($total, 2) }} €</th>
-                            </tr>
-                        </tfoot>
-                    </table>
+        @if(!empty($carrito))
+            <div class="cart-layout">
+                <!-- Lista de Productos -->
+                <div class="cart-items">
+                    @php $total = 0; @endphp
+                    @foreach($carrito as $id => $item)
+                        @php 
+                            $subtotal = $item['precio'] * $item['cantidad'];
+                            $total += $subtotal;
+                        @endphp
+                        <div class="cart-item">
+                            <img src="{{ $item['imagen'] ?? 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=200&h=200&fit=crop' }}" 
+                                 class="item-image" 
+                                 alt="{{ $item['nombre'] }}">
+                            
+                            <div class="item-details">
+                                <span class="item-category">Producto</span>
+                                <h3 class="item-name">{{ $item['nombre'] }}</h3>
+                                <p class="item-price">{{ number_format($item['precio'], 2) }} € / ud</p>
+                            </div>
+                            
+                            <div class="item-actions">
+                                <div class="quantity-controls">
+                                    <form method="POST" action="{{ route('tienda.carrito.update', $id) }}" style="display: inline;">
+                                        @csrf
+                                        <input type="hidden" name="cantidad" value="{{ max(1, $item['cantidad'] - 1) }}">
+                                        <button type="submit" class="quantity-btn">−</button>
+                                    </form>
+                                    
+                                    <span class="quantity-value">{{ $item['cantidad'] }}</span>
+                                    
+                                    <form method="POST" action="{{ route('tienda.carrito.update', $id) }}" style="display: inline;">
+                                        @csrf
+                                        <input type="hidden" name="cantidad" value="{{ $item['cantidad'] + 1 }}">
+                                        <button type="submit" class="quantity-btn">+</button>
+                                    </form>
+                                </div>
+                                
+                                <div class="item-subtotal">{{ number_format($subtotal, 2) }} €</div>
+                                
+                                <form method="POST" action="{{ route('tienda.carrito.remove', $id) }}">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn-remove">Eliminar</button>
+                                </form>
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">Resumen del Pedido</h5>
-                        <hr>
-                        <p class="d-flex justify-content-between">
-                            <span>Subtotal:</span>
-                            <strong>{{ number_format($total, 2) }} €</strong>
-                        </p>
-                        <hr>
+
+                <!-- Resumen del Pedido -->
+                <aside class="cart-summary">
+                    <div class="summary-card">
+                        <h2 class="summary-title">Resumen del Pedido</h2>
+                        
+                        <div class="summary-row">
+                            <span class="summary-label">Subtotal ({{ count($carrito) }} productos)</span>
+                            <span class="summary-value">{{ number_format($total, 2) }} €</span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span class="summary-label">Envío</span>
+                            <span class="summary-value">
+                                @if($total >= 50)
+                                    Gratis
+                                @else
+                                    5,95 €
+                                @endif
+                            </span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span class="summary-label">Total</span>
+                            <span class="summary-total">{{ number_format($total >= 50 ? $total : $total + 5.95, 2) }} €</span>
+                        </div>
+                        
                         @auth
-                            <form method="POST" action="{{ route('tienda.pedido.store') }}">
-                                @csrf
-                                <button type="submit" class="btn btn-primary w-100 mb-2">Realizar Pedido</button>
-                            </form>
-                        @else
-                            <a href="{{ route('login') }}" class="btn btn-primary w-100 mb-2">
-                                <i class="bi bi-person-fill me-2"></i>Iniciar Sesión para Comprar
+                            <a href="{{ route('tienda.checkout') }}" class="btn-checkout">
+                                Proceder al Pago
                             </a>
-                            <p class="text-muted small text-center mb-2">
-                                ¿No tienes cuenta? <a href="{{ route('register') }}">Regístrate aquí</a>
-                            </p>
+                        @else
+                            <div class="auth-notice">
+                                <p>Inicia sesión para finalizar tu compra</p>
+                                <a href="{{ route('login') }}">Iniciar Sesión</a> o 
+                                <a href="{{ route('register') }}">Registrarse</a>
+                            </div>
+                            <a href="{{ route('login') }}" class="btn-checkout">
+                                Iniciar Sesión
+                            </a>
                         @endauth
-                        <a href="{{ route('tienda.carrito.clear') }}" class="btn btn-outline-danger w-100 mb-2">Vaciar Carrito</a>
-                        <a href="{{ route('tienda.productos') }}" class="btn btn-outline-secondary w-100">Seguir Comprando</a>
+                        
+                        <a href="{{ route('tienda.productos') }}" class="btn-continue">
+                            ← Seguir Comprando
+                        </a>
+                        
+                        <a href="{{ route('tienda.carrito.clear') }}" class="btn-clear">
+                            Vaciar Carrito
+                        </a>
                     </div>
-                </div>
+                </aside>
             </div>
-        </div>
-    @else
-        <div class="alert alert-info">
-            <h4>Tu carrito está vacío</h4>
-            <p>Añade productos desde nuestra tienda</p>
-            <a href="{{ route('tienda.productos') }}" class="btn btn-primary">Ir a la Tienda</a>
-        </div>
-    @endif
-</div>
-@endsection
+        @else
+            <div class="empty-cart">
+                <div class="empty-icon">🛒</div>
+                <h2 class="empty-title">Tu carrito está vacío</h2>
+                <p class="empty-text">Descubre nuestros productos y añade algo especial a tu carrito</p>
+                <a href="{{ route('tienda.productos') }}" class="btn-checkout" style="max-width: 400px; margin: 0 auto;">
+                    Explorar Productos
+                </a>
+            </div>
+        @endif
+    </div>
+
+    <x-footer />
+</body>
+</html>

@@ -131,6 +131,11 @@ Route::prefix('tienda')->group(function () {
 
     Route::get('/carrito/clear', [CarritoController::class, 'clear'])
         ->name('tienda.carrito.clear');
+
+    // Checkout (página estética, no funcional)
+    Route::get('/checkout', function () {
+        return view('tienda.checkout');
+    })->name('tienda.checkout');
 });
 
 /*

@@ -395,19 +395,34 @@
         .pagination {
             display: flex;
             justify-content: center;
-            gap: 8px;
-            margin-top: 40px;
+            align-items: center;
+            gap: 4px;
+            margin-top: 60px;
+            padding: 20px 0;
+        }
+        
+        .pagination-info {
+            color: #999999;
+            font-size: 0.9rem;
+            margin-right: 20px;
+            font-weight: 600;
         }
         
         .pagination a,
         .pagination span {
-            padding: 10px 16px;
+            min-width: 44px;
+            height: 44px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             background-color: #1a1a1a;
             color: #ffffff;
             border: 1px solid #2a2a2a;
-            border-radius: 8px;
+            border-radius: 6px;
             text-decoration: none;
             font-weight: 600;
+            font-size: 0.95rem;
             transition: all 0.2s;
         }
         
@@ -415,9 +430,39 @@
             background-color: #C9FF00;
             color: #000000;
             border-color: #C9FF00;
+            transform: translateY(-2px);
         }
         
-        .pagination .active {
+        .pagination .active span {
+            background-color: #C9FF00;
+            color: #000000;
+            border-color: #C9FF00;
+        }
+        
+        .pagination .disabled span {
+            background-color: #1a1a1a;
+            color: #666666;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        
+        .pagination-nav {
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            color: #C9FF00;
+            min-width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+        }
+        
+        .pagination-nav:hover {
             background-color: #C9FF00;
             color: #000000;
             border-color: #C9FF00;
@@ -551,7 +596,7 @@
                     @endif
 
                     @if($producto->imagen)
-                        <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=400&h=400&fit=crop" 
+                        <img src="{{ asset($producto->imagen) }}" 
                              class="product-image" 
                              alt="{{ $producto->nombre }}">
                     @else

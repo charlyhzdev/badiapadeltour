@@ -98,6 +98,56 @@
             aspect-ratio: 1 / 1;
         }
         
+        .gallery-main {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .gallery-thumbnails {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            padding: 16px 0;
+            margin-top: 16px;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #2a2a2a;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s;
+            background-color: #1a1a1a;
+        }
+        
+        .thumbnail:hover {
+            border-color: #C9FF00;
+            transform: scale(1.05);
+        }
+        
+        .thumbnail.active {
+            border-color: #C9FF00;
+            box-shadow: 0 0 0 2px rgba(201, 255, 0, 0.2);
+        }
+        
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
         .product-image {
             width: 100%;
             height: 100%;
@@ -470,16 +520,36 @@
                         </div>
                     @endif
                     
-                    @if($producto->imagen)
-                        <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=800&h=800&fit=crop" 
-                             class="product-image" 
-                             alt="{{ $producto->nombre }}">
+                    @if($producto->imagenes && count($producto->imagenes) > 0)
+                        <!-- Galería de imágenes -->
+                        <div class="gallery-main" id="galleryMain">
+                            <img src="{{ asset($producto->imagenes[0]) }}" 
+                                 alt="{{ $producto->nombre }}"
+                                 id="mainImage">
+                        </div>
+                    @elseif($producto->imagen)
+                        <div class="gallery-main">
+                            <img src="{{ asset($producto->imagen) }}" 
+                                 class="product-image" 
+                                 alt="{{ $producto->nombre }}">
+                        </div>
                     @else
                         <div class="product-image-placeholder">
                             📦
                         </div>
                     @endif
                 </div>
+                
+                @if($producto->imagenes && count($producto->imagenes) > 1)
+                    <div class="gallery-thumbnails">
+                        @foreach($producto->imagenes as $index => $imagen)
+                            <div class="thumbnail {{ $index === 0 ? 'active' : '' }}" 
+                                 onclick="changeImage('{{ asset($imagen) }}', this)">
+                                <img src="{{ asset($imagen) }}" alt="{{ $producto->nombre }}">
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
             </div>
 
             <!-- Información del Producto -->
@@ -554,7 +624,7 @@
                 <div class="related-grid">
                     @foreach($relacionados as $rel)
                         <div class="related-card">
-                            <img src="https://images.unsplash.com/photo-1622163642998-1ea32b0bbc67?w=400&h=400&fit=crop" 
+                            <img src="{{ $rel->imagen ?? 'https://images.unsplash.com/photo-1622163642998-1ea32b0bbc67?w=400&h=400&fit=crop' }}" 
                                  class="related-image" 
                                  alt="{{ $rel->nombre }}">
                             
@@ -569,6 +639,19 @@
             </div>
         @endif
     </div>
+
+    <script>
+        function changeImage(src, element) {
+            // Cambiar imagen principal
+            document.getElementById('mainImage').src = src;
+            
+            // Actualizar clases de thumbnails
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+    </script>
 
     <x-footer />
 </body>
