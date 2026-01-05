@@ -15,6 +15,7 @@ class Producto extends Model
         'precio',
         'stock',
         'imagen',
+        'imagenes',
         'destacado',
         'novedad',
         'orden'
@@ -24,6 +25,7 @@ class Producto extends Model
         'destacado' => 'boolean',
         'novedad' => 'boolean',
         'precio' => 'decimal:2',
+        'imagenes' => 'array',
     ];
 
     /**
