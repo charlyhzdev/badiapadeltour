@@ -69,25 +69,42 @@ class ProductoResource extends Resource
                             ->image()
                             ->disk('public_assets')
                             ->directory(function ($get, $record) {
-                                $productoId = $record?->id ?? 'temp';
-                                return "productos/{$productoId}";
+                                if ($record && $record->id) {
+                                    return "productos/{$record->id}";
+                                }
+                                // Usar el nombre del producto para crear carpeta temporal
+                                $nombre = $get('nombre');
+                                if ($nombre) {
+                                    $nombreLimpio = iconv('UTF-8', 'ASCII//TRANSLIT', $nombre);
+                                    $nombreLimpio = preg_replace('/[^a-zA-Z0-9]/', '', $nombreLimpio);
+                                    return "productos/new_{$nombreLimpio}_" . time();
+                                }
+                                return "productos/new_" . time();
                             })
                             ->dehydrateStateUsing(function ($state) {
-                                if (is_array($state)) {
-                                    $first = array_values($state)[0] ?? null;
-                                    if (is_array($first)) {
-                                        $first = array_values($first)[0] ?? null;
-                                    }
-                                    $state = $first;
-                                }
-
-                                if (!is_string($state) || $state === '') {
+                                // Si el estado es null o vacío, retornar null
+                                if (empty($state)) {
                                     return null;
                                 }
 
-                                return str_starts_with($state, 'assets/')
-                                    ? $state
-                                    : 'assets/' . ltrim($state, '/');
+                                // Si ya es una cadena válida, procesarla
+                                if (is_string($state)) {
+                                    return str_starts_with($state, 'assets/')
+                                        ? $state
+                                        : 'assets/' . ltrim($state, '/');
+                                }
+
+                                // Si es un array, tomar el primer elemento
+                                if (is_array($state)) {
+                                    $first = reset($state);
+                                    if (is_string($first)) {
+                                        return str_starts_with($first, 'assets/')
+                                            ? $first
+                                            : 'assets/' . ltrim($first, '/');
+                                    }
+                                }
+
+                                return null;
                             })
                             ->getUploadedFileNameForStorageUsing(function ($file, $get, $record) {
                                 $nombre = $get('nombre');
@@ -98,9 +115,8 @@ class ProductoResource extends Resource
                                 $nombreLimpio = iconv('UTF-8', 'ASCII//TRANSLIT', $nombre);
                                 $nombreLimpio = preg_replace('/[^a-zA-Z0-9]/', '', $nombreLimpio);
                                 $extension = $file->getClientOriginalExtension();
-                                return "{$nombreLimpio}.{$extension}";
+                                return "{$nombreLimpio}_principal.{$extension}";
                             })
-                            ->preserveFilenames()
                             ->imageEditor()
                             ->maxSize(5120),
                         
@@ -110,24 +126,32 @@ class ProductoResource extends Resource
                             ->multiple()
                             ->disk('public_assets')
                             ->directory(function ($get, $record) {
-                                $productoId = $record?->id ?? 'temp';
-                                return "productos/{$productoId}";
+                                if ($record && $record->id) {
+                                    return "productos/{$record->id}";
+                                }
+                                // Usar el nombre del producto para crear carpeta temporal
+                                $nombre = $get('nombre');
+                                if ($nombre) {
+                                    $nombreLimpio = iconv('UTF-8', 'ASCII//TRANSLIT', $nombre);
+                                    $nombreLimpio = preg_replace('/[^a-zA-Z0-9]/', '', $nombreLimpio);
+                                    return "productos/new_{$nombreLimpio}_" . time();
+                                }
+                                return "productos/new_" . time();
                             })
-                            ->dehydrateStateUsing(function ($state) {
-                                if (!$state) {
+                            ->dehydrateStateUsing(function ($state, $get, $record) {
+                                // Si el estado es null o vacío, retornar null
+                                if (empty($state)) {
                                     return null;
                                 }
 
-                                $paths = [];
-                                foreach ((array) $state as $item) {
-                                    if (is_array($item)) {
-                                        $first = array_values($item)[0] ?? null;
-                                        if (is_array($first)) {
-                                            $first = array_values($first)[0] ?? null;
-                                        }
-                                        $item = $first;
-                                    }
+                                // Asegurarse de que sea un array
+                                if (!is_array($state)) {
+                                    $state = [$state];
+                                }
 
+                                $paths = [];
+                                foreach ($state as $item) {
+                                    // Si es una cadena, procesarla directamente
                                     if (is_string($item) && $item !== '') {
                                         $paths[] = str_starts_with($item, 'assets/')
                                             ? $item
@@ -135,9 +159,11 @@ class ProductoResource extends Resource
                                     }
                                 }
 
-                                return $paths ?: null;
+                                return !empty($paths) ? $paths : null;
                             })
                             ->getUploadedFileNameForStorageUsing(function ($file, $get, $record) {
+                                static $counter = 1;
+                                
                                 $nombre = $get('nombre');
                                 if (!$nombre) {
                                     $nombre = 'Producto';
@@ -146,15 +172,12 @@ class ProductoResource extends Resource
                                 $nombreLimpio = iconv('UTF-8', 'ASCII//TRANSLIT', $nombre);
                                 $nombreLimpio = preg_replace('/[^a-zA-Z0-9]/', '', $nombreLimpio);
                                 
-                                // Obtener el número de imágenes existentes para el sufijo
-                                $imagenesExistentes = $get('imagenes') ?? [];
-                                $count = is_array($imagenesExistentes) ? count($imagenesExistentes) : 0;
-                                $sufijo = $count > 0 ? ($count + 1) : '';
-                                
                                 $extension = $file->getClientOriginalExtension();
-                                return "{$nombreLimpio}{$sufijo}.{$extension}";
+                                $filename = "{$nombreLimpio}_galeria_{$counter}.{$extension}";
+                                $counter++;
+                                
+                                return $filename;
                             })
-                            ->preserveFilenames()
                             ->imageEditor()
                             ->maxSize(5120)
                             ->maxFiles(5)

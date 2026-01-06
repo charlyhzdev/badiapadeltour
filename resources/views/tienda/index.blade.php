@@ -199,7 +199,7 @@
         .section-title {
             font-size: 2rem;
             font-weight: 700;
-            color: #111111;
+            color: #ffffff;
             margin-bottom: 24px;
             display: flex;
             align-items: center;
@@ -457,7 +457,12 @@
         <div class="categories-section">
             <div class="categories-grid">
                 <a href="{{ route('tienda.productos') }}" class="category-item">
-                    <div class="category-icon">🎾</div>
+                    <div class="category-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 2a10 10 0 0 0 0 20"></path>
+                        </svg>
+                    </div>
                     <div class="category-name">Todas</div>
                 </a>
                 
@@ -482,7 +487,10 @@
                                     <path d="M11 21H6a2 2 0 01-2-2v-2h9"></path>
                                 </svg>
                             @else
-                                🎾
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M12 2a10 10 0 0 0 0 20"></path>
+                                </svg>
                             @endif
                         </div>
                         <div class="category-name">{{ $categoria->nombre }}</div>
@@ -492,10 +500,7 @@
         </div>
 
         <!-- Filters Bar -->
-        <div class="filters-bar">
-            <button class="filters-button" onclick="window.location.href='{{ route('tienda.productos') }}'">
-                ⚙️ Ver filtros y ordenar
-            </button>
+        <div class="filters-bar" style="justify-content: flex-end;">
             <span class="results-count">
                 @php
                     $totalProductos = $destacados->count() + $novedades->count();
@@ -586,7 +591,11 @@
 
     <!-- Botón del carrito flotante -->
     <a href="{{ route('tienda.carrito') }}" class="cart-button">
-        🛒
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
         @php
             $carrito = session()->get('carrito', []);
             $totalItems = array_sum(array_column($carrito, 'cantidad'));

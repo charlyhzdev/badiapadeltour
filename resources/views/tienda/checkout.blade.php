@@ -363,6 +363,32 @@
             transform: translateY(-2px);
             box-shadow: 0 8px 16px rgba(201, 255, 0, 0.3);
         }
+
+        .btn-back-cart {
+            width: 100%;
+            background-color: transparent;
+            color: #C9FF00;
+            border: 2px solid #C9FF00;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-bottom: 16px;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-back-cart:hover {
+            background-color: #C9FF00;
+            color: #000000;
+            transform: translateY(-2px);
+        }
         
         .security-note {
             background-color: #2a2a2a;
@@ -659,6 +685,13 @@
                             <span class="total-label">Total</span>
                             <span class="total-amount">{{ number_format($total >= 50 ? $total : $total + 5.95, 2) }} €</span>
                         </div>
+                        
+                        <a href="{{ route('tienda.carrito') }}" class="btn-back-cart">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                            Editar Carrito
+                        </a>
                         
                         <button type="submit" class="btn-place-order">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 8px;">

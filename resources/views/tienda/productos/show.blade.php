@@ -32,6 +32,11 @@
             background-color: #111111;
             color: #ffffff;
         }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
         
         .product-container {
             max-width: 1400px;
@@ -460,6 +465,49 @@
             }
         }
         
+        /* Botón del carrito flotante */
+        .cart-button {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 64px;
+            height: 64px;
+            background-color: #C9FF00;
+            color: #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(201, 255, 0, 0.3);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+        
+        .cart-button:hover {
+            transform: scale(1.1) translateY(-4px);
+            box-shadow: 0 8px 20px rgba(201, 255, 0, 0.5);
+            background-color: #ffffff;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background-color: #ff0000;
+            color: #ffffff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            border: 2px solid #111111;
+        }
+
         @media (max-width: 768px) {
             .product-title {
                 font-size: 1.8rem;
@@ -475,6 +523,14 @@
             
             .related-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .cart-button {
+                bottom: 24px;
+                right: 24px;
+                width: 56px;
+                height: 56px;
+                font-size: 1.5rem;
             }
         }
     </style>
@@ -535,7 +591,11 @@
                         </div>
                     @else
                         <div class="product-image-placeholder">
-                            📦
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#666666" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
                         </div>
                     @endif
                 </div>
@@ -585,31 +645,63 @@
                 <!-- Acciones -->
                 <div class="product-actions">
                     @if($producto->stock > 0)
-                        <a href="{{ route('tienda.carrito.add', $producto->id) }}" class="btn-add-cart">
-                            🛒 Añadir al Carrito
-                        </a>
+                        <button onclick="addToCart({{ $producto->id }}, '{{ $producto->nombre }}', {{ $producto->precio }}, '{{ $producto->imagen ?? '' }}')" class="btn-add-cart" id="btnAddCart">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle;">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            Añadir al Carrito
+                        </button>
                     @else
                         <button class="btn-add-cart" disabled>Sin Stock</button>
                     @endif
-                    <a href="{{ route('tienda.productos') }}" class="btn-back">← Volver</a>
+                    <a href="{{ route('tienda.productos') }}" class="btn-back">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 4px;">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        Volver
+                    </a>
                 </div>
 
                 <!-- Características / Beneficios -->
                 <div class="product-features">
                     <div class="feature-item">
-                        <span class="feature-icon">🚚</span>
+                        <span class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9FF00" stroke-width="2">
+                                <rect x="1" y="3" width="15" height="13"></rect>
+                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                            </svg>
+                        </span>
                         <span class="feature-text">Envío gratuito en pedidos superiores a 50€</span>
                     </div>
                     <div class="feature-item">
-                        <span class="feature-icon">🛡️</span>
+                        <span class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9FF00" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </span>
                         <span class="feature-text">Garantía oficial de fabricante</span>
                     </div>
                     <div class="feature-item">
-                        <span class="feature-icon">🔄</span>
+                        <span class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9FF00" stroke-width="2">
+                                <polyline points="23 4 23 10 17 10"></polyline>
+                                <polyline points="1 20 1 14 7 14"></polyline>
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                            </svg>
+                        </span>
                         <span class="feature-text">Devoluciones en 30 días sin compromiso</span>
                     </div>
                     <div class="feature-item">
-                        <span class="feature-icon">💳</span>
+                        <span class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9FF00" stroke-width="2">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                <line x1="1" y1="10" x2="23" y2="10"></line>
+                            </svg>
+                        </span>
                         <span class="feature-text">Pago seguro con encriptación SSL</span>
                     </div>
                 </div>
@@ -640,6 +732,22 @@
         @endif
     </div>
 
+    <!-- Botón del carrito flotante -->
+    <a href="{{ route('tienda.carrito') }}" class="cart-button">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        @php
+            $carrito = session()->get('carrito', []);
+            $totalItems = array_sum(array_column($carrito, 'cantidad'));
+        @endphp
+        @if($totalItems > 0)
+            <span class="cart-badge">{{ $totalItems }}</span>
+        @endif
+    </a>
+
     <script>
         function changeImage(src, element) {
             // Cambiar imagen principal
@@ -650,6 +758,53 @@
                 thumb.classList.remove('active');
             });
             element.classList.add('active');
+        }
+
+        function addToCart(productId, productName, productPrice, productImage) {
+            const btn = document.getElementById('btnAddCart');
+            btn.disabled = true;
+            btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; animation: spin 1s linear infinite;"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg> Añadiendo...';
+
+            // Hacer la petición para añadir al carrito
+            fetch(`/tienda/carrito/add/${productId}`, {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    // Actualizar el badge del carrito
+                    const cartBadge = document.querySelector('.cart-badge');
+                    if (cartBadge) {
+                        const currentCount = parseInt(cartBadge.textContent) || 0;
+                        cartBadge.textContent = currentCount + 1;
+                    } else {
+                        // Crear el badge si no existe
+                        const cartButton = document.querySelector('.cart-button');
+                        const badge = document.createElement('span');
+                        badge.className = 'cart-badge';
+                        badge.textContent = '1';
+                        cartButton.appendChild(badge);
+                    }
+                    
+                    btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle;"><polyline points="20 6 9 17 4 12"></polyline></svg> Añadido';
+                    setTimeout(() => {
+                        btn.disabled = false;
+                        btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle;"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg> Añadir al Carrito';
+                    }, 2000);
+                } else {
+                    alert('Error al añadir el producto al carrito');
+                    btn.disabled = false;
+                    btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle;"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg> Añadir al Carrito';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error al añadir el producto al carrito');
+                btn.disabled = false;
+                btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle;"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg> Añadir al Carrito';
+            });
         }
     </script>
 
