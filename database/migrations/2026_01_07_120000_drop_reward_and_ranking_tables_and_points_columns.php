@@ -12,6 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         // Quitar columnas de puntos en tablas existentes
+        if (Schema::hasColumn('users', 'puntos')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->dropColumn('puntos');
+            });
+        }
+
         if (Schema::hasColumn('tournaments', 'premio_puntos')) {
             Schema::table('tournaments', function (Blueprint $table) {
                 $table->dropColumn('premio_puntos');
@@ -60,6 +66,12 @@ return new class extends Migration
         }
 
         // Restaurar columnas de puntos si fueran necesarias
+        if (!Schema::hasColumn('users', 'puntos')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->decimal('puntos', 10, 2)->default(0)->after('role');
+            });
+        }
+
         if (!Schema::hasColumn('tournaments', 'premio_puntos')) {
             Schema::table('tournaments', function (Blueprint $table) {
                 $table->decimal('premio_puntos', 8, 2)->default(100)->after('participantes_actuales');

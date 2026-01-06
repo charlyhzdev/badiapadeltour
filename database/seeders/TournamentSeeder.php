@@ -5,8 +5,6 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use App\Models\Tournament;
 use App\Models\TournamentParticipant;
-use App\Models\TournamentRanking;
-use App\Models\Reward;
 use App\Models\User;
 use App\Models\Complejo;
 use Carbon\Carbon;
@@ -37,7 +35,6 @@ class TournamentSeeder extends Seeder
                 'estado' => 'Finalizado',
                 'max_participantes' => 32,
                 'participantes_actuales' => 32,
-                'premio_puntos' => 150,
             ],
             [
                 'nombre' => 'Torneo Principiantes Otoño',
@@ -49,7 +46,6 @@ class TournamentSeeder extends Seeder
                 'estado' => 'Finalizado',
                 'max_participantes' => 24,
                 'participantes_actuales' => 20,
-                'premio_puntos' => 75,
             ],
             [
                 'nombre' => 'Gran Slam BPT Navidad',
@@ -61,7 +57,6 @@ class TournamentSeeder extends Seeder
                 'estado' => 'Finalizado',
                 'max_participantes' => 48,
                 'participantes_actuales' => 48,
-                'premio_puntos' => 200,
             ],
             [
                 'nombre' => 'Torneo Relámpago Intermedio',
@@ -73,7 +68,6 @@ class TournamentSeeder extends Seeder
                 'estado' => 'Finalizado',
                 'max_participantes' => 16,
                 'participantes_actuales' => 16,
-                'premio_puntos' => 100,
             ],
             [
                 'nombre' => 'Copa Año Nuevo 2026',
@@ -85,7 +79,6 @@ class TournamentSeeder extends Seeder
                 'estado' => 'Finalizado',
                 'max_participantes' => 32,
                 'participantes_actuales' => 28,
-                'premio_puntos' => 125,
             ],
         ];
 
@@ -106,7 +99,6 @@ class TournamentSeeder extends Seeder
                 'estado' => 'Abierto',
                 'max_participantes' => 32,
                 'participantes_actuales' => 12,
-                'premio_puntos' => 120,
             ],
             [
                 'nombre' => 'Copa BPT Primavera',
@@ -118,7 +110,6 @@ class TournamentSeeder extends Seeder
                 'estado' => 'Abierto',
                 'max_participantes' => 48,
                 'participantes_actuales' => 8,
-                'premio_puntos' => 180,
             ],
             [
                 'nombre' => 'Torneo Express Principiantes',
@@ -130,7 +121,6 @@ class TournamentSeeder extends Seeder
                 'estado' => 'Abierto',
                 'max_participantes' => 24,
                 'participantes_actuales' => 5,
-                'premio_puntos' => 80,
             ],
         ];
 
@@ -139,12 +129,7 @@ class TournamentSeeder extends Seeder
             $this->asignarParticipantes($torneo, $torneoData['participantes_actuales'], false);
         }
 
-        // Crear recompensas
-        $this->crearRecompensas();
-
         $this->command->info('✓ Torneos creados exitosamente');
-        $this->command->info('✓ Rankings actualizados');
-        $this->command->info('✓ Recompensas creadas');
     }
 
     /**
@@ -158,30 +143,12 @@ class TournamentSeeder extends Seeder
             ->get();
 
         foreach ($usuarios as $index => $usuario) {
-            $puntos = 0;
             $posicion = null;
             $estado = 'Inscrito';
 
             if ($finalizado) {
                 $posicion = $index + 1;
                 $estado = $posicion === 1 ? 'Ganador' : 'Eliminado';
-                
-                // Asignar puntos según posición
-                if ($posicion === 1) {
-                    $puntos = $torneo->premio_puntos;
-                } elseif ($posicion === 2) {
-                    $puntos = $torneo->premio_puntos * 0.75;
-                } elseif ($posicion === 3) {
-                    $puntos = $torneo->premio_puntos * 0.5;
-                } else {
-                    $puntos = 25; // Puntos por participación
-                }
-
-                // Actualizar puntos del usuario
-                $usuario->increment('puntos', $puntos);
-                
-                // Actualizar ranking
-                TournamentRanking::actualizarRanking($usuario->id, $puntos, $posicion === 1);
             } else {
                 $estado = 'Inscrito';
             }
@@ -190,81 +157,8 @@ class TournamentSeeder extends Seeder
                 'tournament_id' => $torneo->id,
                 'user_id' => $usuario->id,
                 'posicion' => $posicion,
-                'puntos_ganados' => $puntos,
                 'estado' => $estado,
             ]);
-        }
-
-        // Recalcular posiciones globales
-        if ($finalizado) {
-            TournamentRanking::recalcularPosiciones();
-        }
-    }
-
-    /**
-     * Crea recompensas de ejemplo
-     */
-    private function crearRecompensas()
-    {
-        $recompensas = [
-            [
-                'nombre' => 'Descuento 10% en Tienda',
-                'descripcion' => 'Cupón de 10% de descuento para usar en cualquier producto de la tienda BPT',
-                'costo_puntos' => 50,
-                'tipo' => 'Descuento',
-                'valor_descuento' => 10,
-                'stock' => 100,
-                'activo' => true,
-            ],
-            [
-                'nombre' => 'Descuento 25% en Tienda',
-                'descripcion' => 'Cupón de 25% de descuento para usar en cualquier producto de la tienda BPT',
-                'costo_puntos' => 150,
-                'tipo' => 'Descuento',
-                'valor_descuento' => 25,
-                'stock' => 50,
-                'activo' => true,
-            ],
-            [
-                'nombre' => 'Hora de Pista Gratis',
-                'descripcion' => 'Una hora de juego gratis en cualquier complejo BPT (válido de lunes a viernes)',
-                'costo_puntos' => 200,
-                'tipo' => 'Entrada Gratis',
-                'valor_descuento' => null,
-                'stock' => 30,
-                'activo' => true,
-            ],
-            [
-                'nombre' => 'Pack de 3 Pelotas',
-                'descripcion' => 'Pack de 3 pelotas de pádel profesionales marca BPT',
-                'costo_puntos' => 100,
-                'tipo' => 'Producto',
-                'valor_descuento' => null,
-                'stock' => 40,
-                'activo' => true,
-            ],
-            [
-                'nombre' => 'Camiseta Oficial BPT',
-                'descripcion' => 'Camiseta oficial del Badia Padel Tour - Edición Limitada',
-                'costo_puntos' => 300,
-                'tipo' => 'Producto',
-                'valor_descuento' => null,
-                'stock' => 20,
-                'activo' => true,
-            ],
-            [
-                'nombre' => 'Entrada Gratis a Torneo',
-                'descripcion' => 'Inscripción gratuita a cualquier torneo de nivel Intermedio o inferior',
-                'costo_puntos' => 250,
-                'tipo' => 'Entrada Gratis',
-                'valor_descuento' => null,
-                'stock' => 15,
-                'activo' => true,
-            ],
-        ];
-
-        foreach ($recompensas as $recompensa) {
-            Reward::create($recompensa);
         }
     }
 }
