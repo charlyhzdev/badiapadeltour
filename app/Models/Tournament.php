@@ -38,7 +38,7 @@ class Tournament extends Model
     public function usuarios()
     {
         return $this->belongsToMany(User::class, 'tournament_participants')
-            ->withPivot('posicion', 'puntos_ganados', 'estado')
+            ->withPivot('posicion', 'estado')
             ->withTimestamps();
     }
 

@@ -22,7 +22,6 @@ return new class extends Migration
             $table->enum('estado', ['Abierto', 'En Curso', 'Finalizado', 'Cancelado'])->default('Abierto');
             $table->integer('max_participantes')->default(32);
             $table->integer('participantes_actuales')->default(0);
-            $table->decimal('premio_puntos', 8, 2)->default(100);
             $table->string('imagen')->nullable();
             $table->timestamps();
         });

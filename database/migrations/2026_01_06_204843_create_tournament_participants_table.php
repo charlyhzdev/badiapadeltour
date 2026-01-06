@@ -16,7 +16,6 @@ return new class extends Migration
             $table->foreignId('tournament_id')->constrained('tournaments')->onDelete('cascade');
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->integer('posicion')->nullable();
-            $table->decimal('puntos_ganados', 8, 2)->default(0);
             $table->enum('estado', ['Inscrito', 'Confirmado', 'Eliminado', 'Ganador'])->default('Inscrito');
             $table->timestamps();
             
