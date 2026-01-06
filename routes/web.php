@@ -5,6 +5,7 @@ use App\Http\Controllers\Bpt\PageController;
 use App\Http\Controllers\Tienda\ProductoController;
 use App\Http\Controllers\Tienda\CarritoController;
 use App\Http\Controllers\Tienda\PedidoController;
+use App\Http\Controllers\Bpt\TournamentController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Response;
 
@@ -60,8 +61,28 @@ Route::get('/tienda', [PageController::class, 'tienda'])
     ->name('tienda.index');
 
 /*
-|--------------------------------------------------------------------------
-| RESERVAS (requiere autenticación)
+|--------------------------------------------------------------------------| TORNEOS
+--------------------------------------------------------------------------
+*/
+
+Route::prefix('torneos')->group(function () {
+    Route::get('/', [TournamentController::class, 'index'])->name('torneos.index');
+    Route::get('/ranking', [TournamentController::class, 'ranking'])->name('torneos.ranking');
+    Route::get('/recompensas', [TournamentController::class, 'recompensas'])->name('torneos.recompensas');
+    Route::post('/recompensas/{id}/canjear', [TournamentController::class, 'canjear'])
+        ->middleware('auth')
+        ->name('torneos.canjear');
+    Route::get('/mis-torneos', [TournamentController::class, 'misTorneos'])
+        ->middleware('auth')
+        ->name('torneos.mis-torneos');
+    Route::get('/{id}', [TournamentController::class, 'show'])->name('torneos.show');
+    Route::post('/{id}/inscribir', [TournamentController::class, 'inscribir'])
+        ->middleware('auth')
+        ->name('torneos.inscribir');
+});
+
+/*
+--------------------------------------------------------------------------| RESERVAS (requiere autenticación)
 |--------------------------------------------------------------------------
 */
 

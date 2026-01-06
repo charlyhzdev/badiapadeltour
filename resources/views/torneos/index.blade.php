@@ -83,24 +83,18 @@
             <div class="torneos-header">
                 <div>
                     <h1 class="torneos-title">Torneos<br>BPT</h1>
-                    <p class="torneos-subtitle">Compite, gana puntos y canjea recompensas exclusivas</p>
+                    <p class="torneos-subtitle">Compite en los mejores torneos de pádel de la zona</p>
                 </div>
             </div>
             
             <!-- Acciones rápidas -->
+            @auth
             <div class="quick-actions">
-                <a href="{{ route('torneos.ranking') }}" class="quick-action-btn">
-                    🏆 Ver Ranking
+                <a href="{{ route('torneos.mis-torneos') }}" class="quick-action-btn">
+                    📋 Mis Torneos
                 </a>
-                <a href="{{ route('torneos.recompensas') }}" class="quick-action-btn">
-                    🎁 Recompensas
-                </a>
-                @auth
-                    <a href="{{ route('torneos.mis-torneos') }}" class="quick-action-btn">
-                        📋 Mis Torneos
-                    </a>
-                @endauth
             </div>
+            @endauth
             
             <!-- Filtros -->
             <div class="filters-container">
@@ -163,7 +157,7 @@
                                 // Usar imagen de una pista del complejo si el torneo no tiene imagen
                                 $imagenUrl = $torneo->imagen 
                                     ? asset($torneo->imagen) 
-                                    : ($torneo->complejo->pistas->first()->imagen ?? asset('assets/default-tournament.jpg'));
+                                    : 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=600&h=400&fit=crop';
                             @endphp
                             
                             <div class="torneo-thumb" style="background-image: url('{{ $imagenUrl }}');"></div>
@@ -181,9 +175,6 @@
                                     </div>
                                     <div class="torneo-info-item">
                                         🎯 Nivel: <strong>{{ $torneo->nivel }}</strong>
-                                    </div>
-                                    <div class="torneo-info-item">
-                                        🏆 Premio: <strong>{{ $torneo->premio_puntos }} pts</strong>
                                     </div>
                                 </div>
                                 

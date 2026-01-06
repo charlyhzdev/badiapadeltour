@@ -67,7 +67,7 @@
                 @php
                     $imagenUrl = $torneo->imagen 
                         ? asset($torneo->imagen) 
-                        : ($torneo->complejo->pistas->first()->imagen ?? asset('assets/default-tournament.jpg'));
+                        : 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=1200&h=600&fit=crop';
                 @endphp
                 
                 <div class="torneo-hero-img" style="background-image: url('{{ $imagenUrl }}');">
@@ -108,10 +108,6 @@
                                 <span class="info-value">{{ $torneo->nivel }}</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">Premio en Puntos</span>
-                                <span class="info-value">{{ $torneo->premio_puntos }} pts</span>
-                            </div>
-                            <div class="info-item">
                                 <span class="info-label">Participantes</span>
                                 <span class="info-value">{{ $torneo->participantes_actuales }} / {{ $torneo->max_participantes }}</span>
                             </div>
@@ -141,9 +137,6 @@
                                             {{ $participante->posicion ?? '•' }}
                                         </div>
                                         <div class="participant-name">{{ $participante->user->name }}</div>
-                                        @if($participante->puntos_ganados > 0)
-                                            <div class="participant-points">+{{ $participante->puntos_ganados }} pts</div>
-                                        @endif
                                     </div>
                                 @endforeach
                             </div>
@@ -166,7 +159,7 @@
                                     @csrf
                                     <button type="submit" class="action-btn">Inscribirme Ahora</button>
                                 </form>
-                                <p class="action-info">¡Reserva tu lugar y compite por {{ $torneo->premio_puntos }} puntos!</p>
+                                <p class="action-info">¡Reserva tu lugar y compite!</p>
                             @else
                                 <button class="action-btn disabled" disabled>Inscripciones Cerradas</button>
                             @endif

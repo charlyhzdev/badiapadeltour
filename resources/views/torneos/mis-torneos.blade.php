@@ -63,14 +63,6 @@
             @if($ranking)
                 <div class="stats-grid">
                     <div class="stat-card">
-                        <p class="stat-label">Posición Global</p>
-                        <p class="stat-value">#{{ $ranking->posicion_global ?? '-' }}</p>
-                    </div>
-                    <div class="stat-card">
-                        <p class="stat-label">Puntos Totales</p>
-                        <p class="stat-value">{{ number_format($ranking->puntos_totales, 0) }}</p>
-                    </div>
-                    <div class="stat-card">
                         <p class="stat-label">Torneos Jugados</p>
                         <p class="stat-value">{{ $ranking->torneos_jugados }}</p>
                     </div>
@@ -100,9 +92,6 @@
                             <p class="torneo-meta">
                                 📍 {{ $participacion->tournament->complejo->nombre }} • 
                                 📅 {{ $participacion->tournament->fecha_inicio->format('d/m/Y') }}
-                                @if($participacion->puntos_ganados > 0)
-                                    • 🏆 +{{ $participacion->puntos_ganados }} pts
-                                @endif
                             </p>
                         </div>
                         
