@@ -79,6 +79,23 @@ class PistaResource extends Resource
                             ->image()
                             ->disk('public_assets')
                             ->directory('pistas')
+                            ->dehydrateStateUsing(function ($state) {
+                                if (is_array($state)) {
+                                    $first = array_values($state)[0] ?? null;
+                                    if (is_array($first)) {
+                                        $first = array_values($first)[0] ?? null;
+                                    }
+                                    $state = $first;
+                                }
+
+                                if (!is_string($state) || $state === '') {
+                                    return null;
+                                }
+
+                                return str_starts_with($state, 'assets/')
+                                    ? $state
+                                    : 'assets/' . ltrim($state, '/');
+                            })
                             ->getUploadedFileNameForStorageUsing(function ($file, $get) {
                                 $complejoId = $get('complejo_id');
                                 if ($complejoId) {
@@ -103,6 +120,7 @@ class PistaResource extends Resource
                                 $extension = $file->getClientOriginalExtension();
                                 return "{$nombreComplejo}_pista{$sufijo}.{$extension}";
                             })
+                            ->preserveFilenames()
                             ->imageEditor()
                             ->maxSize(5120)
                             ->columnSpanFull()
