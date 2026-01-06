@@ -33,7 +33,7 @@ class DatabaseSeeder extends Seeder
         // Seeder para crear reservas de ejemplo
         $this->call(\Database\Seeders\ReservasSeeder::class);
 
-        // Seeder para crear torneos, rankings y recompensas
+        // Seeder para crear torneos
         $this->call(\Database\Seeders\TournamentSeeder::class);
     }
 }
