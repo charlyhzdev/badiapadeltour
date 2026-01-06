@@ -27,10 +27,13 @@ class DatabaseSeeder extends Seeder
         // Seeder para crear complejos y pistas de ejemplo
         $this->call(\Database\Seeders\ComplejoSeeder::class);
 
-        // Seeder para crear usuarios ficticios
-        $this->call(\Database\Seeders\UsuariosSeeder::class);
+        // Crear usuarios de prueba
+        User::factory(10)->create();
 
         // Seeder para crear reservas de ejemplo
         $this->call(\Database\Seeders\ReservasSeeder::class);
+
+        // Seeder para crear torneos, rankings y recompensas
+        $this->call(\Database\Seeders\TournamentSeeder::class);
     }
 }

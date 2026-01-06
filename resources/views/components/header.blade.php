@@ -8,7 +8,7 @@
             <nav class="main-nav" aria-label="Navegación principal">
                 <a href="{{ route('complejos.index') }}" class="{{ Route::currentRouteName() === 'complejos.index' ? 'nav-active' : '' }}">Complejos</a>
                 <a href="{{ route('pistas.index') }}" class="{{ Route::currentRouteName() === 'pistas.index' ? 'nav-active' : '' }}">Pistas</a>
-                <a href="#">Torneos</a>
+                <a href="{{ route('torneos.index') }}" class="{{ str_starts_with(Route::currentRouteName(), 'torneos.') ? 'nav-active' : '' }}">Torneos</a>
                 <a href="{{ route('tienda.index') }}" class="{{ Route::currentRouteName() === 'tienda.index' ? 'nav-active' : '' }}">Tienda</a>
                 <a href="{{ route('contacto') }}" class="{{ Route::currentRouteName() === 'contacto' ? 'nav-active' : '' }}">Contacto</a>
             </nav>
