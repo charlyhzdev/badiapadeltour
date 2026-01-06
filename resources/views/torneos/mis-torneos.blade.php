@@ -16,11 +16,6 @@
         .mis-torneos-header { margin-bottom: 48px; }
         .mis-torneos-title { margin: 0 0 16px; font-size: 56px; color: var(--electric); font-weight: 800; }
         
-        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 40px; }
-        .stat-card { background: #1a1a1a; border-radius: 12px; padding: 24px; text-align: center; }
-        .stat-label { margin: 0 0 8px; font-size: 13px; color: #888; text-transform: uppercase; font-weight: 700; }
-        .stat-value { margin: 0; font-size: 36px; color: var(--electric); font-weight: 800; }
-        
         .torneos-list { display: flex; flex-direction: column; gap: 20px; }
         .torneo-item { background: #1a1a1a; border-radius: 12px; padding: 24px; display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; transition: background 0.2s; }
         .torneo-item:hover { background: #222; }
@@ -37,7 +32,6 @@
         .torneo-btn:hover { background: #4a4a4a; }
         
         @media (max-width: 960px) {
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
             .mis-torneos-title { font-size: 42px; }
             .torneo-item { grid-template-columns: 1fr; text-align: center; }
             .torneo-actions { align-items: center; }
@@ -45,7 +39,6 @@
         
         @media (max-width: 640px) {
             .container { width: calc(100% - 48px); }
-            .stats-grid { grid-template-columns: 1fr; }
             .mis-torneos-title { font-size: 36px; }
         }
     </style>
@@ -58,20 +51,6 @@
             <div class="mis-torneos-header">
                 <h1 class="mis-torneos-title">Mis Torneos</h1>
             </div>
-
-            <!-- Estadísticas del usuario -->
-            @if($ranking)
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <p class="stat-label">Torneos Jugados</p>
-                        <p class="stat-value">{{ $ranking->torneos_jugados }}</p>
-                    </div>
-                    <div class="stat-card">
-                        <p class="stat-label">Victorias</p>
-                        <p class="stat-value">{{ $ranking->torneos_ganados }}</p>
-                    </div>
-                </div>
-            @endif
 
             <!-- Lista de torneos -->
             <div class="torneos-list">

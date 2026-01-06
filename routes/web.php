@@ -56,10 +56,6 @@ Route::post('/contacto', [PageController::class, 'enviarContacto'])
 Route::get('/tienda', [PageController::class, 'tienda'])
     ->name('tienda.index');
 
-// Página informativa de tienda (landing / info)
-Route::get('/tienda', [PageController::class, 'tienda'])
-    ->name('tienda.index');
-
 /*
 |--------------------------------------------------------------------------| TORNEOS
 --------------------------------------------------------------------------
@@ -67,11 +63,6 @@ Route::get('/tienda', [PageController::class, 'tienda'])
 
 Route::prefix('torneos')->group(function () {
     Route::get('/', [TournamentController::class, 'index'])->name('torneos.index');
-    Route::get('/ranking', [TournamentController::class, 'ranking'])->name('torneos.ranking');
-    Route::get('/recompensas', [TournamentController::class, 'recompensas'])->name('torneos.recompensas');
-    Route::post('/recompensas/{id}/canjear', [TournamentController::class, 'canjear'])
-        ->middleware('auth')
-        ->name('torneos.canjear');
     Route::get('/mis-torneos', [TournamentController::class, 'misTorneos'])
         ->middleware('auth')
         ->name('torneos.mis-torneos');

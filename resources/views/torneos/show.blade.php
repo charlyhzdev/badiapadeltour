@@ -38,7 +38,6 @@
         .participant-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: #222; border-radius: 8px; }
         .participant-position { width: 32px; height: 32px; background: var(--electric); color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
         .participant-name { flex: 1; font-weight: 600; color: #fff; }
-        .participant-points { color: var(--electric); font-weight: 700; }
         
         .action-card { background: var(--dark-green); border-radius: 12px; padding: 24px; text-align: center; }
         .action-btn { background: var(--electric); color: #000; border: none; border-radius: 8px; padding: 16px 32px; font-weight: 800; font-size: 15px; width: 100%; cursor: pointer; transition: background 0.2s; text-decoration: none; display: block; }
