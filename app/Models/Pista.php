@@ -9,8 +9,6 @@ class Pista extends Model
 {
     use HasFactory;
 
-    // AÑADE ESTO
-    // Desactivamos la protección contra asignación masiva para agilizar
     protected $guarded = [];
 
     protected $fillable = [

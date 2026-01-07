@@ -9,7 +9,6 @@ class Complejo extends Model
 {
     use HasFactory;
 
-    // ESTA ES LA CLAVE: Desactivamos la protección contra asignación masiva
     protected $guarded = [];
 
     protected $fillable = [
@@ -22,7 +21,6 @@ class Complejo extends Model
         'imagen'
     ];
 
-    // Relación con las pistas
     public function pistas()
     {
         return $this->hasMany(Pista::class);

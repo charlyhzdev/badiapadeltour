@@ -62,7 +62,6 @@ class PageController extends Controller
 
     public function pistas(Request $request)
     {
-        // Obtener todos los complejos para el filtro
         $complejos = Complejo::all();
         
         // Construir query con filtros

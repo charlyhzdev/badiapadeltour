@@ -65,36 +65,4 @@ class Tournament extends Model
     {
         $this->increment('participantes_actuales');
     }
-
-    /**
-     * Obtiene la ruta de la imagen del torneo
-     */
-    public function getImagenUrlAttribute()
-    {
-        return $this->imagen ? asset($this->imagen) : asset('assets/default-tournament.jpg');
-    }
-
-    /**
-     * Scope para torneos abiertos
-     */
-    public function scopeAbiertos($query)
-    {
-        return $query->where('estado', 'Abierto');
-    }
-
-    /**
-     * Scope para torneos finalizados
-     */
-    public function scopeFinalizados($query)
-    {
-        return $query->where('estado', 'Finalizado');
-    }
-
-    /**
-     * Scope para torneos por nivel
-     */
-    public function scopePorNivel($query, $nivel)
-    {
-        return $query->where('nivel', $nivel);
-    }
 }
