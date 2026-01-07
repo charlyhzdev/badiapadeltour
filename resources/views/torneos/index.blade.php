@@ -154,10 +154,12 @@
                             </span>
                             
                             @php
-                                // Usar imagen de una pista del complejo si el torneo no tiene imagen
-                                $imagenUrl = $torneo->imagen 
-                                    ? asset($torneo->imagen) 
-                                    : 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=600&h=400&fit=crop';
+                                // Usar imagen del complejo al que pertenece el torneo
+                                if ($torneo->complejo && $torneo->complejo->imagen) {
+                                    $imagenUrl = asset($torneo->complejo->imagen);
+                                } else {
+                                    $imagenUrl = 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=600&h=400&fit=crop';
+                                }
                             @endphp
                             
                             <div class="torneo-thumb" style="background-image: url('{{ $imagenUrl }}');"></div>

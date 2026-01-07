@@ -64,9 +64,12 @@
             <!-- Hero -->
             <div class="torneo-hero">
                 @php
-                    $imagenUrl = $torneo->imagen 
-                        ? asset($torneo->imagen) 
-                        : 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=1200&h=600&fit=crop';
+                    // Usar imagen del complejo al que pertenece el torneo
+                    if ($torneo->complejo && $torneo->complejo->imagen) {
+                        $imagenUrl = asset($torneo->complejo->imagen);
+                    } else {
+                        $imagenUrl = 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=1200&h=600&fit=crop';
+                    }
                 @endphp
                 
                 <div class="torneo-hero-img" style="background-image: url('{{ $imagenUrl }}');">
