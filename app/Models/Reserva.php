@@ -18,10 +18,8 @@ class Reserva extends Model
      */
     public function user()
     {
-        if (!$this->user_id) {
-            throw new \Exception('Reserva debe estar asociada a un usuario');
-        }
-        return $this->belongsTo(User::class);
+        // Devuelve el usuario asociado; si falta, evita romper la vista
+        return $this->belongsTo(User::class)->withDefault();
     }
 
     /**
@@ -30,10 +28,8 @@ class Reserva extends Model
      */
     public function pista()
     {
-        if (!$this->pista_id) {
-            throw new \Exception('Reserva debe estar asociada a una pista');
-        }
-        return $this->belongsTo(Pista::class);
+        // Devuelve la pista asociada; si falta, evita lanzar excepción
+        return $this->belongsTo(Pista::class)->withDefault();
     }
 
     /**
@@ -43,7 +39,8 @@ class Reserva extends Model
     public function calcularCostoTotal()
     {
         $duracion = $this->duracion_horas ?? 1;
-        $tarifa = $this->pista->tarifa_horaria ?? 0;
+        // Usar precio_hora de la pista; si no existe, caer a 0
+        $tarifa = $this->pista?->precio_hora ?? 0;
         
         return $duracion * $tarifa;
     }

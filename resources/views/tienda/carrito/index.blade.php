@@ -390,7 +390,15 @@
 
     <div class="cart-container">
         <div class="cart-header">
-            <h1 class="cart-title">🛒 Mi Carrito</h1>
+            <h1 class="cart-title" style="display: flex; align-items: center; gap: 12px;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M7 6H21L19 14H8L7 6Z" stroke="#C9FF00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="9" cy="18" r="1.3" stroke="#C9FF00" stroke-width="1.4"/>
+                    <circle cx="17" cy="18" r="1.3" stroke="#C9FF00" stroke-width="1.4"/>
+                    <path d="M7 6L6 3H3" stroke="#C9FF00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Mi Carrito
+            </h1>
             <p class="cart-subtitle">
                 @if(!empty($carrito))
                     {{ count($carrito) }} {{ count($carrito) == 1 ? 'producto' : 'productos' }} en tu carrito
@@ -411,7 +419,16 @@
                             $total += $subtotal;
                         @endphp
                         <div class="cart-item">
-                            <img src="{{ $item['imagen'] ?? 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=200&h=200&fit=crop' }}" 
+                            @php
+                                $imagePath = $item['imagen'] ?? null;
+                                if ($imagePath) {
+                                    $isFullUrl = str_starts_with($imagePath, 'http://') || str_starts_with($imagePath, 'https://');
+                                    $resolvedImage = $isFullUrl ? $imagePath : asset($imagePath);
+                                } else {
+                                    $resolvedImage = 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=200&h=200&fit=crop';
+                                }
+                            @endphp
+                            <img src="{{ $resolvedImage }}" 
                                  class="item-image" 
                                  alt="{{ $item['nombre'] }}">
                             
@@ -491,8 +508,11 @@
                             </a>
                         @endauth
                         
-                        <a href="{{ route('tienda.productos') }}" class="btn-continue">
-                            ← Seguir Comprando
+                        <a href="{{ route('tienda.productos') }}" class="btn-continue" style="display: inline-flex; align-items: center; gap: 8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M15 18L9 12L15 6" stroke="#C9FF00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Seguir Comprando
                         </a>
                         
                         <a href="{{ route('tienda.carrito.clear') }}" class="btn-clear">
@@ -503,7 +523,14 @@
             </div>
         @else
             <div class="empty-cart">
-                <div class="empty-icon">🛒</div>
+                <div class="empty-icon" style="display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 50%; background: #1a1a1a;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M7 6H21L19 14H8L7 6Z" stroke="#C9FF00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="9" cy="18" r="1.3" stroke="#C9FF00" stroke-width="1.4"/>
+                        <circle cx="17" cy="18" r="1.3" stroke="#C9FF00" stroke-width="1.4"/>
+                        <path d="M7 6L6 3H3" stroke="#C9FF00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
                 <h2 class="empty-title">Tu carrito está vacío</h2>
                 <p class="empty-text">Descubre nuestros productos y añade algo especial a tu carrito</p>
                 <a href="{{ route('tienda.productos') }}" class="btn-checkout" style="max-width: 400px; margin: 0 auto;">

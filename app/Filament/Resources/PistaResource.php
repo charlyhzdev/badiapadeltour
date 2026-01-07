@@ -78,7 +78,7 @@ class PistaResource extends Resource
                             ->label('Imagen de la Pista')
                             ->image()
                             ->disk('public_assets')
-                            ->directory('pistas')
+                            ->directory('Pistas')
                             ->dehydrateStateUsing(function ($state) {
                                 if (is_array($state)) {
                                     $first = array_values($state)[0] ?? null;
@@ -92,9 +92,8 @@ class PistaResource extends Resource
                                     return null;
                                 }
 
-                                return str_starts_with($state, 'assets/')
-                                    ? $state
-                                    : 'assets/' . ltrim($state, '/');
+                                // Solo guardar el nombre del archivo, sin la ruta
+                                return basename($state);
                             })
                             ->getUploadedFileNameForStorageUsing(function ($file, $get) {
                                 $complejoId = $get('complejo_id');
