@@ -214,9 +214,9 @@ Route::get('/api/disponibilidad/{pistaId}/{fecha}', function ($pistaId, $fecha) 
     return response()->json($horarios);
 });
 
-// Dashboard
+// Redirigir dashboard a mis-reservas (usuarios autenticados)
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    return redirect()->route('reservas.mis-reservas');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 // Perfil (Breeze)
