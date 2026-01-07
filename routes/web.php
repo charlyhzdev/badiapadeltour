@@ -214,15 +214,14 @@ Route::get('/api/disponibilidad/{pistaId}/{fecha}', function ($pistaId, $fecha) 
     return response()->json($horarios);
 });
 
-// Redirigir dashboard a mis-reservas (usuarios autenticados)
-Route::get('/dashboard', function () {
-    return redirect()->route('reservas.mis-reservas');
-})->middleware(['auth', 'verified'])->name('dashboard');
+// Dashboard de usuario (perfil completo)
+Route::get('/dashboard', [ProfileController::class, 'show'])->middleware(['auth', 'verified'])->name('dashboard');
 
 // Perfil (Breeze)
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::patch('/profile/medidas', [ProfileController::class, 'updateMedidas'])->name('profile.update-medidas');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 

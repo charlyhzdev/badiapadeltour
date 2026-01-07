@@ -33,33 +33,27 @@ class PistaResource extends Resource
                     ->schema([
                         Forms\Components\Select::make('complejo_id')
                             ->label('Complejo')
-                            ->options(Complejo::pluck('nombre', 'id'))
+                            ->relationship('complejo', 'nombre')
                             ->required()
-                            ->searchable()
                             ->preload(),
 
+                        Forms\Components\Select::make('tipo')
+                            ->label('Tipo')
+                            ->required()
+                            ->options([
+                                'outdoor' => 'Exterior',
+                                'indoor' => 'Interior',
+                            ])
+                            ->default('outdoor'),
+
                         Forms\Components\TextInput::make('nombre')
-                            ->label('Nombre de la Pista')
+                            ->label('Nombre')
                             ->required()
                             ->maxLength(255)
                             ->placeholder('Ej: Pista 1'),
 
-                        Forms\Components\Select::make('tipo')
-                            ->label('Tipo de Pista')
-                            ->required()
-                            ->options([
-                                'indoor' => 'Indoor (Cubierta)',
-                                'outdoor' => 'Outdoor (Exterior)',
-                            ])
-                            ->default('outdoor'),
-
-                        Forms\Components\Toggle::make('es_dobles')
-                            ->label('¿Pista de Dobles?')
-                            ->default(true)
-                            ->helperText('Indica si la pista es para juego de dobles'),
-
                         Forms\Components\TextInput::make('precio_hora')
-                            ->label('Precio por Hora')
+                            ->label('Precio/Hora')
                             ->required()
                             ->numeric()
                             ->prefix('€')
@@ -68,12 +62,14 @@ class PistaResource extends Resource
                             ->default(20.00),
 
                         Forms\Components\Toggle::make('disponible')
-                            ->label('Pista Disponible')
+                            ->label('Disponible')
                             ->default(true)
-                            ->onColor('success')
-                            ->offColor('danger')
-                            ->helperText('Marca si la pista está disponible para reservas'),
+                            ->columnSpanFull(),
+                    ])->columns(2),
 
+                Forms\Components\Section::make('Imagen')
+                    ->collapsed()
+                    ->schema([
                         Forms\Components\FileUpload::make('imagen')
                             ->label('Imagen de la Pista')
                             ->image()
@@ -87,12 +83,9 @@ class PistaResource extends Resource
                                     }
                                     $state = $first;
                                 }
-
                                 if (!is_string($state) || $state === '') {
                                     return null;
                                 }
-
-                                // Solo guardar el nombre del archivo, sin la ruta
                                 return basename($state);
                             })
                             ->getUploadedFileNameForStorageUsing(function ($file, $get) {
@@ -100,7 +93,6 @@ class PistaResource extends Resource
                                 if ($complejoId) {
                                     $complejo = \App\Models\Complejo::find($complejoId);
                                     if ($complejo) {
-                                        // Limpiar caracteres especiales y acentos
                                         $nombreComplejo = $complejo->nombre;
                                         $nombreComplejo = iconv('UTF-8', 'ASCII//TRANSLIT', $nombreComplejo);
                                         $nombreComplejo = preg_replace('/[^a-zA-Z0-9]/', '', $nombreComplejo);
@@ -111,20 +103,15 @@ class PistaResource extends Resource
                                 } else {
                                     $nombreComplejo = 'complejo';
                                 }
-                                
-                                // Contar cuántas pistas ya tiene este complejo para el sufijo
                                 $countPistas = \App\Models\Pista::where('complejo_id', $complejoId)->count();
                                 $sufijo = $countPistas > 0 ? ($countPistas + 1) : '';
-                                
                                 $extension = $file->getClientOriginalExtension();
                                 return "{$nombreComplejo}_pista{$sufijo}.{$extension}";
                             })
-                            ->preserveFilenames()
                             ->imageEditor()
                             ->maxSize(5120)
-                            ->columnSpanFull()
-                            ->helperText('Imagen representativa de la pista. Se guardará como: (complejo)_pista.ext'),
-                    ])->columns(2),
+                            ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/jpg', 'image/webp']),
+                    ]),
             ]);
     }
 
@@ -197,11 +184,8 @@ class PistaResource extends Resource
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->bulkActions([])
+            ->paginated(false);
     }
 
     public static function getRelations(): array

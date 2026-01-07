@@ -17,6 +17,9 @@ class ProfileUpdateRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
+            'apellidos' => ['required', 'string', 'max:255'],
+            'dni' => ['required', 'string', 'max:20'],
+            'telefono' => ['required', 'string', 'max:20'],
             'email' => [
                 'required',
                 'string',

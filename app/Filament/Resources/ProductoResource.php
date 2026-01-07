@@ -33,28 +33,42 @@ class ProductoResource extends Resource
                 Forms\Components\Section::make('Información Básica')
                     ->schema([
                         Forms\Components\TextInput::make('nombre')
+                            ->label('Nombre del Producto')
                             ->required()
                             ->maxLength(255)
                             ->columnSpanFull(),
                         
                         Forms\Components\Textarea::make('descripcion')
-                            ->rows(4)
+                            ->label('Descripción')
+                            ->rows(3)
                             ->columnSpanFull(),
                         
-                        Forms\Components\Select::make('categoria_id')
-                            ->label('Categoría')
-                            ->options(Categoria::pluck('nombre', 'id'))
-                            ->required()
-                            ->searchable(),
-                        
-                        Forms\Components\TextInput::make('precio')
-                            ->required()
-                            ->numeric()
-                            ->prefix('€')
-                            ->minValue(0)
-                            ->step(0.01),
+                        Forms\Components\Grid::make(2)
+                            ->schema([
+                                Forms\Components\Select::make('categoria_id')
+                                    ->label('Categoría')
+                                    ->relationship('categoria', 'nombre')
+                                    ->required()
+                                    ->preload()
+                                    ->createOptionForm([
+                                        Forms\Components\TextInput::make('nombre')
+                                            ->label('Nombre de la Categoría')
+                                            ->required()
+                                            ->maxLength(100),
+                                    ])
+                                    ->createOptionModalHeading('Crear Nueva Categoría'),
+                                
+                                Forms\Components\TextInput::make('precio')
+                                    ->label('Precio')
+                                    ->required()
+                                    ->numeric()
+                                    ->prefix('€')
+                                    ->minValue(0)
+                                    ->step(0.01),
+                            ]),
                         
                         Forms\Components\TextInput::make('stock')
+                            ->label('Stock Disponible')
                             ->required()
                             ->numeric()
                             ->default(0)
@@ -63,6 +77,7 @@ class ProductoResource extends Resource
                     ->columns(2),
                 
                 Forms\Components\Section::make('Imágenes')
+                    ->collapsed()
                     ->schema([
                         Forms\Components\FileUpload::make('imagen')
                             ->label('Imagen Principal')
@@ -72,7 +87,6 @@ class ProductoResource extends Resource
                                 if ($record && $record->id) {
                                     return "productos/{$record->id}";
                                 }
-                                // Usar el nombre del producto para crear carpeta temporal
                                 $nombre = $get('nombre');
                                 if ($nombre) {
                                     $nombreLimpio = iconv('UTF-8', 'ASCII//TRANSLIT', $nombre);
@@ -82,19 +96,14 @@ class ProductoResource extends Resource
                                 return "productos/new_" . time();
                             })
                             ->dehydrateStateUsing(function ($state) {
-                                // Si el estado es null o vacío, retornar null
                                 if (empty($state)) {
                                     return null;
                                 }
-
-                                // Si ya es una cadena válida, procesarla
                                 if (is_string($state)) {
                                     return str_starts_with($state, 'assets/')
                                         ? $state
                                         : 'assets/' . ltrim($state, '/');
                                 }
-
-                                // Si es un array, tomar el primer elemento
                                 if (is_array($state)) {
                                     $first = reset($state);
                                     if (is_string($first)) {
@@ -103,7 +112,6 @@ class ProductoResource extends Resource
                                             : 'assets/' . ltrim($first, '/');
                                     }
                                 }
-
                                 return null;
                             })
                             ->getUploadedFileNameForStorageUsing(function ($file, $get, $record) {
@@ -111,17 +119,18 @@ class ProductoResource extends Resource
                                 if (!$nombre) {
                                     $nombre = 'Producto';
                                 }
-                                // Normalizar caracteres especiales y acentos
                                 $nombreLimpio = iconv('UTF-8', 'ASCII//TRANSLIT', $nombre);
                                 $nombreLimpio = preg_replace('/[^a-zA-Z0-9]/', '', $nombreLimpio);
                                 $extension = $file->getClientOriginalExtension();
                                 return "{$nombreLimpio}_principal.{$extension}";
                             })
                             ->imageEditor()
-                            ->maxSize(5120),
+                            ->maxSize(5120)
+                            ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/jpg', 'image/webp'])
+                            ->columnSpanFull(),
                         
                         Forms\Components\FileUpload::make('imagenes')
-                            ->label('Galería de Imágenes')
+                            ->label('Galería (máx. 5 imágenes)')
                             ->image()
                             ->multiple()
                             ->disk('public_assets')
@@ -129,7 +138,6 @@ class ProductoResource extends Resource
                                 if ($record && $record->id) {
                                     return "productos/{$record->id}";
                                 }
-                                // Usar el nombre del producto para crear carpeta temporal
                                 $nombre = $get('nombre');
                                 if ($nombre) {
                                     $nombreLimpio = iconv('UTF-8', 'ASCII//TRANSLIT', $nombre);
@@ -139,49 +147,40 @@ class ProductoResource extends Resource
                                 return "productos/new_" . time();
                             })
                             ->dehydrateStateUsing(function ($state, $get, $record) {
-                                // Si el estado es null o vacío, retornar null
                                 if (empty($state)) {
                                     return null;
                                 }
-
-                                // Asegurarse de que sea un array
                                 if (!is_array($state)) {
                                     $state = [$state];
                                 }
-
                                 $paths = [];
                                 foreach ($state as $item) {
-                                    // Si es una cadena, procesarla directamente
                                     if (is_string($item) && $item !== '') {
                                         $paths[] = str_starts_with($item, 'assets/')
                                             ? $item
                                             : 'assets/' . ltrim($item, '/');
                                     }
                                 }
-
                                 return !empty($paths) ? $paths : null;
                             })
                             ->getUploadedFileNameForStorageUsing(function ($file, $get, $record) {
                                 static $counter = 1;
-                                
                                 $nombre = $get('nombre');
                                 if (!$nombre) {
                                     $nombre = 'Producto';
                                 }
-                                // Normalizar caracteres especiales y acentos
                                 $nombreLimpio = iconv('UTF-8', 'ASCII//TRANSLIT', $nombre);
                                 $nombreLimpio = preg_replace('/[^a-zA-Z0-9]/', '', $nombreLimpio);
-                                
                                 $extension = $file->getClientOriginalExtension();
                                 $filename = "{$nombreLimpio}_galeria_{$counter}.{$extension}";
                                 $counter++;
-                                
                                 return $filename;
                             })
                             ->imageEditor()
                             ->maxSize(5120)
                             ->maxFiles(5)
                             ->reorderable()
+                            ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/jpg', 'image/webp'])
                             ->columnSpanFull(),
                     ]),
                 
@@ -260,12 +259,9 @@ class ProductoResource extends Resource
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
-            ])
-            ->defaultSort('orden', 'asc');
+            ->bulkActions([])
+            ->defaultSort('orden', 'asc')
+            ->paginated(false);
     }
 
     public static function getRelations(): array

@@ -56,7 +56,7 @@
 <body>
     @include('components.header')
 
-    <div class="pista-hero" style="background-image: url('{{ $pista->imagen ? asset('assets/Pistas/' . $pista->imagen) : 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=1200' }}');"></div>
+    <div class="pista-hero" style="background-image: url('{{ $pista->imagen ? asset($pista->imagen) : 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=1200' }}');"></div>
 
     <section style="padding: 0 0 60px;">
         <div class="container">

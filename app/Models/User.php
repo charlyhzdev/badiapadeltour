@@ -25,6 +25,13 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'talla_pie',
+        'talla_camiseta',
+        'talla_pantalon',
+        'altura',
+        'peso',
+        'nivel_juego',
+        'mano_dominante',
     ];
 
     /**
@@ -50,10 +57,22 @@ class User extends Authenticatable
         ];
     }
 
-    // AÑADE ESTO AQUÍ AL FINAL
+    // Relaciones
     public function reservas()
     {
         return $this->hasMany(Reserva::class);
+    }
+
+    public function pedidos()
+    {
+        return $this->hasMany(\App\Models\Tienda\Pedido::class);
+    }
+
+    public function torneos()
+    {
+        return $this->belongsToMany(Tournament::class, 'tournament_participants')
+            ->withPivot('puntos_obtenidos', 'posicion_final')
+            ->withTimestamps();
     }
     
     public function isAdmin()

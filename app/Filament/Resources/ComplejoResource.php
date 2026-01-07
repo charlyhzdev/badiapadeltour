@@ -32,19 +32,49 @@ class ComplejoResource extends Resource
                             ->label('Nombre del Complejo')
                             ->required()
                             ->maxLength(255)
-                            ->placeholder('Ej: Badia Padel Center'),
+                            ->placeholder('Ej: Badia Padel Center')
+                            ->columnSpanFull(),
 
                         Forms\Components\Textarea::make('descripcion')
                             ->label('Descripción')
                             ->rows(4)
-                            ->placeholder('Descripción detallada del complejo'),
+                            ->placeholder('Descripción detallada del complejo')
+                            ->columnSpanFull(),
 
                         Forms\Components\TextInput::make('direccion')
                             ->label('Dirección')
                             ->required()
                             ->maxLength(255)
-                            ->placeholder('Ej: Calle Principal 123'),
+                            ->placeholder('Ej: Calle Principal 123')
+                            ->columnSpanFull(),
 
+                        Forms\Components\Grid::make(2)
+                            ->schema([
+                                Forms\Components\TextInput::make('hora_apertura')
+                                    ->label('Hora Apertura (HH:MM)')
+                                    ->required()
+                                    ->placeholder('08:00')
+                                    ->mask('99:99')
+                                    ->default('08:00')
+                                    ->rule('regex:/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/'),
+
+                                Forms\Components\TextInput::make('hora_cierre')
+                                    ->label('Hora Cierre (HH:MM)')
+                                    ->required()
+                                    ->placeholder('23:00')
+                                    ->mask('99:99')
+                                    ->default('23:00')
+                                    ->rule('regex:/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/'),
+                            ]),
+
+                        Forms\Components\Toggle::make('activo')
+                            ->label('Complejo Activo')
+                            ->default(true)
+                            ->columnSpanFull(),
+                    ])->columns(2),
+
+                Forms\Components\Section::make('Imagen')
+                    ->schema([
                         Forms\Components\FileUpload::make('imagen')
                             ->label('Imagen del Complejo')
                             ->image()
@@ -83,27 +113,10 @@ class ComplejoResource extends Resource
                             ->preserveFilenames()
                             ->imageEditor()
                             ->maxSize(5120)
-                            ->columnSpanFull()
                             ->helperText('Imagen representativa del complejo. Se guardará como: complejo_(nombre).ext'),
-
-                        Forms\Components\TimePicker::make('hora_apertura')
-                            ->label('Hora de Apertura')
-                            ->required()
-                            ->default('08:00'),
-
-                        Forms\Components\TimePicker::make('hora_cierre')
-                            ->label('Hora de Cierre')
-                            ->required()
-                            ->default('23:00'),
-
-                        Forms\Components\Toggle::make('activo')
-                            ->label('Complejo Activo')
-                            ->default(true)
-                            ->onColor('primary')
-                            ->offColor('gray')
-                            ->helperText('Marca si el complejo está disponible para reservas'),
-                    ])->columns(2),
+                    ]),
             ]);
+        
     }
 
     public static function table(Table $table): Table
@@ -158,11 +171,8 @@ class ComplejoResource extends Resource
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->bulkActions([])
+            ->paginated(false);
     }
 
     public static function getRelations(): array

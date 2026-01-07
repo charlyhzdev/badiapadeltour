@@ -69,6 +69,25 @@
                 <div class="reserva-card">
                     <div class="card-section">
                         <div class="detail-row">
+                            <span class="detail-label">Nombre Completo</span>
+                            <span class="detail-value">{{ $reserva->user->name }} {{ $reserva->user->apellidos }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">DNI</span>
+                            <span class="detail-value">{{ $reserva->user->dni }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Teléfono</span>
+                            <span class="detail-value">{{ $reserva->user->telefono }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Email</span>
+                            <span class="detail-value">{{ $reserva->user->email }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-section">
+                        <div class="detail-row">
                             <span class="detail-label">Pista</span>
                             <span class="detail-value">{{ $reserva->pista->nombre }}</span>
                         </div>

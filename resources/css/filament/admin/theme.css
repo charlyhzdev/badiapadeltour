@@ -235,6 +235,81 @@ input[type="checkbox"]:checked + .fi-fo-toggle-switch-slider {
     --tw-ring-offset-color: var(--night-rider) !important;
 }
 
+/* ========================================
+   VISIBILIDAD DE FORMULARIOS
+   ======================================== */
+
+/* Labels y texto en formularios más visibles */
+.fi-fo-field-wrp label,
+.fi-fo-field-wrp-label label,
+.fi-section-header-heading,
+.fi-section-header-description {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+/* Inputs y selects con mejor contraste */
+.fi-input,
+.fi-select,
+.fi-textarea {
+    color: #ffffff !important;
+    background-color: #1a1a1a !important;
+    border-color: #3a3a3a !important;
+}
+
+.fi-input::placeholder,
+.fi-textarea::placeholder {
+    color: #888888 !important;
+}
+
+/* Select options más visibles */
+.fi-select option {
+    background-color: #1a1a1a !important;
+    color: #ffffff !important;
+}
+
+/* Helper text más visible */
+.fi-fo-field-wrp-hint {
+    color: #cccccc !important;
+}
+
+/* Mejorar contraste de error messages */
+.fi-fo-field-wrp-error-message {
+    color: #ff6b6b !important;
+}
+
+/* Table headers */
+.fi-ta-header-cell {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+/* Table cells */
+.fi-ta-cell {
+    color: #e0e0e0 !important;
+}
+
+/* Dropdown menus */
+.fi-dropdown-list-item {
+    color: #ffffff !important;
+}
+
+/* Modal headers */
+.fi-modal-heading {
+    color: #ffffff !important;
+}
+
+/* Breadcrumbs */
+.fi-breadcrumbs-item {
+    color: #ffffff !important;
+}
+
+/* Mejora general de contraste en textos */
+body .fi-body,
+body [class*="fi-"] {
+    color: #e0e0e0;
+}
+
 /* Toggle switches - SOBRESCRIBIR COMPLETAMENTE TODOS LOS ESTILOS */
 @layer components {
     .dark .fi-fo-toggle.fi-color-primary,

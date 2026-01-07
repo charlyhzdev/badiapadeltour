@@ -29,32 +29,19 @@ class ReservaResource extends Resource
                         Forms\Components\Select::make('user_id')
                             ->label('Usuario')
                             ->relationship('user', 'email')
-                            ->required()
-                            ->searchable(),
+                            ->required(),
 
                         Forms\Components\Select::make('pista_id')
                             ->label('Pista')
                             ->relationship('pista', 'nombre')
-                            ->required()
-                            ->searchable(),
+                            ->getOptionLabelFromRecordUsing(fn ($record) => $record->nombre . ' - ' . ucfirst($record->tipo))
+                            ->required(),
 
                         Forms\Components\DatePicker::make('fecha_reserva')
-                            ->label('Fecha de Reserva')
-                            ->required(),
-
-                        Forms\Components\TimePicker::make('hora_inicio')
-                            ->label('Hora de Inicio')
-                            ->required(),
-
-                        Forms\Components\TimePicker::make('hora_fin')
-                            ->label('Hora de Fin')
-                            ->required(),
-
-                        Forms\Components\TextInput::make('precio_total')
-                            ->label('Precio Total (€)')
-                            ->numeric()
+                            ->label('Fecha')
                             ->required()
-                            ->step(0.01),
+                            ->displayFormat('d/m/Y')
+                            ->closeOnDateSelection(),
 
                         Forms\Components\Select::make('estado')
                             ->label('Estado')
@@ -64,7 +51,33 @@ class ReservaResource extends Resource
                                 'completada' => 'Completada',
                                 'cancelada' => 'Cancelada',
                             ])
-                            ->required(),
+                            ->required()
+                            ->default('pendiente'),
+
+                        Forms\Components\Grid::make(2)
+                            ->schema([
+                                Forms\Components\TextInput::make('hora_inicio')
+                                    ->label('Hora Inicio (HH:MM)')
+                                    ->required()
+                                    ->placeholder('08:00')
+                                    ->mask('99:99')
+                                    ->rule('regex:/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/'),
+
+                                Forms\Components\TextInput::make('hora_fin')
+                                    ->label('Hora Fin (HH:MM)')
+                                    ->required()
+                                    ->placeholder('09:00')
+                                    ->mask('99:99')
+                                    ->rule('regex:/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/'),
+                            ]),
+
+                        Forms\Components\TextInput::make('precio_total')
+                            ->label('Precio Total')
+                            ->numeric()
+                            ->required()
+                            ->prefix('€')
+                            ->step(0.01)
+                            ->minValue(0),
                     ])->columns(2),
             ]);
     }
@@ -175,11 +188,8 @@ class ReservaResource extends Resource
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->bulkActions([])
+            ->paginated(false);
     }
 
     public static function getRelations(): array

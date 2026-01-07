@@ -138,7 +138,7 @@
             <div class="pistas-grid">
                 @forelse($pistas as $index => $pista)
                     <div class="pista-card">
-                        <div class="pista-thumb" style="background-image: url('{{ $pista->imagen ? asset('assets/Pistas/' . $pista->imagen) : 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=500' }}');"></div>
+                        <div class="pista-thumb" style="background-image: url('{{ $pista->imagen ? asset($pista->imagen) : 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=500' }}');"></div>
                         <div class="pista-body">
                             <h3 class="pista-name">{{ $pista->nombre }}</h3>
                             <p class="pista-location">{{ $pista->complejo->nombre ?? 'Complejo' }}</p>
