@@ -550,12 +550,7 @@
                 let currentQty = parseInt(quantitySpan.textContent);
                 let newQty = isIncrease ? currentQty + 1 : Math.max(1, currentQty - 1);
                 
-                // Actualización optimista (inmediata en UI)
-                quantitySpan.textContent = newQty;
-                const newSubtotal = (newQty * price).toFixed(2);
-                subtotalDiv.textContent = newSubtotal + ' €';
-                
-                // Enviar actualización al servidor en background
+                // Enviar actualización al servidor para validar stock
                 try {
                     const response = await fetch(`/tienda/carrito/update/${id}`, {
                         method: 'POST',
@@ -567,16 +562,20 @@
                         body: JSON.stringify({ cantidad: newQty })
                     });
                     
-                    if (!response.ok) {
-                        // Si hay error, revertir cantidad
-                        quantitySpan.textContent = currentQty;
-                        subtotalDiv.textContent = (currentQty * price).toFixed(2) + ' €';
+                    const data = await response.json();
+                    
+                    if (response.ok && data.success) {
+                        // Actualización exitosa: actualizar UI
+                        quantitySpan.textContent = newQty;
+                        const newSubtotal = (newQty * price).toFixed(2);
+                        subtotalDiv.textContent = newSubtotal + ' €';
+                    } else {
+                        // Error de stock u otro
+                        alert('⚠️ ' + (data.error || 'No se pudo actualizar la cantidad'));
                     }
                 } catch (error) {
                     console.error('Error al actualizar cantidad:', error);
-                    // Revertir en caso de error
-                    quantitySpan.textContent = currentQty;
-                    subtotalDiv.textContent = (currentQty * price).toFixed(2) + ' €';
+                    alert('Error al actualizar la cantidad');
                 }
             });
         });

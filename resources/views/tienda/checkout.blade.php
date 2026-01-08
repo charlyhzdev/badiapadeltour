@@ -468,7 +468,7 @@
             </div>
         </div>
 
-        <form action="#" method="POST" onsubmit="event.preventDefault(); alert('🎉 ¡Pedido realizado con éxito! (Modo demo)');">
+        <form action="{{ route('tienda.pedido.store') }}" method="POST">
             @csrf
             <div class="checkout-layout">
                 <!-- Formulario -->
