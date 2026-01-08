@@ -269,6 +269,13 @@
                             </a>
                         </li>
                     </ul>
+
+                    <form method="POST" action="{{ route('logout') }}" class="mt-3">
+                        @csrf
+                        <button type="submit" class="btn-outline-bpt w-100">
+                            <i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión
+                        </button>
+                    </form>
                 </div>
             </div>
 
