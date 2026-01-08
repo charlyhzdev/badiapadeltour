@@ -537,6 +537,8 @@
 
     <script>
         // Optimización: Actualizar cantidad sin recargar la página
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        
         document.querySelectorAll('.btn-increase, .btn-decrease').forEach(btn => {
             btn.addEventListener('click', async (e) => {
                 e.preventDefault();
@@ -556,8 +558,7 @@
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
-                            'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.content || 
-                                          document.body.querySelector('[name="_token"]')?.value
+                            'X-CSRF-TOKEN': csrfToken
                         },
                         body: JSON.stringify({ cantidad: newQty })
                     });
@@ -575,7 +576,7 @@
                     }
                 } catch (error) {
                     console.error('Error al actualizar cantidad:', error);
-                    alert('Error al actualizar la cantidad');
+                    alert('Error al actualizar la cantidad: ' + error.message);
                 }
             });
         });
