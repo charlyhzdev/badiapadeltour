@@ -57,34 +57,51 @@ class CarritoController extends Controller
 
     public function updateQuantity(Request $request, $id)
     {
+        // Siempre devolver JSON para peticiones AJAX/Fetch
+        if ($request->isMethod('post') && ($request->header('Content-Type') === 'application/json' || $request->expectsJson())) {
+            $producto = Producto::findOrFail($id);
+            $carrito = session()->get('carrito', []);
+            
+            if (!isset($carrito[$id])) {
+                return response()->json([
+                    'error' => 'Producto no encontrado en el carrito'
+                ], 404);
+            }
+            
+            $cantidad = max(1, intval($request->cantidad ?? 0));
+            
+            // Verificar que no se exceda el stock disponible
+            if ($cantidad > $producto->stock) {
+                return response()->json([
+                    'error' => "Stock insuficiente para {$producto->nombre}. Solo quedan {$producto->stock} unidades"
+                ], 422);
+            }
+            
+            $carrito[$id]['cantidad'] = $cantidad;
+            session()->put('carrito', $carrito);
+            
+            return response()->json([
+                'success' => true,
+                'cantidad' => $cantidad,
+                'mensaje' => 'Cantidad actualizada correctamente'
+            ]);
+        }
+        
+        // Petición tradicional (no AJAX)
         $producto = Producto::findOrFail($id);
         $carrito = session()->get('carrito', []);
         
         if (isset($carrito[$id])) {
-            $cantidad = max(1, intval($request->cantidad ?? $request->input('cantidad')));
+            $cantidad = max(1, intval($request->cantidad ?? 0));
             
             // Verificar que no se exceda el stock disponible
             if ($cantidad > $producto->stock) {
-                if ($request->expectsJson()) {
-                    return response()->json([
-                        'error' => "Stock insuficiente para {$producto->nombre}. Solo quedan {$producto->stock} unidades"
-                    ], 422);
-                }
                 return redirect()->route('tienda.carrito')
                     ->with('error', "Stock insuficiente para {$producto->nombre}. Solo quedan {$producto->stock} unidades");
             }
             
             $carrito[$id]['cantidad'] = $cantidad;
             session()->put('carrito', $carrito);
-            
-            // Si es petición JSON, devolver respuesta JSON
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => true,
-                    'cantidad' => $cantidad,
-                    'mensaje' => 'Cantidad actualizada correctamente'
-                ]);
-            }
         }
         
         return redirect()->route('tienda.carrito');
