@@ -658,7 +658,7 @@
                                         <div class="item-name-small">{{ $item['nombre'] }}</div>
                                         <div class="item-qty">Cantidad: {{ $item['cantidad'] }}</div>
                                     </div>
-                                    <div class="item-price-small">{{ number_format($item['precio'] * $item['cantidad'], 2) }} €</div>
+                                    <div class="item-price-small">{{ number_format($item['precio'] * $item['cantidad'], 2, ',', '.') }} €</div>
                                 </div>
                             @empty
                                 <p style="color: #999;">No hay productos en el carrito</p>
@@ -667,7 +667,7 @@
                         
                         <div class="summary-row">
                             <span class="summary-label">Subtotal</span>
-                            <span class="summary-value">{{ number_format($total, 2) }} €</span>
+                            <span class="summary-value">{{ number_format($total, 2, ',', '.') }} €</span>
                         </div>
                         
                         <div class="summary-row">
@@ -683,7 +683,7 @@
                         
                         <div class="summary-total">
                             <span class="total-label">Total</span>
-                            <span class="total-amount">{{ number_format($total >= 50 ? $total : $total + 5.95, 2) }} €</span>
+                            <span class="total-amount">{{ number_format($total >= 50 ? $total : $total + 5.95, 2, ',', '.') }} €</span>
                         </div>
                         
                         <a href="{{ route('tienda.carrito') }}" class="btn-back-cart">
