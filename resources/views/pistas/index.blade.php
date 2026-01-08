@@ -110,11 +110,10 @@
                             <label class="filter-label" for="precio_max">Precio Máximo (€/hora)</label>
                             <select name="precio_max" id="precio_max" class="filter-select">
                                 <option value="">Sin límite</option>
-                                <option value="30" {{ request('precio_max') == '30' ? 'selected' : '' }}>Hasta 30€</option>
-                                <option value="40" {{ request('precio_max') == '40' ? 'selected' : '' }}>Hasta 40€</option>
+                                <option value="39" {{ request('precio_max') == '39' ? 'selected' : '' }}>Hasta 39€</option>
+                                <option value="42" {{ request('precio_max') == '42' ? 'selected' : '' }}>Hasta 42€</option>
+                                <option value="45" {{ request('precio_max') == '45' ? 'selected' : '' }}>Hasta 45€</option>
                                 <option value="50" {{ request('precio_max') == '50' ? 'selected' : '' }}>Hasta 50€</option>
-                                <option value="60" {{ request('precio_max') == '60' ? 'selected' : '' }}>Hasta 60€</option>
-                                <option value="70" {{ request('precio_max') == '70' ? 'selected' : '' }}>Hasta 70€</option>
                             </select>
                         </div>
                         
