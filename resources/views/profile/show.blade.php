@@ -259,7 +259,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" data-bs-toggle="tab" href="#reservas">
+                            <a class="nav-link" href="{{ route('reservas.mis-reservas') }}">
                                 <i class="bi bi-calendar-check me-2"></i>Mis Reservas
                             </a>
                         </li>
