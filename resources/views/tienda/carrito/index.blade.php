@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Carrito - Badia Padel Tour</title>
     <link rel="icon" href="/favicon.png">
     
@@ -440,22 +441,14 @@
                             
                             <div class="item-actions">
                                 <div class="quantity-controls">
-                                    <form method="POST" action="{{ route('tienda.carrito.update', $id) }}" style="display: inline;">
-                                        @csrf
-                                        <input type="hidden" name="cantidad" value="{{ max(1, $item['cantidad'] - 1) }}">
-                                        <button type="submit" class="quantity-btn">−</button>
-                                    </form>
+                                    <button type="button" class="quantity-btn btn-decrease" data-id="{{ $id }}" data-current="{{ $item['cantidad'] }}">−</button>
                                     
-                                    <span class="quantity-value">{{ $item['cantidad'] }}</span>
+                                    <span class="quantity-value" data-id="{{ $id }}">{{ $item['cantidad'] }}</span>
                                     
-                                    <form method="POST" action="{{ route('tienda.carrito.update', $id) }}" style="display: inline;">
-                                        @csrf
-                                        <input type="hidden" name="cantidad" value="{{ $item['cantidad'] + 1 }}">
-                                        <button type="submit" class="quantity-btn">+</button>
-                                    </form>
+                                    <button type="button" class="quantity-btn btn-increase" data-id="{{ $id }}" data-current="{{ $item['cantidad'] }}">+</button>
                                 </div>
                                 
-                                <div class="item-subtotal">{{ number_format($subtotal, 2) }} €</div>
+                                <div class="item-subtotal" data-id="{{ $id }}" data-price="{{ $item['precio'] }}">{{ number_format($subtotal, 2) }} €</div>
                                 
                                 <form method="POST" action="{{ route('tienda.carrito.remove', $id) }}">
                                     @csrf
@@ -541,5 +534,52 @@
     </div>
 
     <x-footer />
+
+    <script>
+        // Optimización: Actualizar cantidad sin recargar la página
+        document.querySelectorAll('.btn-increase, .btn-decrease').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                
+                const id = btn.dataset.id;
+                const isIncrease = btn.classList.contains('btn-increase');
+                const quantitySpan = document.querySelector(`.quantity-value[data-id="${id}"]`);
+                const subtotalDiv = document.querySelector(`.item-subtotal[data-id="${id}"]`);
+                const price = parseFloat(subtotalDiv.dataset.price);
+                
+                let currentQty = parseInt(quantitySpan.textContent);
+                let newQty = isIncrease ? currentQty + 1 : Math.max(1, currentQty - 1);
+                
+                // Actualización optimista (inmediata en UI)
+                quantitySpan.textContent = newQty;
+                const newSubtotal = (newQty * price).toFixed(2);
+                subtotalDiv.textContent = newSubtotal + ' €';
+                
+                // Enviar actualización al servidor en background
+                try {
+                    const response = await fetch(`/tienda/carrito/update/${id}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.content || 
+                                          document.body.querySelector('[name="_token"]')?.value
+                        },
+                        body: JSON.stringify({ cantidad: newQty })
+                    });
+                    
+                    if (!response.ok) {
+                        // Si hay error, revertir cantidad
+                        quantitySpan.textContent = currentQty;
+                        subtotalDiv.textContent = (currentQty * price).toFixed(2) + ' €';
+                    }
+                } catch (error) {
+                    console.error('Error al actualizar cantidad:', error);
+                    // Revertir en caso de error
+                    quantitySpan.textContent = currentQty;
+                    subtotalDiv.textContent = (currentQty * price).toFixed(2) + ' €';
+                }
+            });
+        });
+    </script>
 </body>
 </html>

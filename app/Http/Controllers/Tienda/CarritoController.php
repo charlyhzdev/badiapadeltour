@@ -61,16 +61,30 @@ class CarritoController extends Controller
         $carrito = session()->get('carrito', []);
         
         if (isset($carrito[$id])) {
-            $cantidad = max(1, intval($request->cantidad));
+            $cantidad = max(1, intval($request->cantidad ?? $request->input('cantidad')));
             
             // Verificar que no se exceda el stock disponible
             if ($cantidad > $producto->stock) {
+                if ($request->expectsJson()) {
+                    return response()->json([
+                        'error' => "Stock insuficiente para {$producto->nombre}. Solo quedan {$producto->stock} unidades"
+                    ], 422);
+                }
                 return redirect()->route('tienda.carrito')
                     ->with('error', "Stock insuficiente para {$producto->nombre}. Solo quedan {$producto->stock} unidades");
             }
             
             $carrito[$id]['cantidad'] = $cantidad;
             session()->put('carrito', $carrito);
+            
+            // Si es petición JSON, devolver respuesta JSON
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'cantidad' => $cantidad,
+                    'mensaje' => 'Cantidad actualizada correctamente'
+                ]);
+            }
         }
         
         return redirect()->route('tienda.carrito');
