@@ -95,7 +95,12 @@ class ProductoResource extends Resource
                                 }
                                 return "productos/new_" . time();
                             })
-                            ->dehydrateStateUsing(function ($state) {
+                            ->preserveFilenames()
+                            ->dehydrateStateUsing(function ($state, $record) {
+                                // Si no hay cambios en la imagen, retornar la imagen existente
+                                if (empty($state) && $record && $record->imagen) {
+                                    return $record->imagen;
+                                }
                                 if (empty($state)) {
                                     return null;
                                 }
@@ -146,7 +151,12 @@ class ProductoResource extends Resource
                                 }
                                 return "productos/new_" . time();
                             })
-                            ->dehydrateStateUsing(function ($state, $get, $record) {
+                            ->preserveFilenames()
+                            ->dehydrateStateUsing(function ($state, $record) {
+                                // Si no hay cambios en las imágenes, retornar las existentes
+                                if (empty($state) && $record && $record->imagenes) {
+                                    return $record->imagenes;
+                                }
                                 if (empty($state)) {
                                     return null;
                                 }
