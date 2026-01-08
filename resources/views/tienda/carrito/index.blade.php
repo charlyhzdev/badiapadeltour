@@ -488,13 +488,13 @@
                         <h2 class="summary-title">Resumen del Pedido</h2>
                         
                         <div class="summary-row">
-                            <span class="summary-label">Subtotal ({{ count($carrito) }} productos)</span>
-                            <span class="summary-value">{{ number_format($total, 2) }} €</span>
+                            <span class="summary-label">Subtotal (<span id="product-count">{{ count($carrito) }}</span> productos)</span>
+                            <span class="summary-value" id="subtotal-value">{{ number_format($total, 2, ',', '.') }} €</span>
                         </div>
                         
                         <div class="summary-row">
                             <span class="summary-label">Envío</span>
-                            <span class="summary-value">
+                            <span class="summary-value" id="shipping-value">
                                 @if($total >= 50)
                                     Gratis
                                 @else
@@ -505,7 +505,7 @@
                         
                         <div class="summary-row">
                             <span class="summary-label">Total</span>
-                            <span class="summary-total">{{ number_format($total >= 50 ? $total : $total + 5.95, 2) }} €</span>
+                            <span class="summary-total" id="total-value">{{ number_format($total >= 50 ? $total : $total + 5.95, 2, ',', '.') }} €</span>
                         </div>
                         
                         @auth
@@ -561,6 +561,42 @@
         // Optimización: Actualizar cantidad sin recargar la página
         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
         
+        // Función para recalcular el total del carrito
+        function updateCartSummary() {
+            let totalPrice = 0;
+            
+            // Sumar todos los subtotales
+            document.querySelectorAll('.item-subtotal').forEach(el => {
+                const text = el.textContent.trim();
+                const price = parseFloat(text.replace(/[^0-9,.-]/g, '').replace(',', '.'));
+                totalPrice += isNaN(price) ? 0 : price;
+            });
+            
+            // Actualizar subtotal
+            const subtotalValue = document.getElementById('subtotal-value');
+            if (subtotalValue) {
+                subtotalValue.textContent = formatPrice(totalPrice) + ' €';
+            }
+            
+            // Actualizar envío
+            const shippingValue = document.getElementById('shipping-value');
+            if (shippingValue) {
+                shippingValue.textContent = totalPrice >= 50 ? 'Gratis' : '5,95 €';
+            }
+            
+            // Actualizar total
+            const totalValue = document.getElementById('total-value');
+            if (totalValue) {
+                const finalTotal = totalPrice >= 50 ? totalPrice : totalPrice + 5.95;
+                totalValue.textContent = formatPrice(finalTotal) + ' €';
+            }
+        }
+        
+        // Función para formatear precios con locale español
+        function formatPrice(price) {
+            return price.toFixed(2).replace('.', ',');
+        }
+        
         // Función auxiliar para actualizar cantidad
         async function updateQuantity(id, newQty) {
             const quantityInput = document.querySelector(`.quantity-value[data-id="${id}"]`);
@@ -590,7 +626,10 @@
                     // Actualización exitosa: actualizar UI
                     quantityInput.value = newQty;
                     const newSubtotal = (newQty * price).toFixed(2);
-                    subtotalDiv.textContent = newSubtotal + ' €';
+                    subtotalDiv.textContent = formatPrice(parseFloat(newSubtotal)) + ' €';
+                    
+                    // Recalcular resumen del carrito
+                    updateCartSummary();
                 } else {
                     // Error de stock u otro
                     alert('⚠️ ' + (data.error || 'No se pudo actualizar la cantidad'));
