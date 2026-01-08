@@ -156,9 +156,31 @@
         .quantity-value {
             font-size: 1.2rem;
             font-weight: 700;
-            color: #ffffff;
+            color: #000000;
             min-width: 40px;
             text-align: center;
+            background-color: #ffffff;
+            border: 2px solid #C9FF00;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-family: 'Gopher', sans-serif;
+        }
+        
+        .quantity-value:focus {
+            outline: none;
+            border-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(201, 255, 0, 0.2);
+        }
+        
+        /* Ocultar spinners del input number */
+        .quantity-value::-webkit-outer-spin-button,
+        .quantity-value::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        .quantity-value[type=number] {
+            -moz-appearance: textfield;
         }
         
         .item-subtotal {
@@ -443,7 +465,7 @@
                                 <div class="quantity-controls">
                                     <button type="button" class="quantity-btn btn-decrease" data-id="{{ $id }}" data-current="{{ $item['cantidad'] }}">−</button>
                                     
-                                    <span class="quantity-value" data-id="{{ $id }}">{{ $item['cantidad'] }}</span>
+                                    <input type="number" class="quantity-value" data-id="{{ $id }}" value="{{ $item['cantidad'] }}" min="1" max="999">
                                     
                                     <button type="button" class="quantity-btn btn-increase" data-id="{{ $id }}" data-current="{{ $item['cantidad'] }}">+</button>
                                 </div>
@@ -539,44 +561,85 @@
         // Optimización: Actualizar cantidad sin recargar la página
         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
         
+        // Función auxiliar para actualizar cantidad
+        async function updateQuantity(id, newQty) {
+            const quantityInput = document.querySelector(`.quantity-value[data-id="${id}"]`);
+            const subtotalDiv = document.querySelector(`.item-subtotal[data-id="${id}"]`);
+            const price = parseFloat(subtotalDiv.dataset.price);
+            
+            // Validar cantidad
+            if (newQty < 1) {
+                newQty = 1;
+                quantityInput.value = 1;
+            }
+            
+            // Enviar actualización al servidor para validar stock
+            try {
+                const response = await fetch(`/tienda/carrito/update/${id}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    body: JSON.stringify({ cantidad: newQty })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    // Actualización exitosa: actualizar UI
+                    quantityInput.value = newQty;
+                    const newSubtotal = (newQty * price).toFixed(2);
+                    subtotalDiv.textContent = newSubtotal + ' €';
+                } else {
+                    // Error de stock u otro
+                    alert('⚠️ ' + (data.error || 'No se pudo actualizar la cantidad'));
+                    // Restaurar valor anterior
+                    quantityInput.value = parseInt(quantityInput.value);
+                }
+            } catch (error) {
+                console.error('Error al actualizar cantidad:', error);
+                alert('Error al actualizar la cantidad: ' + error.message);
+            }
+        }
+        
+        // Manejador para botones +/-
         document.querySelectorAll('.btn-increase, .btn-decrease').forEach(btn => {
             btn.addEventListener('click', async (e) => {
                 e.preventDefault();
                 
                 const id = btn.dataset.id;
                 const isIncrease = btn.classList.contains('btn-increase');
-                const quantitySpan = document.querySelector(`.quantity-value[data-id="${id}"]`);
-                const subtotalDiv = document.querySelector(`.item-subtotal[data-id="${id}"]`);
-                const price = parseFloat(subtotalDiv.dataset.price);
+                const quantityInput = document.querySelector(`.quantity-value[data-id="${id}"]`);
                 
-                let currentQty = parseInt(quantitySpan.textContent);
+                let currentQty = parseInt(quantityInput.value);
                 let newQty = isIncrease ? currentQty + 1 : Math.max(1, currentQty - 1);
                 
-                // Enviar actualización al servidor para validar stock
-                try {
-                    const response = await fetch(`/tienda/carrito/update/${id}`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': csrfToken
-                        },
-                        body: JSON.stringify({ cantidad: newQty })
-                    });
-                    
-                    const data = await response.json();
-                    
-                    if (response.ok && data.success) {
-                        // Actualización exitosa: actualizar UI
-                        quantitySpan.textContent = newQty;
-                        const newSubtotal = (newQty * price).toFixed(2);
-                        subtotalDiv.textContent = newSubtotal + ' €';
-                    } else {
-                        // Error de stock u otro
-                        alert('⚠️ ' + (data.error || 'No se pudo actualizar la cantidad'));
-                    }
-                } catch (error) {
-                    console.error('Error al actualizar cantidad:', error);
-                    alert('Error al actualizar la cantidad: ' + error.message);
+                await updateQuantity(id, newQty);
+            });
+        });
+        
+        // Manejador para cambios directos en el input
+        document.querySelectorAll('.quantity-value').forEach(input => {
+            input.addEventListener('change', async (e) => {
+                const id = input.dataset.id;
+                let newQty = parseInt(input.value) || 1;
+                
+                // Validar que sea un número válido
+                if (newQty < 1) {
+                    newQty = 1;
+                }
+                if (newQty > 999) {
+                    newQty = 999;
+                }
+                
+                await updateQuantity(id, newQty);
+            });
+            
+            // Prevenir entrada de caracteres no numéricos
+            input.addEventListener('keypress', (e) => {
+                if (!/[0-9]/.test(e.key)) {
+                    e.preventDefault();
                 }
             });
         });
