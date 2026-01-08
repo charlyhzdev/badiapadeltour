@@ -1,7 +1,7 @@
 <x-guest-layout>
     <h2 class="text-center mb-10" style="color: #C9FF00; font-size: 2.75rem; font-weight: 800; letter-spacing: -0.02em;">Crear Cuenta</h2>
 
-    <form method="POST" action="{{ route('register') }}">
+    <form id="register-form" method="POST" action="{{ route('register') }}">
         @csrf
 
         <!-- Nombre -->
@@ -118,3 +118,26 @@
         </div>
     </form>
 </x-guest-layout>
+
+<script>
+    const form = document.getElementById('register-form');
+    form.addEventListener('submit', function (e) {
+        const dni = document.getElementById('dni').value.trim();
+        const telefono = document.getElementById('telefono').value.trim();
+        const email = document.getElementById('email').value.trim();
+
+        const dniRegex = /^[0-9]{8}[A-Za-z]$/;
+        const telefonoRegex = /^[6789][0-9]{8}$/;
+        const emailRegex = /^[\w.-]+@[\w.-]+\.[A-Za-z]{2,}$/;
+
+        const errores = [];
+        if (!dniRegex.test(dni)) errores.push('DNI inválido. Formato: 8 dígitos y una letra (ej: 12345678Z).');
+        if (!telefonoRegex.test(telefono)) errores.push('Teléfono inválido. Debe tener 9 dígitos y empezar por 6, 7, 8 o 9.');
+        if (!emailRegex.test(email)) errores.push('Correo electrónico inválido.');
+
+        if (errores.length) {
+            e.preventDefault();
+            alert(errores.join('\n'));
+        }
+    });
+</script>
