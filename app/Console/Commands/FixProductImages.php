@@ -25,13 +25,12 @@ class FixProductImages extends Command
         $fixed = 0;
 
         foreach ($productos as $producto) {
-            // Buscar carpeta del producto
+            // Buscar carpeta del producto por nombre
             $folders = File::directories($productosDir);
+            $found = false;
             
             foreach ($folders as $folder) {
                 $folderName = basename($folder);
-                
-                // Check if this folder contains images for this product
                 $files = File::files($folder);
                 
                 foreach ($files as $file) {
@@ -42,41 +41,44 @@ class FixProductImages extends Command
                         $relativePath = "assets/Productos/" . $folderName . "/" . $fileName;
                         
                         // Verificar si el producto ya tiene esta imagen
-                        if ($producto->imagen !== $relativePath) {
+                        if (empty($producto->imagen) || $producto->imagen !== $relativePath) {
                             $producto->imagen = $relativePath;
                             $producto->save();
-                            $this->info("✓ Actualizado: {$producto->nombre} -> {$fileName}");
+                            $this->info("✓ Actualizado: {$producto->nombre} -> {$relativePath}");
                             $fixed++;
+                            $found = true;
+                            break;
                         }
                     }
                 }
+                
+                if ($found) break;
             }
         }
 
-        // También buscar productos que no tengan imagen pero deberían tenerla
+        // También procesar imágenes de galería
         foreach ($productos as $producto) {
-            if (empty($producto->imagen)) {
+            if (empty($producto->imagenes)) {
                 $folders = File::directories($productosDir);
                 
                 foreach ($folders as $folder) {
                     $folderName = basename($folder);
                     $files = File::files($folder);
+                    $galeryImages = [];
                     
                     foreach ($files as $file) {
-                        if (strpos($file->getFilename(), 'principal') !== false) {
-                            // Intentar coincidir por nombre
-                            $nombreLimpio = iconv('UTF-8', 'ASCII//TRANSLIT', $producto->nombre);
-                            $nombreLimpio = preg_replace('/[^a-zA-Z0-9]/', '', $nombreLimpio);
-                            
-                            if (strpos($file->getFilename(), $nombreLimpio) !== false) {
-                                $relativePath = "assets/Productos/" . $folderName . "/" . $file->getFilename();
-                                $producto->imagen = $relativePath;
-                                $producto->save();
-                                $this->info("✓ Asignada imagen: {$producto->nombre} -> {$file->getFilename()}");
-                                $fixed++;
-                                break;
-                            }
+                        if (strpos($file->getFilename(), 'galeria') !== false) {
+                            $relativePath = "assets/Productos/" . $folderName . "/" . $file->getFilename();
+                            $galeryImages[] = $relativePath;
                         }
+                    }
+                    
+                    if (!empty($galeryImages) && (empty($producto->imagenes) || count($galeryImages) > count($producto->imagenes ?? []))) {
+                        $producto->imagenes = $galeryImages;
+                        $producto->save();
+                        $this->info("✓ Galería actualizada: {$producto->nombre}");
+                        $fixed++;
+                        break;
                     }
                 }
             }
@@ -85,3 +87,4 @@ class FixProductImages extends Command
         $this->info("\n✓ Proceso completado. {$fixed} productos actualizados.");
     }
 }
+
