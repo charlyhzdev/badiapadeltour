@@ -183,7 +183,7 @@
                 <div class="info-card">
                     <h3 class="info-title">¿Tienes Dudas?</h3>
                     <p class="info-text">Resolvemos tus dudas sobre la reserva y disponibilidad.</p>
-                    <p class="info-text"><strong>Horario:</strong> De 8:00 a 22:00</p>
+                    <p class="info-text"><strong>Horario:</strong> De 8:00 a 21:00</p>
                     <p class="info-text"><strong>Duración mínima:</strong> 1 hora</p>
                     <a href="{{ route('contacto') }}" class="contact-btn">Contáctanos</a>
                 </div>
