@@ -104,7 +104,7 @@
                                 </div>
                             @endif
                             
-                            <p class="complex-stats">{{ $complejo->pistas_count }} Pistas Disponibles</p>
+                            <p class="complex-stats">{{ $complejo->pistas_count }} Pistas</p>
                             <button class="complex-btn" type="button">Ver Pistas</button>
                         </div>
                     </a>

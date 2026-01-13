@@ -75,7 +75,12 @@ class PistaResource extends Resource
                             ->image()
                             ->disk('public_assets')
                             ->directory('Pistas')
-                            ->dehydrateStateUsing(function ($state) {
+                            ->dehydrateStateUsing(function ($state, $record) {
+                                // Si no hay cambios en la imagen, retornar la imagen existente del registro
+                                if (empty($state) && $record && $record->imagen) {
+                                    return $record->imagen;
+                                }
+                                
                                 if (is_array($state)) {
                                     $first = array_values($state)[0] ?? null;
                                     if (is_array($first)) {
@@ -86,7 +91,7 @@ class PistaResource extends Resource
                                 if (!is_string($state) || $state === '') {
                                     return null;
                                 }
-                                return basename($state);
+                                return $state;
                             })
                             ->getUploadedFileNameForStorageUsing(function ($file, $get) {
                                 $complejoId = $get('complejo_id');

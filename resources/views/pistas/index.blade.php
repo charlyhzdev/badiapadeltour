@@ -146,6 +146,15 @@
                             @if($pista->complejo->hora_apertura && $pista->complejo->hora_cierre)
                                 <p class="pista-info small" style="color: #666;"><i class="bi bi-clock"></i> Horario: {{ \Carbon\Carbon::parse($pista->complejo->hora_apertura)->format('H:i') }} - {{ \Carbon\Carbon::parse($pista->complejo->hora_cierre)->format('H:i') }}</p>
                             @endif
+                            <p class="pista-disponibilidad" style="margin-top: 4px; font-size: 13px; color: #ccc;">
+                                Disponibilidad: 
+                                @if($pista->disponible)
+                                    <span style="color: #4caf50; font-weight: 700;">Disponible</span>
+                                @else
+                                    <span style="color: #f44336; font-weight: 700;">No Disponible</span>
+                                @endif 
+                            </p>
+                            <br>
                             <a href="{{ route('pistas.detalle', $pista->id) }}">
                                 <button class="pista-btn" type="button">Ver Pista</button>
                             </a>
