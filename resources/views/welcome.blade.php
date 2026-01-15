@@ -77,7 +77,7 @@
         <div class="hero-overlay">
             <div class="hero-content">
                 <div class="hero-kicker">PADEL CLUB</div>
-                <h1 class="hero-title">¿Listo Para<br>Para Jugar?</h1>
+                <h1 class="hero-title">¿Listo Para<br>Jugar?</h1>
                 <a class="hero-cta" href="{{ route('complejos.index') }}">VER COMPLEJOS</a>
             </div>
         </div>
