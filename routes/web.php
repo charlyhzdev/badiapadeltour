@@ -2,6 +2,10 @@
 
 use App\Http\Controllers\Bpt\ProfileController;
 use App\Http\Controllers\Bpt\PageController;
+use App\Http\Controllers\Bpt\ComplejoController;
+use App\Http\Controllers\Bpt\PistaController;
+use App\Http\Controllers\Bpt\ReservaController;
+use App\Http\Controllers\Bpt\TiendaController;
 use App\Http\Controllers\Tienda\ProductoController;
 use App\Http\Controllers\Tienda\CarritoController;
 use App\Http\Controllers\Tienda\PedidoController;
@@ -35,15 +39,15 @@ Route::get('/images/{file}', function ($file) {
 })->where('file', '.*');
 
 // Complejos
-Route::get('/complejos', [PageController::class, 'complejos'])
+Route::get('/complejos', [ComplejoController::class, 'index'])
     ->name('complejos.index');
 
 // Pistas
-Route::get('/pistas', [PageController::class, 'pistas'])
+Route::get('/pistas', [PistaController::class, 'index'])
     ->name('pistas.index');
 
 // Detalle pista
-Route::get('/pistas/{id}', [PageController::class, 'pistaDetalle'])
+Route::get('/pistas/{id}', [PistaController::class, 'detalle'])
     ->name('pistas.detalle');
 
 // Página de contacto
@@ -53,7 +57,7 @@ Route::post('/contacto', [PageController::class, 'enviarContacto'])
     ->name('contacto.enviar');
 
 // Página informativa de tienda (landing / info)
-Route::get('/tienda', [PageController::class, 'tienda'])
+Route::get('/tienda', [TiendaController::class, 'index'])
     ->name('tienda.index');
 
 /*
@@ -78,37 +82,37 @@ Route::prefix('torneos')->group(function () {
 */
 
 // Formulario de reserva
-Route::get('/reservar/{pistaId}', [PageController::class, 'reservarFormulario'])
+Route::get('/reservar/{pistaId}', [ReservaController::class, 'formulario'])
     ->middleware('auth')
     ->name('reservas.formulario');
 
 // Guardar reserva
-Route::post('/reservar/{pistaId}', [PageController::class, 'guardarReserva'])
+Route::post('/reservar/{pistaId}', [ReservaController::class, 'guardar'])
     ->middleware('auth')
     ->name('reservas.guardar');
 
 // Confirmación de reserva
-Route::get('/reserva/confirmacion/{id}', [PageController::class, 'confirmacionReserva'])
+Route::get('/reserva/confirmacion/{id}', [ReservaController::class, 'confirmacion'])
     ->middleware('auth')
     ->name('reservas.confirmacion');
 
 // Mis reservas
-Route::get('/mis-reservas', [PageController::class, 'misReservas'])
+Route::get('/mis-reservas', [ReservaController::class, 'misReservas'])
     ->middleware('auth')
     ->name('reservas.mis-reservas');
 
 // Editar reserva (formulario)
-Route::get('/reserva/{id}/editar', [PageController::class, 'editarReserva'])
+Route::get('/reserva/{id}/editar', [ReservaController::class, 'editar'])
     ->middleware('auth')
     ->name('reservas.editar');
 
 // Actualizar reserva
-Route::put('/reserva/{id}', [PageController::class, 'actualizarReserva'])
+Route::put('/reserva/{id}', [ReservaController::class, 'actualizar'])
     ->middleware('auth')
     ->name('reservas.actualizar');
 
 // Cancelar reserva
-Route::delete('/reserva/{id}', [PageController::class, 'cancelarReserva'])
+Route::delete('/reserva/{id}', [ReservaController::class, 'cancelar'])
     ->middleware('auth')
     ->name('reservas.cancelar');
 

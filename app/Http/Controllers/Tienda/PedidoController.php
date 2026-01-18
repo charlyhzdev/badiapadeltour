@@ -37,10 +37,18 @@ class PedidoController extends Controller
             $total += $item['precio'] * $item['cantidad'];
         }
 
+        // Construir dirección de envío completa
+        $direccionEnvio = request('direccion_calle') . ', ' 
+                        . request('direccion_cp') . ' ' 
+                        . request('direccion_ciudad') . ', '
+                        . request('direccion_provincia') . ', '
+                        . request('direccion_pais');
+
         $pedido = Pedido::create([
             'user_id' => Auth::id(),
             'total' => $total,
-            'estado' => 'pendiente'
+            'estado' => 'pendiente',
+            'direccion_envio' => $direccionEnvio
         ]);
 
         // Guardar productos y descontar stock

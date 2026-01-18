@@ -153,10 +153,54 @@
         padding: 16px;
         font-family: 'Gopher', sans-serif;
     }
-    .table-dark-bpt td {
-        color: #fdfdfd;
+    .table-dark-bpt thead {
+        background: #1a1a1a !important;
+        border-bottom: 2px solid #c9ff00 !important;
+    }
+    .table-dark-bpt thead th {
+        background: #1a1a1a !important;
+        color: #c9ff00 !important;
+        font-weight: 700;
         padding: 16px;
-        border-top: 1px solid #333;
+        border-bottom: 2px solid #c9ff00 !important;
+    }
+    .table-dark-bpt tbody tr {
+        background: #1a1a1a !important;
+        color: #fdfdfd !important;
+        border-bottom: 1px solid #333 !important;
+    }
+    .table-dark-bpt tbody tr:hover {
+        background: #252525 !important;
+    }
+    .table-dark-bpt tbody td {
+        color: #fdfdfd !important;
+        padding: 16px;
+        border-top: 1px solid #333 !important;
+    }
+    .table-responsive {
+        background: #1a1a1a !important;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    .table {
+        background: #1a1a1a !important;
+        color: #fdfdfd !important;
+    }
+    .table tbody tr {
+        background: #1a1a1a !important;
+    }
+    .table thead {
+        background: #1a1a1a !important;
+    }
+    .table thead th {
+        background: #1a1a1a !important;
+        color: #c9ff00 !important;
+        border-bottom: 2px solid #c9ff00 !important;
+    }
+    .table td {
+        background: #1a1a1a !important;
+        color: #fdfdfd !important;
+        border-color: #333 !important;
     }
     .badge-status {
         padding: 6px 12px;

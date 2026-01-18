@@ -521,22 +521,22 @@
                         <div class="form-grid">
                             <div class="form-group full-width">
                                 <label class="form-label">Dirección *</label>
-                                <input type="text" class="form-input" placeholder="Calle, número, piso, puerta" required>
+                                <input type="text" name="direccion_calle" class="form-input" placeholder="Calle, número, piso, puerta" required>
                             </div>
                             
                             <div class="form-group">
                                 <label class="form-label">Código Postal *</label>
-                                <input type="text" class="form-input" placeholder="07000" required>
+                                <input type="text" name="direccion_cp" class="form-input" placeholder="07000" required>
                             </div>
                             
                             <div class="form-group">
                                 <label class="form-label">Ciudad *</label>
-                                <input type="text" class="form-input" placeholder="Palma de Mallorca" required>
+                                <input type="text" name="direccion_ciudad" class="form-input" placeholder="Palma de Mallorca" required>
                             </div>
                             
                             <div class="form-group">
                                 <label class="form-label">Provincia *</label>
-                                <select class="form-select" required>
+                                <select name="direccion_provincia" class="form-select" required>
                                     <option value="">Selecciona una provincia</option>
                                     <option value="illes-balears">Illes Balears</option>
                                     <option value="madrid">Madrid</option>
@@ -548,14 +548,14 @@
                             
                             <div class="form-group">
                                 <label class="form-label">País *</label>
-                                <select class="form-select" required>
+                                <select name="direccion_pais" class="form-select" required>
                                     <option value="españa">España</option>
                                 </select>
                             </div>
                             
                             <div class="form-group full-width">
                                 <label class="form-label">Notas del pedido (opcional)</label>
-                                <textarea class="form-textarea" placeholder="Instrucciones especiales para la entrega..."></textarea>
+                                <textarea name="notas" class="form-textarea" placeholder="Instrucciones especiales para la entrega..."></textarea>
                             </div>
                         </div>
                     </section>

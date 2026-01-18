@@ -92,7 +92,7 @@ class ComplejoSeeder extends Seeder
             // Pistas de Badia Del Vallés (2 pistas)
             [
                 'complejo_id' => 1,
-                'nombre' => 'Pista 1 - Exterior',
+                'nombre' => 'BDV Pista 1 - Exterior',
                 'tipo' => 'outdoor',
                 'es_dobles' => true,
                 'precio_hora' => 40.00,
@@ -101,8 +101,8 @@ class ComplejoSeeder extends Seeder
             ],
             [
                 'complejo_id' => 1,
-                'nombre' => 'Pista 2 - Interior',
-                'tipo' => 'indoor',
+                'nombre' => 'BDV Pista 2 - Exterior',
+                'tipo' => 'outdoor',
                 'es_dobles' => true,
                 'precio_hora' => 45.00,
                 'imagen' => 'assets/Pistas/badiadelvalles_pista2.webp',
@@ -111,8 +111,8 @@ class ComplejoSeeder extends Seeder
             // Pistas de Sabadell (4 pistas)
             [
                 'complejo_id' => 2,
-                'nombre' => 'Pista 1 - Exterior',
-                'tipo' => 'outdoor',
+                'nombre' => 'SBD Pista 1 - Interior',
+                'tipo' => 'indoor',
                 'es_dobles' => true,
                 'precio_hora' => 38.00,
                 'imagen' => 'assets/Pistas/sabadell_pista.webp',
@@ -120,7 +120,7 @@ class ComplejoSeeder extends Seeder
             ],
             [
                 'complejo_id' => 2,
-                'nombre' => 'Pista 2 - Interior',
+                'nombre' => 'SBD Pista 2 - Interior',
                 'tipo' => 'indoor',
                 'es_dobles' => true,
                 'precio_hora' => 42.00,
@@ -129,27 +129,27 @@ class ComplejoSeeder extends Seeder
             ],
             [
                 'complejo_id' => 2,
-                'nombre' => 'Pista 3 - Exterior',
-                'tipo' => 'outdoor',
+                'nombre' => 'SBD Pista 3 - Interior',
+                'tipo' => 'indoor',
                 'es_dobles' => true,
                 'precio_hora' => 38.00,
                 'imagen' => 'assets/Pistas/sabadell_pista3.webp',
-                'disponible' => true,
+                'disponible' => false,
             ],
             [
                 'complejo_id' => 2,
-                'nombre' => 'Pista 4 - Interior',
-                'tipo' => 'indoor',
+                'nombre' => 'SBD Pista 4 - Exterior',
+                'tipo' => 'outdoor',
                 'es_dobles' => true,
                 'precio_hora' => 44.00,
                 'imagen' => 'assets/Pistas/sabadell_pista4.jpg',
-                'disponible' => true,
+                'disponible' => false,
             ],
             // Pistas de Cerdanyola Del Vallés (2 pistas)
             [
                 'complejo_id' => 3,
-                'nombre' => 'Pista 1 - Interior',
-                'tipo' => 'indoor',
+                'nombre' => 'CDV Pista 1 - Exterior',
+                'tipo' => 'outdoor',
                 'es_dobles' => true,
                 'precio_hora' => 50.00,
                 'imagen' => 'assets/Pistas/cerdanyoladelvalles_pista.jpg',
@@ -157,7 +157,7 @@ class ComplejoSeeder extends Seeder
             ],
             [
                 'complejo_id' => 3,
-                'nombre' => 'Pista 2 - Exterior',
+                'nombre' => 'CDV Pista 2 - Exterior',
                 'tipo' => 'outdoor',
                 'es_dobles' => true,
                 'precio_hora' => 45.00,
@@ -167,7 +167,7 @@ class ComplejoSeeder extends Seeder
             // Pistas de Castellar Del Vallés (2 pistas)
             [
                 'complejo_id' => 4,
-                'nombre' => 'Pista 1 - Exterior',
+                'nombre' => 'CAST Pista 1 - Exterior',
                 'tipo' => 'outdoor',
                 'es_dobles' => true,
                 'precio_hora' => 42.00,
@@ -176,7 +176,7 @@ class ComplejoSeeder extends Seeder
             ],
             [
                 'complejo_id' => 4,
-                'nombre' => 'Pista 2 - Interior',
+                'nombre' => 'CAST Pista 2 - Interior',
                 'tipo' => 'indoor',
                 'es_dobles' => true,
                 'precio_hora' => 47.00,
@@ -186,8 +186,8 @@ class ComplejoSeeder extends Seeder
             // Pistas de Castellbisbal (2 pistas)
             [
                 'complejo_id' => 5,
-                'nombre' => 'Pista 1 - Exterior',
-                'tipo' => 'outdoor',
+                'nombre' => 'BISBAL Pista 1 - Interior',
+                'tipo' => 'indoor',
                 'es_dobles' => true,
                 'precio_hora' => 39.00,
                 'imagen' => 'assets/Pistas/castellbisbal_pista.webp',
@@ -195,7 +195,7 @@ class ComplejoSeeder extends Seeder
             ],
             [
                 'complejo_id' => 5,
-                'nombre' => 'Pista 2 - Interior',
+                'nombre' => 'BISBAL Pista 2 - Interior',
                 'tipo' => 'indoor',
                 'es_dobles' => true,
                 'precio_hora' => 43.00,
@@ -205,7 +205,7 @@ class ComplejoSeeder extends Seeder
             // Pistas de Rubí (2 pistas)
             [
                 'complejo_id' => 6,
-                'nombre' => 'Pista 1 - Exterior',
+                'nombre' => 'RUBI Pista 1 - Exterior',
                 'tipo' => 'outdoor',
                 'es_dobles' => true,
                 'precio_hora' => 41.00,
@@ -214,7 +214,7 @@ class ComplejoSeeder extends Seeder
             ],
             [
                 'complejo_id' => 6,
-                'nombre' => 'Pista 2 - Interior',
+                'nombre' => 'RUBI Pista 2 - Interior',
                 'tipo' => 'indoor',
                 'es_dobles' => true,
                 'precio_hora' => 46.00,
@@ -224,8 +224,8 @@ class ComplejoSeeder extends Seeder
             // Pistas de Santa Perpètua De Mogoda (2 pistas)
             [
                 'complejo_id' => 7,
-                'nombre' => 'Pista 1 - Exterior',
-                'tipo' => 'outdoor',
+                'nombre' => 'SPM Pista 1 - Interior',
+                'tipo' => 'indoor',
                 'es_dobles' => true,
                 'precio_hora' => 40.00,
                 'imagen' => 'assets/Pistas/staperpetuademogoda_pista.webp',
@@ -233,8 +233,8 @@ class ComplejoSeeder extends Seeder
             ],
             [
                 'complejo_id' => 7,
-                'nombre' => 'Pista 2 - Interior',
-                'tipo' => 'indoor',
+                'nombre' => 'SPM Pista 2 - Exterior',
+                'tipo' => 'outdoor',
                 'es_dobles' => true,
                 'precio_hora' => 44.00,
                 'imagen' => 'assets/Pistas/staperpetuademogoda_pista2.webp',
@@ -243,7 +243,7 @@ class ComplejoSeeder extends Seeder
             // Pistas de Sant Quirze Del Vallés (2 pistas)
             [
                 'complejo_id' => 8,
-                'nombre' => 'Pista 1 - Exterior',
+                'nombre' => 'SQV Pista 1 - Exterior',
                 'tipo' => 'outdoor',
                 'es_dobles' => true,
                 'precio_hora' => 42.00,
@@ -252,8 +252,8 @@ class ComplejoSeeder extends Seeder
             ],
             [
                 'complejo_id' => 8,
-                'nombre' => 'Pista 2 - Interior',
-                'tipo' => 'indoor',
+                'nombre' => 'SQV Pista 2 - Exterior',
+                'tipo' => 'outdoor',
                 'es_dobles' => true,
                 'precio_hora' => 48.00,
                 'imagen' => 'assets/Pistas/santquirze_pista2.webp',
@@ -262,8 +262,8 @@ class ComplejoSeeder extends Seeder
             // Pistas de Barberà Del Vallés (2 pistas)
             [
                 'complejo_id' => 9,
-                'nombre' => 'Pista 1 - Exterior',
-                'tipo' => 'outdoor',
+                'nombre' => 'BARBERA Pista 1 - Interior',
+                'tipo' => 'indoor',
                 'es_dobles' => true,
                 'precio_hora' => 40.00,
                 'imagen' => 'assets/Pistas/barberadelvalles_pista.jpg',
@@ -271,7 +271,7 @@ class ComplejoSeeder extends Seeder
             ],
             [
                 'complejo_id' => 9,
-                'nombre' => 'Pista 2 - Interior',
+                'nombre' => 'BARBERA Pista 2 - Interior',
                 'tipo' => 'indoor',
                 'es_dobles' => true,
                 'precio_hora' => 45.00,
@@ -279,7 +279,6 @@ class ComplejoSeeder extends Seeder
                 'disponible' => true,
             ],
         ];
-
         foreach ($pistas as $pista) {
             Pista::create($pista);
         }

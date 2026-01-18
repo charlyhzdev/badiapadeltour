@@ -21,100 +21,113 @@
     --night-rider: #111111;
     --dark-bg: #1a1a1a;
     --darker-bg: #0f0f0f;
+    --primary-600: #c9ff00;
 }
 
 /* Fondo general del panel */
 body {
-    background-color: var(--darker-bg) !important;
+    background-color: #111111 !important;
     font-family: 'Gopher', sans-serif !important;
+    color: #e0e0e0 !important;
 }
 
 /* Sidebar principal */
 .fi-sidebar {
-    background-color: var(--night-rider) !important;
-    border-right: 2px solid var(--electric-lime) !important;
+    background-color: #1a1a1a !important;
+    border-right: 2px solid #e5e7eb !important;
 }
 
 .fi-sidebar-header {
-    border-bottom: 2px solid var(--electric-lime) !important;
-    background-color: var(--night-rider) !important;
+    border-bottom: 2px solid #2a2a2a !important;
+    background-color: #1a1a1a !important;
 }
 
 .fi-sidebar-nav {
-    background-color: var(--night-rider) !important;
+    background-color: #1a1a1a !important;
 }
 
 /* Items de navegación */
 .fi-sidebar-nav-item {
-    color: #ffffff !important;
-}
-
-.fi-sidebar-nav-item-active {
-    background-color: var(--electric-lime) !important;
-    color: var(--night-rider) !important;
-    font-weight: bold !important;
+    color: #a0a0a0 !important;
+    border-left: 4px solid transparent !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 12px !important;
 }
 
 .fi-sidebar-nav-item:hover {
-    background-color: rgba(201, 255, 0, 0.15) !important;
+    background-color: #2a2a2a !important;
+    color: #e0e0e0 !important;
+    border-left-color: var(--electric-lime) !important;
+}
+
+.fi-sidebar-nav-item.active {
+    background-color: rgba(201, 255, 0, 0.1) !important;
+    color: var(--electric-lime) !important;
+    font-weight: bold !important;
+    border-left-color: var(--electric-lime) !important;
 }
 
 /* Header/Topbar */
-.fi-topbar,
-.fi-topbar nav,
-[class*="flex h-16 items-center"],
-header[class*="bg-white"],
-header[class*="dark:bg-gray-900"] {
-    background-color: var(--night-rider) !important;
-    border-bottom: 2px solid var(--electric-lime) !important;
-}
-
-/* Forzar Night Rider en header container */
-.dark .fi-topbar,
-.dark header {
-    --tw-bg-opacity: 1 !important;
-    background-color: var(--night-rider) !important;
+.fi-topbar {
+    background-color: #1a1a1a !important;
+    border-bottom: 1px solid #2a2a2a !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
 }
 
 /* Botones primarios */
 .fi-btn-primary,
-.fi-btn.fi-color-primary {
+.fi-btn.fi-color-primary,
+[class*="fi-color-primary"][class*="fi-btn"] {
     background-color: var(--electric-lime) !important;
-    color: var(--night-rider) !important;
-    font-weight: bold !important;
+    color: #111111 !important;
+    font-weight: 700 !important;
 }
 
 .fi-btn-primary:hover,
 .fi-btn.fi-color-primary:hover {
     background-color: #b8ee00 !important;
+    color: #111111 !important;
 }
 
 /* Cards y paneles */
 .fi-section,
-.fi-card {
-    background-color: var(--dark-bg) !important;
+.fi-card,
+[class*="fi-section"] {
+    background-color: #1a1a1a !important;
     border: 1px solid #2a2a2a !important;
+    border-radius: 0.5rem !important;
+    color: #e0e0e0 !important;
 }
 
 /* Tables */
-.fi-ta-table {
-    background-color: var(--dark-bg) !important;
+.fi-ta-table,
+[class*="fi-ta"] {
+    background-color: #1a1a1a !important;
 }
 
-.fi-ta-header {
-    background-color: var(--night-rider) !important;
-    border-bottom: 2px solid var(--electric-lime) !important;
+.fi-ta-header,
+.fi-ta-header-cell,
+[class*="fi-ta-header"] {
+    background-color: #2a2a2a !important;
+    border-bottom: 1px solid #3a3a3a !important;
+    color: #e0e0e0 !important;
 }
 
 .fi-ta-row:hover {
-    background-color: rgba(201, 255, 0, 0.08) !important;
+    background-color: #252525 !important;
+}
+
+.fi-ta-cell {
+    color: #b0b0b0 !important;
+    border-bottom: 1px solid #2a2a2a !important;
 }
 
 /* Badges primarios */
 .fi-badge.fi-color-primary {
-    background-color: var(--electric-lime) !important;
-    color: var(--night-rider) !important;
-    font-weight: bold !important;
+    background-color: rgba(201, 255, 0, 0.2) !important;
+    color: var(--electric-lime) !important;
+    font-weight: 600 !important;
 }
 
 /* Links */
@@ -132,15 +145,33 @@ a.fi-link:hover,
 .fi-tabs-item[aria-selected="true"] {
     border-bottom-color: var(--electric-lime) !important;
     color: var(--electric-lime) !important;
-    font-weight: bold !important;
+    font-weight: 700 !important;
 }
 
-/* Form inputs focus */
+.fi-tabs-item {
+    color: #a0a0a0 !important;
+}
+
+/* Form inputs */
+.fi-input,
+.fi-select,
+.fi-textarea {
+    background-color: #2a2a2a !important;
+    border: 1px solid #3a3a3a !important;
+    color: #e0e0e0 !important;
+}
+
 .fi-input:focus,
 .fi-select:focus,
 .fi-textarea:focus {
     border-color: var(--electric-lime) !important;
-    --tw-ring-color: rgba(201, 255, 0, 0.3) !important;
+    --tw-ring-color: rgba(201, 255, 0, 0.2) !important;
+    --tw-ring-offset-shadow: 0 0 0 2px #2a2a2a, 0 0 0 4px rgba(201, 255, 0, 0.2) !important;
+}
+
+.fi-input::placeholder,
+.fi-textarea::placeholder {
+    color: #808080 !important;
 }
 
 /* Checkbox y radio */
@@ -148,54 +179,71 @@ a.fi-link:hover,
 .fi-radio:checked {
     background-color: var(--electric-lime) !important;
     border-color: var(--electric-lime) !important;
+    color: #111111 !important;
 }
 
 /* Toggle switches */
-input[type="checkbox"]:checked + .fi-fo-toggle-switch-slider {
+.fi-fo-toggle.fi-color-primary,
+.dark .fi-fo-toggle.fi-color-primary {
     background-color: var(--electric-lime) !important;
+    border-color: var(--electric-lime) !important;
 }
 
-/* Notificaciones success */
+/* Notificaciones */
 .fi-notification.fi-color-success {
-    background-color: var(--electric-lime) !important;
-    color: var(--night-rider) !important;
+    background-color: rgba(16, 185, 129, 0.1) !important;
+    border-color: #10b981 !important;
+    color: #10b981 !important;
 }
 
-/* Brand logo */
-.fi-sidebar-header .fi-logo {
-    filter: none !important;
+.fi-notification.fi-color-danger {
+    background-color: rgba(239, 68, 68, 0.1) !important;
+    border-color: #ef4444 !important;
+    color: #ef4444 !important;
 }
 
-/* Override Tailwind Prose colors */
-.prose {
-    --tw-prose-body: #ffffff !important;
-    --tw-prose-headings: #c9ff00 !important;
-    --tw-prose-lead: #cccccc !important;
-    --tw-prose-links: #c9ff00 !important;
-    --tw-prose-bold: #c9ff00 !important;
-    --tw-prose-quotes: #ffffff !important;
-    --tw-prose-kbd: #c9ff00 !important;
-    --tw-prose-code: #c9ff00 !important;
+.fi-notification.fi-color-warning {
+    background-color: rgba(251, 146, 60, 0.1) !important;
+    border-color: #fb923c !important;
+    color: #fb923c !important;
+}
+
+.fi-notification.fi-color-info {
+    background-color: rgba(59, 130, 246, 0.1) !important;
+    border-color: #3b82f6 !important;
+    color: #3b82f6 !important;
 }
 
 /* Modal backgrounds */
 .fi-modal {
-    background-color: var(--dark-bg) !important;
+    background-color: #1a1a1a !important;
+    border: 1px solid #2a2a2a !important;
+}
+
+.fi-modal-header {
+    border-bottom: 1px solid #2a2a2a !important;
+    background-color: #1a1a1a !important;
+    color: #e0e0e0 !important;
 }
 
 /* Dropdowns */
 .fi-dropdown-list {
-    background-color: var(--dark-bg) !important;
-    border: 1px solid var(--electric-lime) !important;
+    background-color: #1a1a1a !important;
+    border: 1px solid #2a2a2a !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5) !important;
+}
+
+.fi-dropdown-list-item {
+    color: #b0b0b0 !important;
 }
 
 .fi-dropdown-list-item:hover {
-    background-color: rgba(201, 255, 0, 0.1) !important;
+    background-color: #252525 !important;
 }
 
 /* Stats cards */
 .fi-wi-stats-overview-stat {
-    background-color: var(--dark-bg) !important;
+    background-color: #1a1a1a !important;
     border: 1px solid #2a2a2a !important;
 }
 
@@ -203,131 +251,71 @@ input[type="checkbox"]:checked + .fi-fo-toggle-switch-slider {
     color: var(--electric-lime) !important;
 }
 
-/* Table header toolbar y pagination - Forzar Night Rider */
-.fi-ta-header-toolbar,
-[class*="fi-ta-header-toolbar"],
+.fi-wi-stats-overview-stat-description {
+    color: #a0a0a0 !important;
+}
+
+/* Pagination */
 .fi-pagination,
-.fi-ta-pagination,
-[class*="fi-pagination"] {
-    background-color: var(--night-rider) !important;
-}
-
-/* Override completo de gray-900 en modo oscuro */
-.dark *[class*="dark:bg-gray-900"],
-.dark [class*="bg-gray-900"] {
-    --tw-bg-opacity: 1 !important;
-    background-color: var(--night-rider) !important;
-}
-
-/* Asegurar que optgroup y option usen Night Rider */
-.dark optgroup,
-.dark option {
-    background-color: var(--night-rider) !important;
-}
-
-/* Ring colors gray-900 override */
-.dark *[class*="ring-gray-900"] {
-    --tw-ring-color: rgba(17, 17, 17, 0.5) !important;
-}
-
-/* Ring offset gray-900 override */
-.dark *[class*="ring-offset-gray-900"] {
-    --tw-ring-offset-color: var(--night-rider) !important;
-}
-
-/* ========================================
-   VISIBILIDAD DE FORMULARIOS
-   ======================================== */
-
-/* Labels y texto en formularios más visibles */
-.fi-fo-field-wrp label,
-.fi-fo-field-wrp-label label,
-.fi-section-header-heading,
-.fi-section-header-description {
-    color: #ffffff !important;
-    font-weight: 600 !important;
-}
-
-/* Inputs y selects con mejor contraste */
-.fi-input,
-.fi-select,
-.fi-textarea {
-    color: #ffffff !important;
+.fi-ta-pagination {
     background-color: #1a1a1a !important;
-    border-color: #3a3a3a !important;
-}
-
-.fi-input::placeholder,
-.fi-textarea::placeholder {
-    color: #888888 !important;
-}
-
-/* Select options más visibles */
-.fi-select option {
-    background-color: #1a1a1a !important;
-    color: #ffffff !important;
-}
-
-/* Helper text más visible */
-.fi-fo-field-wrp-hint {
-    color: #cccccc !important;
-}
-
-/* Mejorar contraste de error messages */
-.fi-fo-field-wrp-error-message {
-    color: #ff6b6b !important;
-}
-
-/* Table headers */
-.fi-ta-header-cell {
-    color: #ffffff !important;
-    font-weight: 600 !important;
-}
-
-/* Table cells */
-.fi-ta-cell {
-    color: #e0e0e0 !important;
-}
-
-/* Dropdown menus */
-.fi-dropdown-list-item {
-    color: #ffffff !important;
-}
-
-/* Modal headers */
-.fi-modal-heading {
-    color: #ffffff !important;
 }
 
 /* Breadcrumbs */
 .fi-breadcrumbs-item {
-    color: #ffffff !important;
+    color: #b0b0b0 !important;
 }
 
-/* Mejora general de contraste en textos */
-body .fi-body,
-body [class*="fi-"] {
-    color: #e0e0e0;
+/* Helper text más visible */
+.fi-fo-field-wrp-hint,
+.fi-fo-field-wrp-description {
+    color: #a0a0a0 !important;
 }
 
-/* Toggle switches - SOBRESCRIBIR COMPLETAMENTE TODOS LOS ESTILOS */
-@layer components {
-    .dark .fi-fo-toggle.fi-color-primary,
-    .dark button.fi-fo-toggle.fi-color-primary,
-    .dark .fi-fo-toggle[class*="primary"] {
-        --tw-bg-opacity: 1 !important;
-        background-color: rgb(201 255 0) !important;
-        border-color: rgb(201 255 0) !important;
-    }
-    
-    .dark .fi-fo-toggle.fi-color-primary:hover {
-        background-color: rgb(184 238 0) !important;
-    }
-    
-    /* Cuando está apagado (gray) */
-    .dark .fi-fo-toggle.fi-color-gray,
-    .dark button.fi-fo-toggle.fi-color-gray {
-        background-color: rgb(58 58 58) !important;
-        border-color: rgb(58 58 58) !important;
-    }
+/* Error messages */
+.fi-fo-field-wrp-error-message {
+    color: #ff6b6b !important;
 }
+
+/* Labels */
+label[class*="fi-fo"] {
+    color: #b0b0b0 !important;
+    font-weight: 600 !important;
+}
+
+/* Section headers */
+.fi-section-header-heading {
+    color: #e0e0e0 !important;
+    font-weight: 700 !important;
+}
+
+.fi-section-header-description {
+    color: #a0a0a0 !important;
+}
+
+/* Loading spinner */
+.fi-loading {
+    color: var(--electric-lime) !important;
+}
+
+/* Fondo oscuro consistente en todo el panel */
+body,
+.dark body,
+.fi-topbar,
+.dark .fi-topbar,
+.fi-sidebar,
+.dark .fi-sidebar,
+.fi-main,
+.dark .fi-main {
+    background-color: #111111 !important;
+    color: #e0e0e0 !important;
+}
+
+.fi-card,
+.dark .fi-card,
+.fi-section,
+.dark .fi-section {
+    background-color: #1a1a1a !important;
+    color: #e0e0e0 !important;
+}
+
