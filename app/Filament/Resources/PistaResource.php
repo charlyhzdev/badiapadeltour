@@ -91,7 +91,7 @@ class PistaResource extends Resource
                                 if (!is_string($state) || $state === '') {
                                     return null;
                                 }
-                                return $state;
+                                return 'assets/' . ltrim($state, '/');
                             })
                             ->getUploadedFileNameForStorageUsing(function ($file, $get) {
                                 $complejoId = $get('complejo_id');
