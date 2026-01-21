@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
         $this->call(\Database\Seeders\AdminUserSeeder::class);
         $this->call(\Database\Seeders\ComplejoSeeder::class);
         $this->call(\Database\Seeders\CategoriaSeeder::class);
+        $this->call(\Database\Seeders\ProductoSeeder::class);
         $this->call(\Database\Seeders\UserSeeder::class);
         $this->call(\Database\Seeders\ReservasSeeder::class);
         $this->call(\Database\Seeders\TournamentSeeder::class);
