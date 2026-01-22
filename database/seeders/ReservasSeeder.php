@@ -20,6 +20,9 @@ class ReservasSeeder extends Seeder
             return;
         }
 
+        // Obtener usuario admin
+        $admin = User::where('role', 'admin')->first();
+
         // Obtener todas las pistas
         $pistas = Pista::all();
 
@@ -241,6 +244,17 @@ class ReservasSeeder extends Seeder
                 'hora_fin' => '18:00:00',
                 'precio_total' => 25.00,
                 'estado' => 'cancelada',
+            ],
+            
+            // Reserva para admin
+            [
+                'user_id' => $admin->id,
+                'pista_id' => $pistas->random()->id,
+                'fecha_reserva' => '2026-01-22',
+                'hora_inicio' => '20:00:00',
+                'hora_fin' => '21:00:00',
+                'precio_total' => 25.00,
+                'estado' => 'confirmada',
             ],
         ];
 
