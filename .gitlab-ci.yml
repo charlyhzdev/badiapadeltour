@@ -1,26 +1,20 @@
-stages:
-  - deploy
-
-variables:
-  BASE_DIR: "/var/www/bpt_versions"
-  NGINX_CONF: "/etc/nginx/sites-available/default"
-
 desplegar_version:
   stage: deploy
   tags:
     - shell-runner
-  only:
-    - /^v\d+\.\d+$/
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+(\.\d+)?$/'
   script:
-    - echo "🚀 Desplegando versión $CI_COMMIT_TAG de Badia Padel Tour (bdpt)"
+    - echo "🚀 Desplegando $CI_COMMIT_TAG"
     - mkdir -p "$BASE_DIR/$CI_COMMIT_TAG"
-    - cp -r . "$BASE_DIR/$CI_COMMIT_TAG"
+    - rsync -a --delete --exclude='.git' --exclude='node_modules' --exclude='.env' ./ "$BASE_DIR/$CI_COMMIT_TAG/"
     - cp "$BASE_DIR/.env" "$BASE_DIR/$CI_COMMIT_TAG/.env"
     - cd "$BASE_DIR/$CI_COMMIT_TAG"
-    - composer install --no-dev --optimize-autoloader --no-interaction
-    - npm install && npm run build
+    - composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+    - npm ci && npm run build
     - php artisan migrate --force
+    - php artisan config:cache && php artisan route:cache && php artisan view:cache
     - sudo chown -R www-data:www-data .
-    - sudo sed -i "s|root /var/www/.*;|root $BASE_DIR/$CI_COMMIT_TAG/public;|g" $NGINX_CONF
+    - sudo sed -i "s|root /var/www/.*;|root $BASE_DIR/$CI_COMMIT_TAG/public;|g" "$NGINX_CONF"
     - sudo systemctl reload nginx
-    - echo "✅ Despliegue completado con éxito"
+    - echo "✅ Desplegado en $BASE_DIR/$CI_COMMIT_TAG"
