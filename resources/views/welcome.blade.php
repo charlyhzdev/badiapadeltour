@@ -3,11 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>BPT - Badia Padel Tour <V1 class="13"></V1></title>
+    <title>BPT - Badia Padel Tour</title>
     <link rel="icon" href="/favicon.png">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
-        :root { --electric: #ff0000; --black: #0f0f0f; --footer-teal: #3b8080; }
+        :root { --electric: #c9ff00; --black: #0f0f0f; --footer-teal: #3b8080; }
         * { box-sizing: border-box; }
         body { margin: 0; font-family: 'Gopher', 'Inter', sans-serif; color: #111; background: #fff; }
 
@@ -78,7 +78,7 @@
             <div class="hero-content">
                 <div class="hero-kicker">PADEL CLUB</div>
                 <h1 class="hero-title">¿Listo Para<br>Jugar?</h1>
-                <a class="hero-cta" href="{{ route('complejos.index') }}">VER COMPLEJOS DISPONIBLES</a>
+                <a class="hero-cta" href="{{ route('complejos.index') }}">VER COMPLEJOS</a>
             </div>
         </div>
     </section>
