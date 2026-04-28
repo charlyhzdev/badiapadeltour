@@ -43,7 +43,7 @@ _ide_helper_models.php
 /public/build
 /public/hot
 /public/storage
-
+  
 # Deployment
 Homestead.json
 Homestead.yaml
